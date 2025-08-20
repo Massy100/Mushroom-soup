@@ -10,7 +10,8 @@
 - Godot Engine versión 4.4.1
 - Lenguaje de programación: GDScript
 - Editor recomendado: Godot Script Editor
-- Git instalado para control de versiones  
+- Git instalado para control de versiones
+- GitHub Desktop para mejor control
 
 ---
 
@@ -23,11 +24,15 @@ Para clonar el repositorio, ejecuta:
 
 ## 4. Estructura del Proyecto
 
-- scenes/ — Contiene todas las escenas .tscn y .scn del juego.
+- scenes/ — Contiene todas las escenas del juego (.tscn y .scn).
 
-- scripts/ — Scripts en GDScript que controlan la lógica.
+- scripts/ — Scripts en GDScript que controlan la lógica del juego.
 
-- assets/ — Recursos como imágenes, sonidos, fuentes, etc.
+- assets/ — Recursos del juego como imágenes de personajes, sonidos, fuentes, etc.
+
+- audio/ — Pistas de audio utilizadas por las escenas.
+
+- images/ — Imágenes para fondos o elementos visuales del juego.
 
 - .import/ — Archivos generados automáticamente para importación (IGNORADO EN GIT).
 
@@ -38,7 +43,7 @@ Para clonar el repositorio, ejecuta:
 ---
 
 ## 5. Flujo de Trabajo con Git
-- Para trabajar en nuevas funionalidades o correcciones, crear una rama aparte
+- Para trabajar en nuevas fucnionalidades o correcciones, crear una rama aparte
     - git checkout -b feature/nombre-funcionalidad
 
 - Realizar commits frecuentes y con mensajes claros y descriptivos:
