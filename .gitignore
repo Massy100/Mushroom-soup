@@ -28,3 +28,5 @@ mono_crash.*.json
 # OS files
 .DS_Store
 Thumbs.db
+*.import
+*.uid
