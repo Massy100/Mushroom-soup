@@ -1,9 +1,10 @@
-[gd_scene load_steps=10 format=3 uid="uid://bms78mycg6iln"]
+[gd_scene load_steps=11 format=3 uid="uid://bms78mycg6iln"]
 
 [ext_resource type="Texture2D" uid="uid://cod7pqrkxibc" path="res://assets/final_label.png" id="1_8m85x"]
-[ext_resource type="Texture2D" uid="uid://2eill7epcvre" path="res://assets/initial_mushroom.png" id="1_64pa1"]
 [ext_resource type="Texture2D" uid="uid://box5yf0wa7vq2" path="res://assets/diamond-state2.png" id="1_75dnn"]
+[ext_resource type="Script" uid="uid://b7ba0pgt0i7oi" path="res://scripts/obtain_mushroom_scene.gd" id="1_wpsb0"]
 [ext_resource type="Texture2D" uid="uid://dsirmkq6va1di" path="res://assets/diamond-state1.png" id="2_wpsb0"]
+[ext_resource type="Texture2D" uid="uid://ie27ih0u5mmo" path="res://assets/initial-mushroom-state1.png" id="3_75dnn"]
 [ext_resource type="Texture2D" uid="uid://b5jq7jujpamlq" path="res://assets/initial_label.png" id="4_jej6m"]
 [ext_resource type="Texture2D" uid="uid://bge030bdjd7i4" path="res://assets/initial-mushroom-state2.png" id="4_mv40p"]
 [ext_resource type="Texture2D" uid="uid://dvrlau45nii3k" path="res://assets/button-texture.png" id="5_cqg6r"]
@@ -18,7 +19,7 @@ animations = [{
 "texture": ExtResource("2_wpsb0")
 }],
 "loop": true,
-"name": &"default",
+"name": &"diamond-animation",
 "speed": 5.0
 }]
 
@@ -27,17 +28,18 @@ resource_local_to_scene = true
 animations = [{
 "frames": [{
 "duration": 2.0,
-"texture": ExtResource("1_64pa1")
+"texture": ExtResource("3_75dnn")
 }, {
 "duration": 2.0,
 "texture": ExtResource("4_mv40p")
 }],
 "loop": true,
-"name": &"default",
+"name": &"animation-mushroom",
 "speed": 5.0
 }]
 
 [node name="obtain_mushroom" type="Node2D"]
+script = ExtResource("1_wpsb0")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 offset_left = 1.0
@@ -51,13 +53,15 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(315, 390)
 scale = Vector2(0.818733, 0.717734)
 sprite_frames = SubResource("SpriteFrames_75dnn")
-frame_progress = 0.153769
+animation = &"diamond-animation"
+frame_progress = 0.947595
 
 [node name="InitialMushroom" type="AnimatedSprite2D" parent="."]
 position = Vector2(321, 395)
 scale = Vector2(0.28363, 0.287989)
 sprite_frames = SubResource("SpriteFrames_wpsb0")
-frame_progress = 0.178412
+animation = &"animation-mushroom"
+frame_progress = 0.234808
 
 [node name="InitialLabel" type="Sprite2D" parent="."]
 position = Vector2(332, 43)
@@ -93,14 +97,13 @@ scale = Vector2(0.422607, 0.266357)
 texture = ExtResource("5_cqg6r")
 
 [node name="Button" type="Button" parent="."]
-offset_left = 178.0
-offset_top = 779.0
-offset_right = 476.0
-offset_bottom = 895.0
+offset_left = 215.0
+offset_top = 798.0
+offset_right = 444.0
+offset_bottom = 877.0
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
 text = "Continuar"
 flat = true
-metadata/_edit_use_anchors_ = true
