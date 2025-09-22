@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://3obed3etk1is"]
+
+[ext_resource type="Texture2D" uid="uid://btjp2407thmas" path="res://assets/objects.png" id="1_nqivr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3vq5w"]
+atlas = ExtResource("1_nqivr")
+region = Rect2(0, 327, 314, 268)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8hg8p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3vq5w")
+}],
+"loop": true,
+"name": &"headphones",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ugr45"]
+size = Vector2(184, 136)
+
+[node name="headphones" type="AnimatedSprite2D"]
+position = Vector2(311, 263)
+sprite_frames = SubResource("SpriteFrames_8hg8p")
+animation = &"headphones"
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-1, 2)
+shape = SubResource("RectangleShape2D_ugr45")

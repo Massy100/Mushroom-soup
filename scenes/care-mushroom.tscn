@@ -1,22 +1,61 @@
-[gd_scene load_steps=4 format=3 uid="uid://b0hmu5e8n52ek"]
+[gd_scene load_steps=8 format=3 uid="uid://b0hmu5e8n52ek"]
 
 [ext_resource type="Texture2D" uid="uid://ds1fsgcn7pdp3" path="res://images/Fondo.png" id="1_unoer"]
-[ext_resource type="Texture2D" path="res://assets/Estanteria.png" id="2_nh16v"]
-[ext_resource type="Texture2D" path="res://assets/Fondo stats.png" id="3_p76pa"]
+[ext_resource type="PackedScene" uid="uid://btfothw6jowdu" path="res://scenes/rack_objects.tscn" id="3_nh16v"]
+[ext_resource type="PackedScene" uid="uid://b8w7un6fgcnoq" path="res://scenes/stats.tscn" id="4_p76pa"]
+[ext_resource type="PackedScene" uid="uid://cantib7t61irw" path="res://scenes/mushroom_info.tscn" id="5_p76pa"]
+[ext_resource type="Texture2D" uid="uid://cuhnnkwhqvenr" path="res://assets/floot.png" id="9_rcjp6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j17ja"]
+atlas = ExtResource("9_rcjp6")
+region = Rect2(0, 340, 486, 288)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_pa4uv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j17ja")
+}],
+"loop": false,
+"name": &"floor",
+"speed": 5.0
+}]
 
 [node name="care-mushroom" type="Node2D"]
 
 [node name="TextureRect" type="TextureRect" parent="."]
-offset_right = 716.0
-offset_bottom = 1288.0
+offset_left = -5.0
+offset_top = 2.0
+offset_right = 711.0
+offset_bottom = 1290.0
 texture = ExtResource("1_unoer")
 
-[node name="Estanteria" type="Sprite2D" parent="."]
-position = Vector2(140, 749)
-scale = Vector2(0.793539, 0.819509)
-texture = ExtResource("2_nh16v")
+[node name="Floot" type="AnimatedSprite2D" parent="."]
+position = Vector2(361, 1161.5)
+scale = Vector2(1.70782, 1.11458)
+sprite_frames = SubResource("SpriteFrames_pa4uv")
+animation = &"floor"
+frame_progress = 1.0
 
-[node name="FondoStats" type="Sprite2D" parent="."]
-position = Vector2(162, 178)
-scale = Vector2(0.349572, 0.287071)
-texture = ExtResource("3_p76pa")
+[node name="rack-objects" parent="." instance=ExtResource("3_nh16v")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -215.0
+offset_top = -149.0
+offset_right = -215.0
+offset_bottom = -149.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="stats" parent="." instance=ExtResource("4_p76pa")]
+offset_left = 4.0
+offset_top = 10.0
+offset_right = 4.0
+offset_bottom = 10.0
+
+[node name="mushroom-info" parent="." instance=ExtResource("5_p76pa")]
+offset_left = -46.0
+offset_top = -179.0
+offset_right = -46.0
+offset_bottom = -179.0

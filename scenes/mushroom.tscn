@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://dgof60v6jjut4"]
+[gd_scene load_steps=8 format=3 uid="uid://dgof60v6jjut4"]
 
-[ext_resource type="Texture2D" path="res://assets/Hongo cuidado.png" id="1_b0s10"]
+[ext_resource type="Texture2D" uid="uid://bgagwh44wwcec" path="res://assets/care mushroom.png" id="1_b0s10"]
+[ext_resource type="Script" uid="uid://bjg30wlq6blmk" path="res://scripts/mushroom.gd" id="2_0bdi0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0bdi0"]
 atlas = ExtResource("1_b0s10")
@@ -39,14 +40,12 @@ position = Vector2(388, 971)
 scale = Vector2(0.513936, 0.527671)
 sprite_frames = SubResource("SpriteFrames_f4pa7")
 animation = &"mushroom-jump"
-frame = 1
-frame_progress = 0.348768
+frame_progress = 0.863157
+script = ExtResource("2_0bdi0")
 
 [node name="Area2D" type="Area2D" parent="."]
 position = Vector2(-10.3673, 145.7)
-metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 position = Vector2(-0.00012207, 1.41455)
 shape = SubResource("RectangleShape2D_jekqn")
-metadata/_edit_group_ = true

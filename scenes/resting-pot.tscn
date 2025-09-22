@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://db8750slu7xt6"]
+
+[ext_resource type="Texture2D" uid="uid://btjp2407thmas" path="res://assets/objects.png" id="1_08lgv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q3f0v"]
+atlas = ExtResource("1_08lgv")
+region = Rect2(0, 562, 314, 245)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n5vvx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q3f0v")
+}],
+"loop": true,
+"name": &"resting-pot",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s6y8b"]
+size = Vector2(147, 160)
+
+[node name="resting-pot" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_n5vvx")
+animation = &"resting-pot"
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(-6.5, 7)
+shape = SubResource("RectangleShape2D_s6y8b")

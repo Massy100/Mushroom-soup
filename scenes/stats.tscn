@@ -1,0 +1,64 @@
+[gd_scene load_steps=2 format=3 uid="uid://b8w7un6fgcnoq"]
+
+[ext_resource type="Texture2D" uid="uid://d4fyqb5vp0k5n" path="res://assets/stats background.png" id="1_3f7q0"]
+
+[node name="stats" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 21.0
+offset_top = -2.0
+offset_right = 21.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StatsBackground" type="Sprite2D" parent="."]
+position = Vector2(511.25, 208.3)
+scale = Vector2(0.390257, 0.390257)
+texture = ExtResource("1_3f7q0")
+
+[node name="health" type="Label" parent="StatsBackground"]
+offset_left = -337.898
+offset_top = -411.215
+offset_right = 347.102
+offset_bottom = -185.215
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 150
+text = "vida: 100"
+
+[node name="happiness" type="Label" parent="StatsBackground"]
+offset_left = -331.522
+offset_top = -172.0
+offset_right = 344.478
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 150
+text = "feli: 100"
+
+[node name="rest" type="Label" parent="StatsBackground"]
+offset_left = -337.898
+offset_top = 38.2523
+offset_right = 347.102
+offset_bottom = 264.252
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 150
+text = "des: 100"
+
+[node name="clean" type="Label" parent="StatsBackground"]
+offset_left = -337.898
+offset_top = 245.454
+offset_right = 347.102
+offset_bottom = 471.454
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 150
+text = "lim: 100"

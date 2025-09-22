@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3 uid="uid://btfothw6jowdu"]
+
+[ext_resource type="Texture2D" uid="uid://bntmc1fujbkxl" path="res://assets/rack.png" id="1_w4qot"]
+[ext_resource type="PackedScene" uid="uid://3obed3etk1is" path="res://scenes/headphones.tscn" id="2_3crat"]
+[ext_resource type="PackedScene" uid="uid://clbvfvtuuv1jc" path="res://scenes/nutrient_bag.tscn" id="3_u2hvy"]
+[ext_resource type="PackedScene" uid="uid://db8750slu7xt6" path="res://scenes/resting-pot.tscn" id="4_lbsaf"]
+[ext_resource type="PackedScene" uid="uid://c8gj2sjuoowo" path="res://scenes/sponge.tscn" id="5_l25n5"]
+
+[node name="rack-objects" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Rack" type="Sprite2D" parent="."]
+position = Vector2(342.5, 817.906)
+scale = Vector2(0.744382, 0.744382)
+texture = ExtResource("1_w4qot")
+
+[node name="headphones" parent="Rack" instance=ExtResource("2_3crat")]
+position = Vector2(2, -71)
+
+[node name="nutrient-bag" parent="Rack" instance=ExtResource("3_u2hvy")]
+position = Vector2(5, -322)
+scale = Vector2(0.824841, 0.842857)
+
+[node name="resting-pot" parent="Rack" instance=ExtResource("4_lbsaf")]
+position = Vector2(5, 160)
+scale = Vector2(1.08121, 0.978571)
+
+[node name="sponge" parent="Rack" instance=ExtResource("5_l25n5")]
+position = Vector2(-21, 389)
