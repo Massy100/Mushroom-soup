@@ -1,19 +1,23 @@
-[gd_scene load_steps=3 format=3 uid="uid://cantib7t61irw"]
+[gd_scene load_steps=5 format=3 uid="uid://cantib7t61irw"]
 
+[ext_resource type="Script" uid="uid://c73qylkfbo6wh" path="res://scripts/mushroom_info.gd" id="1_b7xwb"]
 [ext_resource type="PackedScene" uid="uid://dgof60v6jjut4" path="res://scenes/mushroom.tscn" id="1_r3mlf"]
 [ext_resource type="Texture2D" uid="uid://b6ub0nryo1x7x" path="res://assets/edit.png" id="2_b7xwb"]
+[ext_resource type="PackedScene" uid="uid://cntiy02kpvr31" path="res://scenes/change_name.tscn" id="4_oswjx"]
 
 [node name="mushroom-info" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -1.0
-offset_top = 4.0
-offset_right = -1.0
-offset_bottom = 4.0
+offset_left = -4.0
+offset_top = -1.0
+offset_right = -4.0
+offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_b7xwb")
+metadata/_edit_use_anchors_ = true
 
 [node name="mushroom" parent="." instance=ExtResource("1_r3mlf")]
 position = Vector2(528, 1050)
@@ -54,3 +58,7 @@ theme_override_font_sizes/font_size = 120
 text = "Editar nombre"
 icon = ExtResource("2_b7xwb")
 flat = true
+
+[node name="change-name" parent="." instance=ExtResource("4_oswjx")]
+
+[connection signal="pressed" from="mushroom/Button" to="." method="_on_button_pressed"]
