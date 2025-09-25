@@ -1,9 +1,9 @@
 [gd_scene load_steps=7 format=3 uid="uid://fqmqiaij7la1"]
 
-[ext_resource type="Script" uid="uid://b54fdtsqnmn27" path="res://scripts/clouds.gd" id="1_bqqt6"]
-[ext_resource type="Texture2D" uid="uid://cqknkmqmg0l37" path="res://assets/button-texture.png" id="1_l6cm7"]
-[ext_resource type="Script" uid="uid://bhjy3xt2k1yim" path="res://scripts/main_menu.gd" id="1_wu84c"]
-[ext_resource type="Texture2D" uid="uid://buthqek087qt7" path="res://assets/cloud-texture.png" id="2_wu84c"]
+[ext_resource type="Script" uid="uid://bn37bku5htdbj" path="res://scripts/clouds.gd" id="1_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://dxaffjdri4hp5" path="res://assets/button-texture.png" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://lupeltba626q" path="res://scripts/main_menu.gd" id="1_wu84c"]
+[ext_resource type="Texture2D" uid="uid://dngr1uwlfvnkc" path="res://assets/cloud-texture.png" id="2_wu84c"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l6cm7"]
 texture = ExtResource("1_l6cm7")
@@ -130,4 +130,5 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_l6cm7")
 text = "Quit
 "
 
+[connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]
