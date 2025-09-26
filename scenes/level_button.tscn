@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://bdu47gyecmom6"]
+[gd_scene load_steps=5 format=3 uid="uid://bdu47gyecmom6"]
 
-[ext_resource type="Script" uid="uid://bsrke1prukcjj" path="res://scripts/level_button.gd" id="1_i0sit"]
-[ext_resource type="Texture2D" uid="uid://be5qiw44l6457" path="res://assets/box-level.png" id="1_o8246"]
-[ext_resource type="Texture2D" uid="uid://cm40soyqc5uel" path="res://assets/lock-icon.jpeg" id="3_hrusj"]
+[ext_resource type="Script" uid="uid://daotlfx2up0wn" path="res://scripts/level_button.gd" id="1_i0sit"]
+[ext_resource type="Texture2D" uid="uid://c5x0tenl0w7qd" path="res://assets/box-level.png" id="1_o8246"]
+[ext_resource type="Texture2D" uid="uid://cnhkwci3e7c3u" path="res://assets/lock-icon.png" id="3_hrusj"]
+[ext_resource type="Texture2D" uid="uid://cr1u8pmfeddvl" path="res://assets/check-icon.png" id="4_6g3el"]
 
 [node name="LevelButton" type="TextureButton"]
 custom_minimum_size = Vector2(25, 25)
@@ -48,11 +49,27 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 26.0
-offset_top = -222.0
-offset_right = 194.0
-offset_bottom = -52.0
+offset_left = -18.0
+offset_top = -252.0
+offset_right = 212.0
+offset_bottom = -10.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_hrusj")
+expand_mode = 1
+
+[node name="CheckIcon" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -260.0
+offset_right = 232.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_6g3el")
 expand_mode = 1
