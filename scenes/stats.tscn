@@ -68,6 +68,7 @@ theme_override_font_sizes/font_size = 100
 text = "Limpieza: 100"
 
 [node name="Label" type="Label" parent="."]
+layout_mode = 0
 offset_left = 368.0
 offset_top = 76.9999
 offset_right = 672.0
