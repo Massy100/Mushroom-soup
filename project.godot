@@ -12,7 +12,6 @@ config_version=5
 
 config/name="mushroom-soup"
 run/main_scene="res://scenes/defeat_screen.tscn"
-
 config/features=PackedStringArray("4.4", "Mobile")
 config/icon="res://icon.svg"
 
@@ -20,6 +19,8 @@ config/icon="res://icon.svg"
 
 window/size/viewport_width=720
 window/size/viewport_height=1280
+window/size/initial_position_type=0
+window/size/resizable=false
 window/stretch/mode="viewport"
 window/handheld/orientation=1
 
@@ -30,3 +31,4 @@ pointing/emulate_touch_from_mouse=true
 [rendering]
 
 renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true

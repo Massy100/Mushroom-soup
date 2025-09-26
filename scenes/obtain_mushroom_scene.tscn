@@ -1,0 +1,110 @@
+[gd_scene load_steps=11 format=3 uid="uid://bms78mycg6iln"]
+
+[ext_resource type="Texture2D" uid="uid://cod7pqrkxibc" path="res://assets/final_label.png" id="1_8m85x"]
+[ext_resource type="Texture2D" uid="uid://box5yf0wa7vq2" path="res://assets/diamond-state2.png" id="1_75dnn"]
+[ext_resource type="Script" uid="uid://b7ba0pgt0i7oi" path="res://scripts/obtain_mushroom_scene.gd" id="1_wpsb0"]
+[ext_resource type="Texture2D" uid="uid://dsirmkq6va1di" path="res://assets/diamond-state1.png" id="2_wpsb0"]
+[ext_resource type="Texture2D" uid="uid://ie27ih0u5mmo" path="res://assets/initial-mushroom-state1.png" id="3_75dnn"]
+[ext_resource type="Texture2D" uid="uid://b5jq7jujpamlq" path="res://assets/initial_label.png" id="4_jej6m"]
+[ext_resource type="Texture2D" uid="uid://bge030bdjd7i4" path="res://assets/initial-mushroom-state2.png" id="4_mv40p"]
+[ext_resource type="Texture2D" uid="uid://dvrlau45nii3k" path="res://assets/button-texture.png" id="5_cqg6r"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_75dnn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_wpsb0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_75dnn")
+}],
+"loop": true,
+"name": &"diamond-animation",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wpsb0"]
+resource_local_to_scene = true
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("3_75dnn")
+}, {
+"duration": 2.0,
+"texture": ExtResource("4_mv40p")
+}],
+"loop": true,
+"name": &"animation-mushroom",
+"speed": 5.0
+}]
+
+[node name="obtain_mushroom" type="Node2D"]
+script = ExtResource("1_wpsb0")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+clip_contents = true
+offset_left = 1.0
+offset_top = 9.0
+offset_right = 724.0
+offset_bottom = 1285.0
+color = Color(0, 0.337255, 1, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Diamond" type="AnimatedSprite2D" parent="."]
+position = Vector2(360, 480)
+scale = Vector2(0.818733, 0.717734)
+sprite_frames = SubResource("SpriteFrames_75dnn")
+animation = &"diamond-animation"
+frame_progress = 0.682069
+
+[node name="InitialMushroom" type="AnimatedSprite2D" parent="."]
+position = Vector2(368, 496)
+scale = Vector2(0.28363, 0.287989)
+sprite_frames = SubResource("SpriteFrames_wpsb0")
+animation = &"animation-mushroom"
+frame_progress = 0.088385
+
+[node name="InitialLabel" type="Sprite2D" parent="."]
+position = Vector2(366.5, 43)
+scale = Vector2(1.77846, 0.469424)
+texture = ExtResource("4_jej6m")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 157.0
+offset_top = 9.0
+offset_right = 563.0
+offset_bottom = 78.0
+theme_override_font_sizes/font_size = 50
+text = "¡Haz conseguido!"
+metadata/_edit_use_anchors_ = true
+
+[node name="FinalLabel" type="Sprite2D" parent="."]
+position = Vector2(224, 992)
+scale = Vector2(0.816331, 0.58171)
+texture = ExtResource("1_8m85x")
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 62.0
+offset_top = 968.0
+offset_right = 468.0
+offset_bottom = 1037.0
+theme_override_font_sizes/font_size = 30
+text = "Hongo Basico"
+metadata/_edit_use_anchors_ = true
+
+[node name="Button-texture" type="Sprite2D" parent="."]
+position = Vector2(376, 1192)
+scale = Vector2(0.422607, 0.266357)
+texture = ExtResource("5_cqg6r")
+
+[node name="Button" type="Button" parent="."]
+offset_left = 264.0
+offset_top = 1144.0
+offset_right = 493.0
+offset_bottom = 1223.0
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Continuar"
+flat = true
