@@ -1,0 +1,70 @@
+extends Control
+
+# Referencias a los nodos
+@onready var progress_bar = $LoadingProgressBar
+@onready var loading_text = $LoadingText
+@onready var timer = $Timer
+
+# Configuración
+const LOADING_TIME = 2.0  # 4 segundos
+const TARGET_SCENE = "res://scenes/main_menu.tscn"  # de momento va hacia el menu
+
+# Variable para el tween
+var loading_tween: Tween
+
+func _ready():
+	setup_loading_bar()
+	start_loading()
+
+func setup_loading_bar():
+	# Configurar la barra de progreso
+	progress_bar.value = 0
+	progress_bar.max_value = 100
+	
+	# Texto inicial (opcional)
+	if loading_text:
+		loading_text.text = "Loading... 0%"
+
+func start_loading():
+	loading_tween = create_tween()
+	
+	# Se puede cambiar a otras curvas
+	loading_tween.set_ease(Tween.EASE_IN_OUT)
+	loading_tween.set_trans(Tween.TRANS_SINE)
+	
+	# Para animar la barra de progreso de 0 a 100
+	loading_tween.tween_method(update_loading_bar, 0.0, 100.0, LOADING_TIME)
+	
+	# Cuando termine la animación, cambiar de escena
+	loading_tween.finished.connect(_on_loading_complete)
+
+func update_loading_bar(value: float):
+	# Actualizar la barra de progreso
+	progress_bar.value = value
+	
+	# Actualizar texto con el porcentaje actual
+	if loading_text:
+		var percentage = int(value)
+		loading_text.text = "Loading... " + str(percentage) + "%"
+
+func _on_loading_complete():
+	# Asegurar que la barra esté completamente llena
+	progress_bar.value = 100
+	
+	if loading_text:
+		loading_text.text = "Completed!"
+	
+	# Pequeña pausa antes de cambiar de escena para mejor transición
+	await get_tree().create_timer(0.4).timeout
+	
+	# Cambiar a la siguiente escena
+	get_tree().change_scene_to_file(TARGET_SCENE)
+
+# Función opcional para pausar/reanudar la carga
+func pause_loading():
+	if loading_tween:
+		loading_tween.pause()
+
+func resume_loading():
+	if loading_tween:
+		loading_tween.play()

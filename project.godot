@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="mushroom-soup"
-run/main_scene="res://scenes/defeat_screen.tscn"
+run/main_scene="uid://fqmqiaij7la1"
 config/features=PackedStringArray("4.4", "Mobile")
 config/icon="res://icon.svg"
 
