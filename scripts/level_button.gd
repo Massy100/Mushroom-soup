@@ -33,3 +33,4 @@ func set_unlocked(unlocked: bool):
 
 func _on_pressed():
 	level_selected.emit(level_number)
+	get_tree().change_scene_to_file("res://scenes/loading_screen.tscn")
