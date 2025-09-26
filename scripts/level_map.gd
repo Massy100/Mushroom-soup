@@ -37,6 +37,8 @@ func update_levels():
 	"""Actualizar qué niveles están desbloqueados"""
 	for button in level_buttons:
 		button.set_unlocked(button.level_number <= max_unlocked_level)
+		if button.level_number < max_unlocked_level:
+			button.set_check()
 
 func _on_level_selected(level_number: int):
 	print("Nivel seleccionado: ", level_number)
@@ -44,6 +46,7 @@ func _on_level_selected(level_number: int):
 	if level_number <= max_unlocked_level:
 		print("¡Cargando nivel ", level_number, "!")
 		# Aquí cargas tu nivel
+		
 		# get_tree().change_scene_to_file("res://levels/Level" + str(level_number) + ".tscn")
 	else:
 		print("Nivel bloqueado")
