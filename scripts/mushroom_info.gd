@@ -4,3 +4,4 @@ extends Control
 
 func _on_button_pressed() -> void:
 	change_name.visible = not change_name.visible
+	

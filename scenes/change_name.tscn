@@ -1,47 +1,104 @@
-[gd_scene format=3 uid="uid://cntiy02kpvr31"]
+[gd_scene load_steps=10 format=3 uid="uid://cntiy02kpvr31"]
+
+[ext_resource type="Texture2D" uid="uid://b6255dp7ptyy8" path="res://assets/text-box.png" id="1_wxfjg"]
+[ext_resource type="Texture2D" uid="uid://bxq27ajjkhyji" path="res://assets/button-texture.png" id="2_qti3u"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_da8j8"]
+texture = ExtResource("1_wxfjg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wxfjg"]
+texture = ExtResource("2_qti3u")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qti3u"]
+texture = ExtResource("2_qti3u")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0hupm"]
+texture = ExtResource("2_qti3u")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d4bpn"]
+texture = ExtResource("2_qti3u")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pfaw3"]
+texture = ExtResource("2_qti3u")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xbyjm"]
+texture = ExtResource("2_qti3u")
+region_rect = Rect2(160, 288, 704, 416)
 
 [node name="change-name" type="Popup"]
-initial_position = 1
-size = Vector2i(720, 400)
+size = Vector2i(720, 230)
 visible = true
 
 [node name="ColorRect" type="ColorRect" parent="."]
-offset_left = 8.0
-offset_top = -3.0
-offset_right = 728.0
-offset_bottom = 250.0
-color = Color(0.117647, 0, 0.254902, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0117647, 0.658824, 1, 1)
 
-[node name="add_name" type="LineEdit" parent="."]
-anchors_preset = -1
-anchor_left = -0.1875
-anchor_top = -0.15415
-anchor_right = 0.219444
-anchor_bottom = 0.0948617
-offset_left = 218.0
-offset_top = 74.0
-offset_right = 508.0
-offset_bottom = 105.0
+[node name="LineEdit" type="LineEdit" parent="ColorRect"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 44.0
+offset_right = 588.0
+offset_bottom = 121.0
 theme_override_font_sizes/font_size = 50
-placeholder_text = "Ingrese el nombre "
+theme_override_styles/normal = SubResource("StyleBoxTexture_da8j8")
+placeholder_text = "Ingrese el nombre"
+alignment = 1
 
-[node name="confirm" type="Button" parent="."]
-anchors_preset = -1
-anchor_left = -0.1875
-anchor_top = 0.110672
-anchor_right = -0.0777778
-anchor_bottom = 0.241107
-offset_left = 218.0
-offset_top = 110.731
-offset_right = 317.0
-offset_bottom = 141.731
-theme_override_font_sizes/font_size = 25
+[node name="confirm" type="Button" parent="ColorRect"]
+layout_mode = 0
+offset_left = 165.0
+offset_top = 140.0
+offset_right = 340.0
+offset_bottom = 197.0
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/hover = SubResource("StyleBoxTexture_wxfjg")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_qti3u")
+theme_override_styles/normal = SubResource("StyleBoxTexture_0hupm")
 text = "confirmar"
 
-[node name="cancel" type="Button" parent="."]
-offset_left = 287.0
-offset_top = 155.0
-offset_right = 473.0
-offset_bottom = 238.0
-theme_override_font_sizes/font_size = 25
-text = "cancel"
+[node name="cancel" type="Button" parent="ColorRect"]
+layout_mode = 0
+offset_left = 399.0
+offset_top = 140.0
+offset_right = 550.0
+offset_bottom = 197.0
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/hover = SubResource("StyleBoxTexture_d4bpn")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pfaw3")
+theme_override_styles/normal = SubResource("StyleBoxTexture_xbyjm")
+text = "cancelar"

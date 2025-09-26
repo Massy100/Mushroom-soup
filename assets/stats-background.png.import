@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bgagwh44wwcec"
-path="res://.godot/imported/care mushroom.png-21761ed537d75df39f07450946ad4e16.ctex"
+uid="uid://c7pedhtpxru0n"
+path="res://.godot/imported/stats-background.png-7d768337efeb1212dab7b4f1d7ea8bb5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/care mushroom.png"
-dest_files=["res://.godot/imported/care mushroom.png-21761ed537d75df39f07450946ad4e16.ctex"]
+source_file="res://assets/stats-background.png"
+dest_files=["res://.godot/imported/stats-background.png-7d768337efeb1212dab7b4f1d7ea8bb5.ctex"]
 
 [params]
 

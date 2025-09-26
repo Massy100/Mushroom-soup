@@ -1,6 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://b8w7un6fgcnoq"]
+[gd_scene load_steps=4 format=3 uid="uid://b8w7un6fgcnoq"]
 
-[ext_resource type="Texture2D" uid="uid://d4fyqb5vp0k5n" path="res://assets/stats background.png" id="1_3f7q0"]
+[ext_resource type="Texture2D" uid="uid://c7pedhtpxru0n" path="res://assets/stats-background.png" id="1_3f7q0"]
+[ext_resource type="Texture2D" uid="uid://b6255dp7ptyy8" path="res://assets/text-box.png" id="2_fk87l"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s45by"]
+texture = ExtResource("2_fk87l")
 
 [node name="stats" type="Control"]
 layout_mode = 3
@@ -15,50 +19,64 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="StatsBackground" type="Sprite2D" parent="."]
-position = Vector2(511.25, 208.3)
+position = Vector2(516, 305)
 scale = Vector2(0.390257, 0.390257)
 texture = ExtResource("1_3f7q0")
 
 [node name="health" type="Label" parent="StatsBackground"]
-offset_left = -337.898
-offset_top = -411.215
-offset_right = 347.102
-offset_bottom = -185.215
+offset_left = -200.509
+offset_top = -364.632
+offset_right = 254.491
+offset_bottom = -225.632
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 150
-text = "vida: 100"
+theme_override_font_sizes/font_size = 100
+text = "Vida: 100"
 
 [node name="happiness" type="Label" parent="StatsBackground"]
-offset_left = -331.522
-offset_top = -172.0
-offset_right = 344.478
-offset_bottom = 54.0
+offset_left = -318.38
+offset_top = -149.389
+offset_right = 332.62
+offset_bottom = -12.3887
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 150
-text = "feli: 100"
+theme_override_font_sizes/font_size = 100
+text = "Felicidad: 100"
 
 [node name="rest" type="Label" parent="StatsBackground"]
-offset_left = -337.898
-offset_top = 38.2523
-offset_right = 347.102
-offset_bottom = 264.252
+offset_left = -338.879
+offset_top = 47.9171
+offset_right = 346.121
+offset_bottom = 273.917
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 150
-text = "des: 100"
+theme_override_font_sizes/font_size = 100
+text = "Descanso: 100"
 
 [node name="clean" type="Label" parent="StatsBackground"]
-offset_left = -337.898
-offset_top = 245.454
-offset_right = 347.102
-offset_bottom = 471.454
+offset_left = -318.38
+offset_top = 247.785
+offset_right = 366.62
+offset_bottom = 473.785
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 150
-text = "lim: 100"
+theme_override_font_sizes/font_size = 100
+text = "Limpieza: 100"
+
+[node name="Label" type="Label" parent="."]
+offset_left = 368.0
+offset_top = 76.9999
+offset_right = 672.0
+offset_bottom = 146.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxTexture_s45by")
+text = "Estadisticas"
+horizontal_alignment = 1
+vertical_alignment = 1

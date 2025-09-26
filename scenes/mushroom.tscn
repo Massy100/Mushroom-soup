@@ -1,28 +1,28 @@
 [gd_scene load_steps=8 format=3 uid="uid://dgof60v6jjut4"]
 
-[ext_resource type="Texture2D" uid="uid://bgagwh44wwcec" path="res://assets/care mushroom.png" id="1_b0s10"]
+[ext_resource type="Texture2D" uid="uid://d3bcwr4a1pvpa" path="res://assets/care-mushroom.png" id="1_0bdi0"]
 [ext_resource type="Script" uid="uid://bjg30wlq6blmk" path="res://scripts/mushroom.gd" id="2_0bdi0"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_0bdi0"]
-atlas = ExtResource("1_b0s10")
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxrkd"]
+atlas = ExtResource("1_0bdi0")
 region = Rect2(0, 0, 879, 1078)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qxrkd"]
-atlas = ExtResource("1_b0s10")
-region = Rect2(0, 0, 879, 1039)
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bdi0"]
+atlas = ExtResource("1_0bdi0")
+region = Rect2(0, 0, 879, 1000)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6c3h1"]
-atlas = ExtResource("1_b0s10")
-region = Rect2(0, 0, 879, 1000)
+atlas = ExtResource("1_0bdi0")
+region = Rect2(0, 0, 879, 1039)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_f4pa7"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_0bdi0")
+"texture": SubResource("AtlasTexture_qxrkd")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_qxrkd")
+"texture": SubResource("AtlasTexture_0bdi0")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6c3h1")
@@ -40,7 +40,7 @@ position = Vector2(388, 971)
 scale = Vector2(0.513936, 0.527671)
 sprite_frames = SubResource("SpriteFrames_f4pa7")
 animation = &"mushroom-jump"
-frame_progress = 0.863157
+frame_progress = 0.49964
 script = ExtResource("2_0bdi0")
 
 [node name="Area2D" type="Area2D" parent="."]
