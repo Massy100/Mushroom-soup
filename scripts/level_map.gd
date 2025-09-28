@@ -45,15 +45,19 @@ func _on_level_selected(level_number: int):
 	
 	if level_number <= max_unlocked_level:
 		print("¡Cargando nivel ", level_number, "!")
-		# Aquí cargas tu nivel
 		
-		# get_tree().change_scene_to_file("res://levels/Level" + str(level_number) + ".tscn")
+		if LevelManager.level_exists(level_number):  # Cambio: LevelConfigManager → LevelManager
+			GameData.selected_level = level_number
+			get_tree().change_scene_to_file("res://scenes/combat.tscn")
+		else:
+			print("Error: Configuración del nivel ", level_number, " no encontrada")
 	else:
 		print("Nivel bloqueado")
 
 func unlock_next_level():
 	"""Llamar cuando el jugador complete un nivel"""
 	max_unlocked_level += 1
+	GameData.selected_level += 1
 	update_levels()
 	save_progress()
 
