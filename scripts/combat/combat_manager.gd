@@ -23,7 +23,7 @@ signal turn_changed(current_mushroom: Mushroom)
 @onready var message_label: Label = $CombatUI/MessageLabel
 @onready var ally_container: HBoxContainer = $CombatUI/AllyContainer
 @onready var enemy_container: HBoxContainer = $CombatUI/EnemyContainer
-@onready var background: TextureRect = $Background
+
 
 func _ready():
 	pass
@@ -38,8 +38,8 @@ func initialize_combat(level_number: int, ally_configs: Array = []) -> bool:
 	print("Inicializando combate para nivel: ", current_level_data.level_name)
 	
 	clear_mushrooms()
-	setup_level_background()
-	create_enemies_from_config()
+	#setup_level_background()
+	create_enemies_from_config() 
 	
 	if ally_configs.is_empty():
 		create_default_allies()
@@ -57,9 +57,9 @@ func clear_mushrooms():
 	ally_mushrooms.clear()
 	enemy_mushrooms.clear()
 
-func setup_level_background():
-	if current_level_data.background_texture and background:
-		background.texture = current_level_data.background_texture
+#func setup_level_background():
+	#if current_level_data.background_texture and background:
+		#background.texture = current_level_data.background_texture
 
 func create_enemies_from_config():
 	for enemy_config in current_level_data.enemy_configurations:
@@ -95,6 +95,7 @@ func create_mushroom_from_config(config, is_ally: bool) -> Mushroom:
 	mushroom.role = config.role
 	mushroom.type = config.type
 	mushroom.is_ally = is_ally
+	
 	
 	print("Creado: ", mushroom.get_full_description())
 	
@@ -195,7 +196,7 @@ func animate_attack(attacker_item: Mushroom, target_item: Mushroom):
 	tween.tween_property(attacker, "global_position", target_pos, 0.4)
 
 	# Flash del objetivo cuando el atacante llega
-	tween.tween_callback(flash_target.bind(target))
+	tween.tween_callback(flash_target.bind(target_item))
 	tween.tween_interval(0.3)
 
 	# Regresar a su posición original
@@ -238,7 +239,6 @@ func highlight_current_attacker(current_attacker: Mushroom):
 func highlight_available_targets():
 	var targets = enemy_mushrooms if selected_attacker.is_ally else ally_mushrooms
 	for mushroom in targets:
-		
 		mushroom.modulate = Color.LIGHT_BLUE
 
 func execute_ai_turn(ai_mushroom: Mushroom):

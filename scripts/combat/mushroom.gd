@@ -44,18 +44,24 @@ func _ready():
 	if health_bar:
 		health_bar.value = 100
 		health_bar.modulate = Color.GREEN
+
+	setup_sprite()
+
 	
-	match affiliation:
-		Affiliation.SETA:
-			modulate = Color.BROWN
-		Affiliation.MOHO:
-			modulate = Color.GREEN
-		Affiliation.LEVADURA:
-			modulate = Color.YELLOW
-	
-	# CONECTAR la señal del Area2D
-	if collision_area:
-		collision_area.input_event.connect(_on_collision_area_2d_input_event)
+
+func setup_sprite():
+	if sprite:
+		if is_ally:
+			if get_role_name() == "Tanque":
+				sprite.texture = load("res://assets/combat/ally-mushroom-2.png")
+			else:
+				sprite.texture = load("res://assets/combat/ally-mushroom.png")
+		else:
+			if get_role_name() == "Tanque":
+				sprite.texture = load("res://assets/combat/enemy-mushroom-2.png")
+			else:
+				sprite.texture = load("res://assets/combat/enemy-mushroom-1.png")
+				
 
 func get_affiliation_name() -> String:
 	match affiliation:

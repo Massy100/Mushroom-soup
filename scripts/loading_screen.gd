@@ -1,4 +1,5 @@
 extends Control
+class_name LoadingScreen
 
 # Referencias a los nodos
 @onready var progress_bar = $LoadingProgressBar
@@ -7,7 +8,7 @@ extends Control
 
 # Configuración
 const LOADING_TIME = 2.0  # 4 segundos
-const TARGET_SCENE = "res://scenes/main_menu.tscn"  # de momento va hacia el menu
+var next_scene_path: String
 
 # Variable para el tween
 var loading_tween: Tween
@@ -58,8 +59,10 @@ func _on_loading_complete():
 	await get_tree().create_timer(0.4).timeout
 	
 	# Cambiar a la siguiente escena
-	get_tree().change_scene_to_file(TARGET_SCENE)
-
+	if next_scene_path:
+		get_tree().change_scene_to_file(next_scene_path)
+	else:
+		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 # Función opcional para pausar/reanudar la carga
 func pause_loading():
 	if loading_tween:

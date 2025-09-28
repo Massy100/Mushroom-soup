@@ -6,6 +6,7 @@ class_name LevelMap
 # Configuración simple
 var max_unlocked_level: int = 1
 var level_buttons: Array[LevelButton] = []
+var loading_scene: LoadingScreen
 
 func _ready():
 	collect_all_level_buttons()
@@ -46,9 +47,14 @@ func _on_level_selected(level_number: int):
 	if level_number <= max_unlocked_level:
 		print("¡Cargando nivel ", level_number, "!")
 		
-		if LevelManager.level_exists(level_number):  # Cambio: LevelConfigManager → LevelManager
+		if LevelManager.level_exists(level_number):
 			GameData.selected_level = level_number
-			get_tree().change_scene_to_file("res://scenes/combat.tscn")
+			loading_scene = load("res://scenes/loading_screen.tscn").instantiate()
+			loading_scene.next_scene_path = "res://scenes/combat.tscn"
+			get_tree().root.add_child(loading_scene)
+
+			# Opcional: eliminar la escena actual si es necesario
+			get_tree().current_scene.queue_free()
 		else:
 			print("Error: Configuración del nivel ", level_number, " no encontrada")
 	else:

@@ -18,3 +18,4 @@ func _init(p_name: String = "", p_affiliation: Mushroom.Affiliation = Mushroom.A
 	affiliation = p_affiliation
 	max_hp = p_hp
 	position = p_position
+	
