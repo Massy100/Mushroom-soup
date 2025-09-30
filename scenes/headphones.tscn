@@ -1,5 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://3obed3etk1is"]
+[gd_scene load_steps=6 format=3 uid="uid://3obed3etk1is"]
 
+[ext_resource type="Script" uid="uid://blawa2dura4i6" path="res://scripts/headphones.gd" id="1_3vq5w"]
 [ext_resource type="Texture2D" uid="uid://btjp2407thmas" path="res://assets/objects.png" id="1_nqivr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nqivr"]
@@ -22,11 +23,9 @@ size = Vector2(182, 136)
 
 [node name="headphones" type="Control"]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_3vq5w")
 
 [node name="headphones" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_3vq5w")
@@ -36,3 +35,5 @@ sprite_frames = SubResource("SpriteFrames_3vq5w")
 [node name="headphones-collision" type="CollisionShape2D" parent="headphones/headphones-area"]
 position = Vector2(-1, 0)
 shape = SubResource("RectangleShape2D_8hg8p")
+
+[connection signal="input_event" from="headphones/headphones-area" to="." method="_on_headphonesarea_input_event"]

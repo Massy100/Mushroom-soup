@@ -8,36 +8,35 @@
 
 [node name="rack-objects" type="Control"]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
 
 [node name="Rack" type="Sprite2D" parent="."]
-position = Vector2(342.5, 817.906)
-scale = Vector2(0.744382, 0.744382)
+position = Vector2(348, 796.75)
+scale = Vector2(0.775281, 0.783596)
 texture = ExtResource("1_w4qot")
 
 [node name="headphones" parent="Rack" instance=ExtResource("2_3crat")]
-offset_left = -2.01511
-offset_top = -87.1945
-offset_right = -2.01511
-offset_bottom = -87.1945
+offset_left = -2.57971
+offset_top = -91.5651
+offset_right = -2.57971
+offset_bottom = -91.5651
 
 [node name="nutrient-bag" parent="Rack" instance=ExtResource("3_u2hvy")]
-position = Vector2(5, -322)
+offset_left = -3.0
+offset_top = -339.0
+offset_right = -3.0
+offset_bottom = -339.0
 scale = Vector2(0.824841, 0.842857)
 
 [node name="resting-pot" parent="Rack" instance=ExtResource("4_lbsaf")]
-offset_left = 5.0
-offset_top = 160.0
-offset_right = 5.0
-offset_bottom = 160.0
+offset_left = -2.5797
+offset_top = 145.802
+offset_right = -2.5797
+offset_bottom = 145.802
 scale = Vector2(1.08121, 0.978571)
 
 [node name="sponge" parent="Rack" instance=ExtResource("5_l25n5")]
-offset_left = -18.1358
-offset_top = 382.994
-offset_right = -18.1358
-offset_bottom = 382.994
+offset_left = -10.3188
+offset_top = 381.893
+offset_right = -10.3188
+offset_bottom = 381.893

@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://db8750slu7xt6"]
+[gd_scene load_steps=6 format=3 uid="uid://db8750slu7xt6"]
 
 [ext_resource type="Texture2D" uid="uid://btjp2407thmas" path="res://assets/objects.png" id="1_08lgv"]
+[ext_resource type="Script" uid="uid://d18oqp2lhtmy8" path="res://scripts/resting_pot.gd" id="1_dknvw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xtahy"]
 atlas = ExtResource("1_08lgv")
@@ -22,13 +23,12 @@ size = Vector2(127, 160)
 
 [node name="resting-pot" type="Control"]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
+script = ExtResource("1_dknvw")
 
 [node name="resting-pot" type="AnimatedSprite2D" parent="."]
+position = Vector2(9.53674e-07, -9.53674e-07)
+scale = Vector2(1.02369, 1.02369)
 sprite_frames = SubResource("SpriteFrames_dknvw")
 
 [node name="restingo-pot-area" type="Area2D" parent="resting-pot"]
@@ -36,3 +36,5 @@ sprite_frames = SubResource("SpriteFrames_dknvw")
 [node name="resting-pot-collision" type="CollisionShape2D" parent="resting-pot/restingo-pot-area"]
 position = Vector2(-6.5, 4)
 shape = SubResource("RectangleShape2D_7lpi1")
+
+[connection signal="input_event" from="resting-pot/restingo-pot-area" to="." method="_on_restingopotarea_input_event"]

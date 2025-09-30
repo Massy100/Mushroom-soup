@@ -1,5 +1,6 @@
-[gd_scene load_steps=5 format=3 uid="uid://clbvfvtuuv1jc"]
+[gd_scene load_steps=6 format=3 uid="uid://clbvfvtuuv1jc"]
 
+[ext_resource type="Script" uid="uid://41ouq4f0fpnd" path="res://scripts/nutrient_bag.gd" id="1_2f0cm"]
 [ext_resource type="Texture2D" uid="uid://btjp2407thmas" path="res://assets/objects.png" id="1_t5wxg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4hghl"]
@@ -22,11 +23,8 @@ size = Vector2(161, 206)
 
 [node name="nutrient-bag" type="Control"]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
+script = ExtResource("1_2f0cm")
 
 [node name="nutrient-bag" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_67agd")
@@ -36,3 +34,5 @@ sprite_frames = SubResource("SpriteFrames_67agd")
 [node name="nutrient-bag-collision" type="CollisionShape2D" parent="nutrient-bag/nutrient-bag-area"]
 position = Vector2(-1.5, 0)
 shape = SubResource("RectangleShape2D_ef7jw")
+
+[connection signal="input_event" from="nutrient-bag/nutrient-bag-area" to="." method="_on_nutrientbagarea_input_event"]
