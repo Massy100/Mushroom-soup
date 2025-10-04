@@ -35,4 +35,5 @@ sprite_frames = SubResource("SpriteFrames_67agd")
 position = Vector2(-1.5, 0)
 shape = SubResource("RectangleShape2D_ef7jw")
 
+[connection signal="area_entered" from="nutrient-bag/nutrient-bag-area" to="." method="_on_nutrientbagarea_area_entered"]
 [connection signal="input_event" from="nutrient-bag/nutrient-bag-area" to="." method="_on_nutrientbagarea_input_event"]

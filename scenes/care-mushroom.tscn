@@ -1,34 +1,21 @@
 [gd_scene load_steps=13 format=3 uid="uid://b0hmu5e8n52ek"]
 
 [ext_resource type="Script" uid="uid://dx8xo3d13r5lx" path="res://scripts/care_mushroom.gd" id="1_a8v2t"]
-[ext_resource type="Texture2D" uid="uid://ds1fsgcn7pdp3" path="res://images/Fondo.png" id="1_unoer"]
+[ext_resource type="Texture2D" uid="uid://d3dn2sdbjxawv" path="res://images/background-01.png" id="2_sqbg5"]
 [ext_resource type="PackedScene" uid="uid://btfothw6jowdu" path="res://scenes/rack-objects.tscn" id="3_nh16v"]
 [ext_resource type="PackedScene" uid="uid://b8w7un6fgcnoq" path="res://scenes/stats.tscn" id="4_p76pa"]
 [ext_resource type="PackedScene" uid="uid://cantib7t61irw" path="res://scenes/mushroom-info.tscn" id="5_p76pa"]
+[ext_resource type="Texture2D" uid="uid://dcbln018n6178" path="res://assets/tight-button.png" id="5_sqbg5"]
 [ext_resource type="Texture2D" uid="uid://bxq27ajjkhyji" path="res://assets/button-texture.png" id="7_y8twk"]
+[ext_resource type="PackedScene" uid="uid://cntiy02kpvr31" path="res://scenes/change-name.tscn" id="9_j17ja"]
 [ext_resource type="Texture2D" uid="uid://cuhnnkwhqvenr" path="res://assets/floot.png" id="9_rcjp6"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j17ja"]
-atlas = ExtResource("9_rcjp6")
-region = Rect2(0, 340, 486, 288)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_pa4uv"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j17ja")
-}],
-"loop": false,
-"name": &"floor",
-"speed": 5.0
-}]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sqbg5"]
 texture = ExtResource("7_y8twk")
 region_rect = Rect2(160, 288, 704, 416)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rcjp6"]
-texture = ExtResource("7_y8twk")
+texture = ExtResource("5_sqbg5")
 region_rect = Rect2(160, 288, 704, 416)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j17ja"]
@@ -43,62 +30,23 @@ offset_left = -5.0
 offset_top = 2.0
 offset_right = 723.0
 offset_bottom = 1290.0
-texture = ExtResource("1_unoer")
+texture = ExtResource("2_sqbg5")
 
-[node name="Floot" type="AnimatedSprite2D" parent="."]
-position = Vector2(365.5, 1161.5)
-scale = Vector2(1.72634, 1.11458)
-sprite_frames = SubResource("SpriteFrames_pa4uv")
-animation = &"floor"
-frame_progress = 1.0
+[node name="Floot" type="Sprite2D" parent="."]
+position = Vector2(359, 768)
+scale = Vector2(0.704102, 1)
+texture = ExtResource("9_rcjp6")
 
 [node name="back" type="Button" parent="."]
 offset_left = 30.0
 offset_top = 39.0
 offset_right = 253.0
 offset_bottom = 111.0
-theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 theme_override_styles/hover = SubResource("StyleBoxTexture_sqbg5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_rcjp6")
 theme_override_styles/normal = SubResource("StyleBoxTexture_j17ja")
 text = "Back"
-
-[node name="Gallery" type="Button" parent="."]
-offset_left = 31.0
-offset_top = 135.0
-offset_right = 254.0
-offset_bottom = 207.0
-theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 40
-theme_override_styles/hover = SubResource("StyleBoxTexture_sqbg5")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_rcjp6")
-theme_override_styles/normal = SubResource("StyleBoxTexture_j17ja")
-text = "Gallery"
 
 [node name="stats" parent="." instance=ExtResource("4_p76pa")]
 offset_left = 7.0
@@ -107,13 +55,20 @@ offset_right = 7.0
 offset_bottom = -51.0
 
 [node name="mushroom-info" parent="." instance=ExtResource("5_p76pa")]
-offset_left = 7.0
-offset_top = -193.0
-offset_right = 7.0
-offset_bottom = -193.0
+offset_left = 142.0
+offset_top = -72.0
+offset_right = 142.0
+offset_bottom = -72.0
 
 [node name="rack-objects" parent="." instance=ExtResource("3_nh16v")]
-offset_left = -210.0
-offset_top = -146.0
-offset_right = -210.0
-offset_bottom = -146.0
+offset_left = -226.0
+offset_top = -88.0
+offset_right = -226.0
+offset_bottom = -88.0
+
+[node name="change-name" parent="." instance=ExtResource("9_j17ja")]
+visible = false
+offset_left = -2.0
+offset_top = 506.0
+offset_right = 723.0
+offset_bottom = 736.0

@@ -5,6 +5,7 @@
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s45by"]
 texture = ExtResource("2_fk87l")
+region_rect = Rect2(22, 19, 1032, 279)
 
 [node name="stats" type="Control"]
 layout_mode = 3
@@ -16,51 +17,53 @@ scale = Vector2(0.390257, 0.390257)
 texture = ExtResource("1_3f7q0")
 
 [node name="health" type="Label" parent="StatsBackground"]
-offset_left = -241.0
-offset_top = -364.0
-offset_right = 241.0
-offset_bottom = -240.0
+offset_left = -345.926
+offset_top = -368.988
+offset_right = 136.074
+offset_bottom = -244.988
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 90
-text = "health: 100"
+text = "Health: 100"
 
 [node name="happiness" type="Label" parent="StatsBackground"]
-offset_left = -318.0
-offset_top = -143.0
-offset_right = 338.0
-offset_bottom = -19.0
+offset_left = -345.926
+offset_top = -135.808
+offset_right = 310.074
+offset_bottom = -11.808
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 90
 text = "Happiness: 100"
 
 [node name="rest" type="Label" parent="StatsBackground"]
-offset_left = -174.244
-offset_top = 59.0
-offset_right = 216.756
-offset_bottom = 183.0
+offset_left = -345.926
+offset_top = 66.6227
+offset_right = 45.0741
+offset_bottom = 190.623
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 90
 text = "Rest: 100"
 
 [node name="clean" type="Label" parent="StatsBackground"]
-offset_left = -292.115
-offset_top = 271.616
-offset_right = 349.885
-offset_bottom = 408.616
+offset_left = -345.926
+offset_top = 266.491
+offset_right = 296.074
+offset_bottom = 403.491
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 90
 text = "Cleaning: 100"
 
-[node name="Label" type="Label" parent="."]
+[node name="title" type="Label" parent="."]
 layout_mode = 0
 offset_left = 368.0
 offset_top = 76.9999
 offset_right = 672.0
 offset_bottom = 146.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxTexture_s45by")
 text = "Stats"

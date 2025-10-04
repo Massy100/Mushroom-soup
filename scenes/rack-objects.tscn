@@ -15,18 +15,18 @@ position = Vector2(348, 796.75)
 scale = Vector2(0.775281, 0.783596)
 texture = ExtResource("1_w4qot")
 
-[node name="headphones" parent="Rack" instance=ExtResource("2_3crat")]
-offset_left = -2.57971
-offset_top = -91.5651
-offset_right = -2.57971
-offset_bottom = -91.5651
-
 [node name="nutrient-bag" parent="Rack" instance=ExtResource("3_u2hvy")]
 offset_left = -3.0
 offset_top = -339.0
 offset_right = -3.0
 offset_bottom = -339.0
 scale = Vector2(0.824841, 0.842857)
+
+[node name="headphones" parent="Rack" instance=ExtResource("2_3crat")]
+offset_left = -2.57971
+offset_top = -91.5651
+offset_right = -2.57971
+offset_bottom = -91.5651
 
 [node name="resting-pot" parent="Rack" instance=ExtResource("4_lbsaf")]
 offset_left = -2.5797

@@ -56,5 +56,4 @@ frame_progress = 0.931888
 
 [node name="mushroom-collision" type="CollisionShape2D" parent="mushroom/mushroom-area"]
 position = Vector2(-5.54224, 170.808)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_0bdi0")
