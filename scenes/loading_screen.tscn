@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://d142qcty3hhmt"]
+[gd_scene load_steps=5 format=3 uid="uid://d142qcty3hhmt"]
 
-[ext_resource type="Script" uid="uid://dvaxpowx5exau" path="res://scripts/loading_screen.gd" id="1_ku3bi"]
-[ext_resource type="Texture2D" uid="uid://dyx63132sfgv6" path="res://assets/bg-loading-bar.png" id="2_ku3bi"]
-[ext_resource type="Texture2D" uid="uid://c3rbkxed2cwq6" path="res://assets/loading-bar.png" id="3_5phy8"]
+[ext_resource type="Script" uid="uid://6wmns3hpjs6i" path="res://scripts/loading_screen.gd" id="1_ku3bi"]
+[ext_resource type="Texture2D" uid="uid://ch0cbf5m8o3yr" path="res://assets/bg-loading-bar.png" id="2_ku3bi"]
+[ext_resource type="Texture2D" uid="uid://7yvwhhbh8x3u" path="res://assets/loading-bar.png" id="3_5phy8"]
+[ext_resource type="AudioStream" uid="uid://clgw4xipd63ec" path="res://audio/Waiting for Spores.wav" id="4_5phy8"]
 
 [node name="LoadingScreen" type="Control"]
 layout_mode = 3
@@ -57,3 +58,6 @@ theme_override_font_sizes/font_size = 50
 text = "Loading"
 
 [node name="Timer" type="Timer" parent="."]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_5phy8")

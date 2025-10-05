@@ -1,0 +1,198 @@
+[gd_scene load_steps=12 format=3 uid="uid://r7njcwv8ctuy"]
+
+[ext_resource type="Texture2D" uid="uid://dly44ua0cepmp" path="res://assets/button-texture.png" id="1_f4mfi"]
+[ext_resource type="Script" uid="uid://b3rr5e2r2b4jg" path="res://scripts/clouds.gd" id="1_r6d6q"]
+[ext_resource type="Texture2D" uid="uid://d4clppej5yvgw" path="res://assets/cloud-texture.png" id="2_6wm04"]
+[ext_resource type="Texture2D" uid="uid://dmlfigraoy1mf" path="res://assets/text.png" id="3_6wm04"]
+[ext_resource type="Texture2D" uid="uid://cbqm157wwrj4v" path="res://assets/barrita.png" id="5_4ppmf"]
+[ext_resource type="Texture2D" uid="uid://cxwqhuc6op3yw" path="res://assets/menos_amarillo.png" id="7_am25x"]
+[ext_resource type="Texture2D" uid="uid://de8nbcqro1u8b" path="res://assets/menos_azul.png" id="7_uhhto"]
+[ext_resource type="Texture2D" uid="uid://dtydux522cisj" path="res://assets/mas_azul.png" id="9_1g033"]
+[ext_resource type="Texture2D" uid="uid://l06ql3ysaxo7" path="res://assets/mas_amarillo.png" id="9_4ppmf"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_es4n0"]
+texture = ExtResource("1_f4mfi")
+expand_margin_left = 60.0
+expand_margin_top = 80.0
+expand_margin_right = 60.0
+expand_margin_bottom = 87.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gis3k"]
+resource_local_to_scene = true
+texture = ExtResource("1_f4mfi")
+expand_margin_left = 60.0
+expand_margin_top = 80.0
+expand_margin_right = 60.0
+expand_margin_bottom = 87.0
+modulate_color = Color(1, 1, 1, 0.701961)
+
+[node name="Settings" type="Node2D"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = 34.0
+offset_right = 755.0
+offset_bottom = 1277.0
+color = Color(0.278431, 0.227451, 0.470588, 1)
+
+[node name="Back" type="Button" parent="ColorRect"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.154613
+anchor_top = 0.731402
+anchor_right = 0.206657
+anchor_bottom = 0.731402
+offset_left = 69.524
+offset_top = 58.0
+offset_right = 337.0
+offset_bottom = 201.0
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxTexture_es4n0")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_gis3k")
+theme_override_styles/normal = SubResource("StyleBoxTexture_es4n0")
+text = "Back
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="Clouds" type="Node2D" parent="."]
+script = ExtResource("1_r6d6q")
+
+[node name="Cloud1" type="Sprite2D" parent="Clouds"]
+position = Vector2(167, 124)
+scale = Vector2(0.267578, 0.233398)
+texture = ExtResource("2_6wm04")
+
+[node name="Cloud2" type="Sprite2D" parent="Clouds"]
+position = Vector2(562, 637)
+scale = Vector2(0.267578, 0.233398)
+texture = ExtResource("2_6wm04")
+
+[node name="Cloud3" type="Sprite2D" parent="Clouds"]
+position = Vector2(137, 1182)
+scale = Vector2(0.267578, 0.233398)
+texture = ExtResource("2_6wm04")
+
+[node name="Cloud4" type="Sprite2D" parent="Clouds"]
+position = Vector2(147, 404)
+scale = Vector2(0.267578, 0.233398)
+texture = ExtResource("2_6wm04")
+
+[node name="TextureButton" type="TextureButton" parent="."]
+clip_contents = true
+offset_left = 176.0
+offset_top = 191.0
+offset_right = 3.58002e+07
+offset_bottom = 1.55002e+07
+scale = Vector2(1e-05, 1e-05)
+texture_normal = ExtResource("3_6wm04")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton2" type="TextureButton" parent="."]
+clip_contents = true
+offset_left = 183.0
+offset_top = 527.0
+offset_right = 3.58002e+07
+offset_bottom = 1.55005e+07
+scale = Vector2(1e-05, 1e-05)
+texture_normal = ExtResource("3_6wm04")
+stretch_mode = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="."]
+offset_left = 279.0
+offset_top = 229.0
+offset_right = 449.0
+offset_bottom = 302.0
+theme_override_font_sizes/font_size = 50
+text = "Music"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 277.0
+offset_top = 566.0
+offset_right = 447.0
+offset_bottom = 639.0
+theme_override_font_sizes/font_size = 50
+text = "Effects"
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureButton3" type="TextureButton" parent="."]
+offset_left = 223.0
+offset_top = 419.0
+offset_right = 1303.0
+offset_bottom = 636.0
+scale = Vector2(0.25, 0.25)
+size_flags_horizontal = 0
+size_flags_vertical = 0
+texture_normal = ExtResource("5_4ppmf")
+stretch_mode = 0
+
+[node name="HSlider" type="HSlider" parent="TextureButton3"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = -132.0
+offset_right = 361.0
+offset_bottom = 24.0
+scale = Vector2(3, 3)
+value = 50.0
+
+[node name="TextureButton6" type="TextureButton" parent="."]
+offset_left = 231.0
+offset_top = 761.0
+offset_right = 1311.0
+offset_bottom = 986.0
+scale = Vector2(0.25, 0.25)
+texture_normal = ExtResource("5_4ppmf")
+stretch_mode = 0
+
+[node name="HSlider" type="HSlider" parent="TextureButton6"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 359.0
+offset_bottom = 77.0
+scale = Vector2(3, 3)
+value = 50.0
+
+[node name="TextureButton4" type="TextureButton" parent="."]
+offset_left = 138.0
+offset_top = 414.0
+offset_right = 7.00014e+06
+offset_bottom = 5.90042e+06
+scale = Vector2(1e-05, 1e-05)
+texture_normal = ExtResource("7_uhhto")
+stretch_mode = 0
+
+[node name="TextureButton8" type="TextureButton" parent="."]
+offset_left = 135.0
+offset_top = 756.0
+offset_right = 7.00014e+06
+offset_bottom = 5.90076e+06
+scale = Vector2(1e-05, 1e-05)
+texture_normal = ExtResource("7_am25x")
+stretch_mode = 0
+
+[node name="TextureButton5" type="TextureButton" parent="."]
+offset_left = 495.0
+offset_top = 412.0
+offset_right = 7.0005e+06
+offset_bottom = 5.90042e+06
+scale = Vector2(1e-05, 1e-05)
+texture_normal = ExtResource("9_1g033")
+stretch_mode = 0
+
+[node name="TextureButton7" type="TextureButton" parent="."]
+offset_left = 508.0
+offset_top = 761.0
+offset_right = 7.00051e+06
+offset_bottom = 5.90077e+06
+scale = Vector2(1e-05, 1e-05)
+texture_normal = ExtResource("9_4ppmf")
+stretch_mode = 0
+
+[connection signal="pressed" from="ColorRect/Back" to="Clouds" method="_on_back_pressed"]
+[connection signal="value_changed" from="TextureButton3/HSlider" to="Clouds" method="_on_h_slider_value_changed"]
+[connection signal="value_changed" from="TextureButton6/HSlider" to="Clouds" method="_on_h_slider_value_changed"]

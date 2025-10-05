@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://tyouskvq2iro"]
 
-[ext_resource type="Script" uid="uid://cu3ekbwre855c" path="res://scripts/level_map.gd" id="1_uex8f"]
-[ext_resource type="Texture2D" uid="uid://dxaffjdri4hp5" path="res://assets/button-texture.png" id="3_26e65"]
+[ext_resource type="Script" uid="uid://8n7ki1do04c3" path="res://scripts/level_map.gd" id="1_uex8f"]
+[ext_resource type="Texture2D" uid="uid://dly44ua0cepmp" path="res://assets/button-texture.png" id="3_26e65"]
 [ext_resource type="PackedScene" uid="uid://bdu47gyecmom6" path="res://scenes/level_button.tscn" id="3_e7mj4"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12kai"]
