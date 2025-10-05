@@ -24,7 +24,7 @@ offset_bottom = -244.988
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 90
-text = "Health: 100"
+text = "Health: "
 
 [node name="happiness" type="Label" parent="StatsBackground"]
 offset_left = -345.926
@@ -34,7 +34,7 @@ offset_bottom = -11.808
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 90
-text = "Happiness: 100"
+text = "Happiness: "
 
 [node name="rest" type="Label" parent="StatsBackground"]
 offset_left = -345.926
@@ -44,7 +44,7 @@ offset_bottom = 190.623
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 90
-text = "Rest: 100"
+text = "Rest: "
 
 [node name="clean" type="Label" parent="StatsBackground"]
 offset_left = -345.926
@@ -54,7 +54,7 @@ offset_bottom = 403.491
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 90
-text = "Cleaning: 100"
+text = "Cleaning: "
 
 [node name="title" type="Label" parent="."]
 layout_mode = 0

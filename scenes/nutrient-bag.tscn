@@ -30,10 +30,27 @@ script = ExtResource("1_2f0cm")
 sprite_frames = SubResource("SpriteFrames_67agd")
 
 [node name="nutrient-bag-area" type="Area2D" parent="nutrient-bag"]
+collision_layer = 16
 
 [node name="nutrient-bag-collision" type="CollisionShape2D" parent="nutrient-bag/nutrient-bag-area"]
 position = Vector2(-1.5, 0)
 shape = SubResource("RectangleShape2D_ef7jw")
+
+[node name="amount" type="Label" parent="nutrient-bag"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -166.5
+offset_top = -134.5
+offset_right = -147.5
+offset_bottom = -111.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="area_entered" from="nutrient-bag/nutrient-bag-area" to="." method="_on_nutrientbagarea_area_entered"]
 [connection signal="input_event" from="nutrient-bag/nutrient-bag-area" to="." method="_on_nutrientbagarea_input_event"]

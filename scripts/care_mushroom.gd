@@ -49,3 +49,4 @@ func change_name():
 	
 func set_custom_cursor():
 	Input.set_custom_mouse_cursor(cursor_style)
+	
