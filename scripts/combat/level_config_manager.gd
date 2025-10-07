@@ -27,7 +27,6 @@ func setup_level_configurations():
 	var level_3_enemies = [
 		create_enemy_config("Guardián Levadura", Mushroom.Affiliation.LEVADURA, 90, Mushroom.Role.TANQUE, Mushroom.Type.PROPAGACION),
 		create_enemy_config("Protector Seta", Mushroom.Affiliation.SETA, 85, Mushroom.Role.DPS, Mushroom.Type.VENENO),
-		create_enemy_config("Defensor Moho", Mushroom.Affiliation.MOHO, 95, Mushroom.Role.CONTROLADOR, Mushroom.Type.ALUCINOGENO)
 	]
 	var level_3 = LevelData.new(3, "Trío Equilibrado", level_3_enemies)
 	level_configurations[3] = level_3

@@ -1,7 +1,6 @@
 extends Control
 class_name Mushroom
 
-# ATRIBUTOS PRINCIPALES (sin cambios)
 enum Affiliation {
 	SETA,
 	MOHO,
@@ -33,9 +32,12 @@ enum Type {
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var health_bar: ProgressBar = $HealthBar
 @onready var name_label: Label = $NameLabel
-@onready var collision_area: Area2D = $CollisionArea2D  # Referencia al Area2D
+@onready var collision_area: Area2D = $CollisionArea2D
 
-# NUEVA SEÑAL para comunicarse con CombatManager
+# Variable para almacenar la escala original
+var original_scale: Vector2
+
+# SEÑAL para comunicarse con CombatManager
 signal mushroom_clicked(mushroom: Mushroom)
 
 func _ready():
@@ -44,10 +46,12 @@ func _ready():
 	if health_bar:
 		health_bar.value = 100
 		health_bar.modulate = Color.GREEN
-
-	setup_sprite()
-
 	
+	# Guardar la escala original del sprite
+	if sprite:
+		original_scale = sprite.scale
+	
+	setup_sprite()
 
 func setup_sprite():
 	if sprite:
@@ -61,7 +65,22 @@ func setup_sprite():
 				sprite.texture = load("res://assets/combat/enemy-mushroom-2.png")
 			else:
 				sprite.texture = load("res://assets/combat/enemy-mushroom-1.png")
-				
+
+# Función para destacar como atacante actual
+func set_as_current_attacker(is_current: bool):
+	if sprite:
+		if is_current:
+			sprite.scale = original_scale * 1.3
+		else:
+			sprite.scale = original_scale
+			modulate = Color.WHITE
+
+# Función para resaltar como objetivo disponible
+func set_as_available_target(is_available: bool):
+	if is_available:
+		modulate = Color(1.2, 1.2, 1.2)  # Brillo sutil
+	else:
+		modulate = Color.WHITE
 
 func get_affiliation_name() -> String:
 	match affiliation:

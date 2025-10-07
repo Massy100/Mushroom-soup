@@ -6,7 +6,9 @@ var player_ally_configs: Array = []
 func setup_player_allies() -> Array:
 	var allies = [
 		create_ally_config("Mi Fungi", Mushroom.Affiliation.SETA, 120, Mushroom.Role.DPS, Mushroom.Type.VENENO),
-		create_ally_config("Mi Shroom", Mushroom.Affiliation.MOHO, 110, Mushroom.Role.TANQUE, Mushroom.Type.PROPAGACION)
+		create_ally_config("Mi Shroom", Mushroom.Affiliation.MOHO, 110, Mushroom.Role.TANQUE, Mushroom.Type.PROPAGACION),
+		create_ally_config("Mi Tercer Shroom", Mushroom.Affiliation.MOHO, 110, Mushroom.Role.TANQUE, Mushroom.Type.PROPAGACION),
+
 	]
 	return allies
 

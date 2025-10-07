@@ -226,20 +226,26 @@ func next_turn():
 		execute_ai_turn(current_mushroom)
 
 func highlight_current_attacker(current_attacker: Mushroom):
+	# Resetear todos los hongos a su estado normal
 	for mushroom in ally_mushrooms + enemy_mushrooms:
-		mushroom.modulate = Color.WHITE
+		mushroom.set_as_current_attacker(false)
 	
-	current_attacker.modulate = Color.YELLOW
+	# Destacar el atacante actual con escala aumentada
+	current_attacker.set_as_current_attacker(true)
 	selected_attacker = current_attacker
 	
 	current_state = CombatState.SELECTING_TARGET
 	update_message("Turno de " + current_attacker.character_name + ". Selecciona un objetivo enemigo.")
 	highlight_available_targets()
 
+
+
 func highlight_available_targets():
 	var targets = enemy_mushrooms if selected_attacker.is_ally else ally_mushrooms
+	
 	for mushroom in targets:
-		mushroom.modulate = Color.LIGHT_BLUE
+		if mushroom.current_hp > 0:
+			mushroom.set_as_available_target(true)
 
 func execute_ai_turn(ai_mushroom: Mushroom):
 	update_message(ai_mushroom.character_name + " está eligiendo objetivo...")
