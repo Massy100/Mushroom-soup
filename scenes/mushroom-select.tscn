@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dpyfkvghqm6c1"]
 
-[ext_resource type="Texture2D" uid="uid://bejxpjtbtnbsf" path="res://assets/care-mushroom.png" id="1_6b3fc"]
+[ext_resource type="Texture2D" uid="uid://bc4hski3875d" path="res://assets/basic-mushroom.png" id="1_26i34"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_52xhm"]
 radius = 115.109
@@ -8,18 +8,16 @@ radius = 115.109
 [node name="mushroom-select" type="Control"]
 layout_mode = 3
 anchors_preset = 0
-mouse_filter = 2
 
 [node name="mushroom" type="Sprite2D" parent="."]
 position = Vector2(-7.62939e-06, 1.52588e-05)
 scale = Vector2(0.131115, 0.131115)
-texture = ExtResource("1_6b3fc")
+texture = ExtResource("1_26i34")
 
-[node name="Area2D" type="Area2D" parent="mushroom"]
+[node name="mushroom-area" type="Area2D" parent="mushroom"]
 position = Vector2(0, 371.755)
-scale = Vector2(1, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="mushroom/Area2D"]
+[node name="mushroom-collision" type="CollisionShape2D" parent="mushroom/mushroom-area"]
 position = Vector2(0, -371.756)
 scale = Vector2(4.47898, 4.47898)
 shape = SubResource("CircleShape2D_52xhm")

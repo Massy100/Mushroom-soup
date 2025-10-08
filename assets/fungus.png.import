@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bejxpjtbtnbsf"
-path="res://.godot/imported/care-mushroom.png-c778683862ef0723b71256497a0fc79b.ctex"
+uid="uid://dytbdfichupx0"
+path="res://.godot/imported/fungus.png-a69ba203295ea72438931961b53967b4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/care-mushroom.png"
-dest_files=["res://.godot/imported/care-mushroom.png-c778683862ef0723b71256497a0fc79b.ctex"]
+source_file="res://assets/fungus.png"
+dest_files=["res://.godot/imported/fungus.png-a69ba203295ea72438931961b53967b4.ctex"]
 
 [params]
 
