@@ -17,4 +17,4 @@ func _on_settings_pressed() -> void:
 
 
 func _on_options_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/loading_screen.tscn")
+	get_tree().change_scene_to_file("res://scenes/obtain_mushroom_scene.tscn")
