@@ -11,8 +11,14 @@ config_version=5
 [application]
 
 config/name="mushroom-soup"
+run/main_scene="uid://fqmqiaij7la1"
 config/features=PackedStringArray("4.4", "Mobile")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameData="*res://scripts/combat/game_data.gd"
+LevelManager="*res://scripts/combat/level_config_manager.gd"
 
 [display]
 
@@ -28,6 +34,11 @@ left_click={
 ]
 }
 
+window/size/initial_position_type=0
+window/size/resizable=false
+window/stretch/mode="viewport"
+window/handheld/orientation=1
+
 [input_devices]
 
 pointing/emulate_touch_from_mouse=true
@@ -35,3 +46,4 @@ pointing/emulate_touch_from_mouse=true
 [rendering]
 
 renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
