@@ -1,0 +1,57 @@
+[gd_scene load_steps=6 format=3 uid="uid://3obed3etk1is"]
+
+[ext_resource type="Script" uid="uid://blawa2dura4i6" path="res://scripts/headphones.gd" id="1_3vq5w"]
+[ext_resource type="Texture2D" uid="uid://btjp2407thmas" path="res://assets/objects.png" id="1_nqivr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nqivr"]
+atlas = ExtResource("1_nqivr")
+region = Rect2(0, 340, 314, 245)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3vq5w"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nqivr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8hg8p"]
+size = Vector2(182, 136)
+
+[node name="headphones" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_3vq5w")
+
+[node name="headphones" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_3vq5w")
+
+[node name="headphones-area" type="Area2D" parent="headphones"]
+collision_layer = 2
+
+[node name="headphones-collision" type="CollisionShape2D" parent="headphones/headphones-area"]
+position = Vector2(-1, 0)
+shape = SubResource("RectangleShape2D_8hg8p")
+
+[node name="amount" type="Label" parent="headphones"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -166.5
+offset_top = -150.0
+offset_right = -147.5
+offset_bottom = -95.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="area_entered" from="headphones/headphones-area" to="." method="_on_headphonesarea_area_entered"]
+[connection signal="input_event" from="headphones/headphones-area" to="." method="_on_headphonesarea_input_event"]

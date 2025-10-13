@@ -1,0 +1,59 @@
+[gd_scene load_steps=8 format=3 uid="uid://dgof60v6jjut4"]
+
+[ext_resource type="Texture2D" uid="uid://d3bcwr4a1pvpa" path="res://assets/care-mushroom.png" id="1_0bdi0"]
+[ext_resource type="Script" uid="uid://bjg30wlq6blmk" path="res://scripts/mushroom.gd" id="2_0bdi0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0bdi0"]
+atlas = ExtResource("1_0bdi0")
+region = Rect2(0, 0, 879, 1078)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxrkd"]
+atlas = ExtResource("1_0bdi0")
+region = Rect2(0, 0, 879, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6c3h1"]
+atlas = ExtResource("1_0bdi0")
+region = Rect2(0, 0, 879, 1039)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_b0s10"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0bdi0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxrkd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6c3h1")
+}],
+"loop": true,
+"name": &"mushroom-jump",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0bdi0"]
+size = Vector2(485.501, 581.172)
+
+[node name="mushroom" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_0bdi0")
+
+[node name="mushroom" type="AnimatedSprite2D" parent="."]
+position = Vector2(360, 1097)
+scale = Vector2(0.31314, 0.319112)
+sprite_frames = SubResource("SpriteFrames_b0s10")
+animation = &"mushroom-jump"
+frame = 2
+frame_progress = 0.931888
+
+[node name="mushroom-area" type="Area2D" parent="mushroom"]
+
+[node name="mushroom-collision" type="CollisionShape2D" parent="mushroom/mushroom-area"]
+position = Vector2(-5.54224, 170.808)
+shape = SubResource("RectangleShape2D_0bdi0")
