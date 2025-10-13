@@ -23,7 +23,7 @@ signal turn_changed(current_mushroom: Mushroom)
 @onready var message_label: Label = $CombatUI/MessageLabel
 @onready var ally_container: HBoxContainer = $CombatUI/AllyContainer
 @onready var enemy_container: HBoxContainer = $CombatUI/EnemyContainer
-
+@onready var reserve_container: HBoxContainer = $CombatUI/ReserveContainer
 
 func _ready():
 	pass
@@ -35,7 +35,7 @@ func initialize_combat(level_number: int, ally_configs: Array = []) -> bool:
 		print("Error: No se pudo cargar la configuración del nivel ", level_number)
 		return false
 	
-	print("Inicializando combate para nivel: ", current_level_data.level_name)
+	# print("Inicializando combate para nivel: ", current_level_data.level_name)
 	
 	clear_mushrooms()
 	#setup_level_background()
@@ -96,14 +96,15 @@ func create_mushroom_from_config(config, is_ally: bool) -> Mushroom:
 	mushroom.type = config.type
 	mushroom.is_ally = is_ally
 	
-	
-	print("Creado: ", mushroom.get_full_description())
-	
 	if config.sprite_texture:
 		mushroom.sprite.texture = config.sprite_texture
 	
 	if is_ally:
 		ally_container.add_child(mushroom)
+		if ally_container.get_child_count() >= 2:
+			reserve_container.add_child(mushroom)
+		pass
+	
 	else:
 		enemy_container.add_child(mushroom)
 	mushroom.mushroom_clicked.connect(_on_mushroom_clicked)
@@ -120,15 +121,18 @@ func start_combat():
 func create_turn_order():
 	turn_order.clear()
 	var all_mushrooms = ally_mushrooms + enemy_mushrooms
-	all_mushrooms.shuffle()
 	turn_order = all_mushrooms
 
 func _on_mushroom_clicked(clicked_mushroom: Mushroom):
-	print("CombatManager recibió click de: ", clicked_mushroom.character_name)
-	print("Los tipos del hongo son:", clicked_mushroom.get_art())
+	# print("CombatManager recibió click de: ", clicked_mushroom.character_name)
 	
 	# Solo procesar si estamos esperando selección de objetivo
 	if current_state != CombatState.SELECTING_TARGET:
+		return
+	
+	# Verificar que el objetivo esté vivo
+	if not clicked_mushroom.is_alive():
+		update_message(clicked_mushroom.character_name + " ya está derrotado!")
 		return
 	
 	# Determinar si el mushroom clickeado es un objetivo válido
@@ -136,8 +140,10 @@ func _on_mushroom_clicked(clicked_mushroom: Mushroom):
 	
 	if clicked_mushroom in valid_targets:
 		execute_attack(selected_attacker, clicked_mushroom)
+		clicked_mushroom.update_health_display()
 	else:
-		print("Objetivo no válido: ", clicked_mushroom.character_name)
+		update_message(clicked_mushroom.character_name + " es un aliado (y no eres healer)!")
+		# print("Objetivo no válido: ", clicked_mushroom.character_name)
 
 #func _input(event):
 	#if event is InputEventMouseButton and event.pressed:
@@ -164,15 +170,20 @@ func execute_attack(attacker: Mushroom, target: Mushroom):
 	current_state = CombatState.EXECUTING_ATTACK
 	
 	update_message(attacker.character_name + " ataca a " + target.character_name + "!")
-	
+
 	await animate_attack(attacker, target)
-	
+	target.take_damage(attacker.damage)
+
+	# Verificar si el objetivo murió
+	if not target.is_alive():
+		update_message(target.character_name + " ha sido derrotado!")
+
 	update_message("¡Ataque completado!")
-	
+
 	attack_animation_completed.emit(attacker, target)
-	
+
 	await get_tree().create_timer(1.0).timeout
-	
+
 	next_turn()
 
 func animate_attack(attacker_item: Mushroom, target_item: Mushroom):
@@ -212,19 +223,46 @@ func flash_target(target: Mushroom):
 	flash_tween.tween_property(target, "modulate", Color.WHITE, 0.1)
 
 func next_turn():
-	current_turn_index = (current_turn_index + 1) % turn_order.size()
-	var current_mushroom = turn_order[current_turn_index]
+	# Buscar el siguiente hongo vivo
+	var attempts = 0
+	var max_attempts = turn_order.size()
+	await get_tree().create_timer(1.0).timeout
 	
-	turn_changed.emit(current_mushroom)
 	
-	if current_mushroom.is_ally:
-		current_state = CombatState.SELECTING_ATTACKER
-		update_message("Turno de " + current_mushroom.character_name + ". Selecciona un objetivo.")
-		highlight_current_attacker(current_mushroom)
-	else:
-		current_state = CombatState.ENEMY_TURN
-		execute_ai_turn(current_mushroom)
+	while attempts < max_attempts:
+		current_turn_index = (current_turn_index + 1) % turn_order.size()
+		var current_mushroom = turn_order[current_turn_index]
+		
+		# Si el hongo está vivo, es su turno
+		if current_mushroom.is_alive():
+			turn_changed.emit(current_mushroom)
+			
+			if current_mushroom.is_ally:
+				current_state = CombatState.SELECTING_ATTACKER
+				update_message("Turno de " + current_mushroom.character_name + ". Selecciona un objetivo.")
+				highlight_current_attacker(current_mushroom)
+				check_combat_end()
+				
+			else:
+				current_state = CombatState.ENEMY_TURN
+				highlight_current_attacker(current_mushroom)
+				execute_ai_turn(current_mushroom)
+			return
+		
+		attempts += 1
+	
 
+func check_combat_end():
+	var allies_alive = ally_mushrooms.filter(func(m): return m.is_alive()).size()
+	var enemies_alive = enemy_mushrooms.filter(func(m): return m.is_alive()).size()
+	
+	if allies_alive == 0:
+		update_message("¡Has sido derrotado!")
+		# Aquí puedes agregar lógica de Game Over
+	elif enemies_alive == 0:
+		update_message("¡Victoria! Has derrotado a todos los enemigos!")
+		# Aquí puedes agregar lógica de Victoria
+		
 func highlight_current_attacker(current_attacker: Mushroom):
 	# Resetear todos los hongos a su estado normal
 	for mushroom in ally_mushrooms + enemy_mushrooms:
@@ -239,23 +277,28 @@ func highlight_current_attacker(current_attacker: Mushroom):
 	highlight_available_targets()
 
 
-
 func highlight_available_targets():
 	var targets = enemy_mushrooms if selected_attacker.is_ally else ally_mushrooms
 	
 	for mushroom in targets:
-		if mushroom.current_hp > 0:
+		if mushroom.is_alive():  # Solo hongos vivos
 			mushroom.set_as_available_target(true)
+		else:
+			mushroom.set_as_available_target(false)
 
 func execute_ai_turn(ai_mushroom: Mushroom):
 	update_message(ai_mushroom.character_name + " está eligiendo objetivo...")
+
+	var available_allies = ally_mushrooms.filter(func(m): return m != null and m.is_alive())
 	
-	await get_tree().create_timer(1.5).timeout
-	
-	var available_allies = ally_mushrooms.filter(func(m): return m != null)
 	if available_allies.size() > 0:
 		var target = available_allies[randi() % available_allies.size()]
-		execute_attack(ai_mushroom, target)
+		if target.is_alive_:
+			await get_tree().create_timer(1.5).timeout
+			execute_attack(ai_mushroom, target)
+		else:
+			await get_tree().create_timer(1.5).timeout
+			execute_ai_turn(ai_mushroom)
 
 func update_message(text: String):
 	if message_label:

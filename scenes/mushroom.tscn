@@ -1,11 +1,23 @@
-[gd_scene load_steps=4 format=3 uid="uid://dnddvmx4ln8m8"]
+[gd_scene load_steps=7 format=3 uid="uid://dnddvmx4ln8m8"]
 
 [ext_resource type="Script" uid="uid://b8qvf3w5y5mxi" path="res://scripts/combat/mushroom.gd" id="1_0bdi0"]
 [ext_resource type="Texture2D" uid="uid://cqi5io3vux8fr" path="res://assets/combat/ally-mushroom.png" id="1_b0s10"]
+[ext_resource type="Texture2D" uid="uid://hdvwy2uwp7oi" path="res://assets/combat/mushroom-base.png" id="2_qxrkd"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0bdi0"]
 radius = 66.0
 height = 172.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0bdi0"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxrkd"]
+bg_color = Color(0.185152, 0.720839, 5.77569e-07, 1)
 
 [node name="Mushroom" type="Control"]
 custom_minimum_size = Vector2(200, 200)
@@ -15,9 +27,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -131.0
+offset_left = -100.0
 offset_top = -100.0
-offset_right = 69.0
+offset_right = 100.0
 offset_bottom = 100.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -33,6 +45,15 @@ position = Vector2(112, 98)
 position = Vector2(-10, -2)
 shape = SubResource("CapsuleShape2D_0bdi0")
 
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 114.0
+offset_right = 196.0
+offset_bottom = 269.0
+texture = ExtResource("2_qxrkd")
+expand_mode = 1
+
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(107, 100)
 scale = Vector2(0.166098, 0.152597)
@@ -45,13 +66,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -61.0
-offset_top = -107.0
-offset_right = 73.0
-offset_bottom = -80.0
+offset_left = -58.0
+offset_top = 117.0
+offset_right = 70.0
+offset_bottom = 126.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/background = SubResource("StyleBoxFlat_0bdi0")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qxrkd")
 value = 50.0
 show_percentage = false
 
@@ -62,10 +85,10 @@ anchor_left = 0.444
 anchor_top = 0.376
 anchor_right = 0.444
 anchor_bottom = 0.376
-offset_left = -17.8
-offset_top = -105.2
-offset_right = 54.2
-offset_bottom = -82.2
+offset_left = -18.8
+offset_top = 116.8
+offset_right = 55.2
+offset_bottom = 139.8
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)

@@ -89,7 +89,7 @@ anchor_top = 0.158
 anchor_right = 1.0
 anchor_bottom = 0.553
 offset_top = -0.240005
-offset_bottom = 34.16
+offset_bottom = -84.84
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 75
@@ -108,9 +108,22 @@ color = Color(0.345098, 0.470588, 0.67451, 0.541176)
 [node name="AllyContainer" type="HBoxContainer" parent="CombatScene/CombatManager/CombatUI"]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.584
+anchor_top = 0.469938
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 0.8125
+offset_top = -0.520081
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 75
+metadata/_edit_use_anchors_ = true
+
+[node name="ReserveContainer" type="HBoxContainer" parent="CombatScene/CombatManager/CombatUI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.543056
+anchor_top = 0.819938
+anchor_right = 0.995833
+anchor_bottom = 0.994531
 offset_top = -0.520081
 grow_horizontal = 2
 grow_vertical = 0
