@@ -6,7 +6,7 @@ extends Control
 var mushroom_scene = preload("res://scenes/mushroom-select.tscn")
 var grid_container: GridContainer
 var total_slots: int = 27
-var mushrooms_unlocked: Array = [0, 1, 10, 19, 12]
+var mushrooms_unlocked: Array = [0, 1, 2, 10, 19, 12, 20, 26]
 var max_amount_mushrooms: int = 4
 
 var rols:  Array = ["dps", "healer", "tank"]
@@ -114,7 +114,7 @@ func create_mushroom_slot(index: int) -> Control:
 	# añade el icono de la afiliacion
 	if mushroom_data.unlocked:
 		var class_icon = create_class_icon(mushroom_data.affiliation)
-		class_icon.position = Vector2(80, 72)
+		class_icon.position = Vector2(105, 40)
 		slot_container.add_child(class_icon)
 	
 	var click_button = Button.new()
@@ -163,9 +163,8 @@ func create_class_icon(affiliation: String) -> TextureRect:
 	var icon = TextureRect.new()
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.custom_minimum_size = Vector2(30, 30)
-	icon.size = Vector2(40, 40)
+	icon.size = Vector2(60, 60)
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.position = Vector2(-15, -15)
 	
 	if mushroom_affiliation_sprites.has(affiliation):
 		var sprite_path = mushroom_affiliation_sprites[affiliation]

@@ -37,7 +37,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.552941, 0, 1, 1)
+color = Color(0.552941, 0.709804, 1, 1)
 
 [node name="choose" type="Label" parent="."]
 layout_mode = 0
@@ -46,8 +46,7 @@ offset_bottom = 150.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 35
 theme_override_styles/normal = SubResource("StyleBoxTexture_4ks7x")
-text = "welcome to the mushroom gallery
-Choose a mushroom"
+text = "Mushroom gallery"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 1
