@@ -5,6 +5,7 @@ class_name LoadingScreen
 @onready var progress_bar = $LoadingProgressBar
 @onready var loading_text = $LoadingText
 @onready var timer = $Timer
+@onready var sound_effect = $AudioStreamPlayer2D
 
 # Configuración
 const LOADING_TIME = 2.0  # 4 segundos
@@ -16,6 +17,12 @@ var loading_tween: Tween
 func _ready():
 	setup_loading_bar()
 	start_loading()
+	# Pausar la música de fondo
+	pause_background_music()
+	
+	# Reproducir efecto de sonido
+	if sound_effect and sound_effect.stream != null:
+		sound_effect.play()
 
 func setup_loading_bar():
 	# Configurar la barra de progreso
@@ -71,3 +78,17 @@ func pause_loading():
 func resume_loading():
 	if loading_tween:
 		loading_tween.play()
+
+func pause_background_music():
+	var music_manager = get_node("/root/MusicManager")
+	if music_manager and music_manager is AudioStreamPlayer2D:
+		music_manager.stream_paused = true
+
+func resume_background_music():
+	var music_manager = get_node("/root/MusicManager")
+	if music_manager and music_manager is AudioStreamPlayer2D:
+		music_manager.stream_paused = false
+
+# Cuando la escena termina (cuando se cierra o cambia)
+func _exit_tree():
+	resume_background_music()

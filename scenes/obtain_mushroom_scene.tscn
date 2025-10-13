@@ -1,13 +1,14 @@
-[gd_scene load_steps=11 format=3 uid="uid://bms78mycg6iln"]
+[gd_scene load_steps=12 format=3 uid="uid://bms78mycg6iln"]
 
-[ext_resource type="Texture2D" uid="uid://cod7pqrkxibc" path="res://assets/final_label.png" id="1_8m85x"]
-[ext_resource type="Texture2D" uid="uid://box5yf0wa7vq2" path="res://assets/diamond-state2.png" id="1_75dnn"]
-[ext_resource type="Script" uid="uid://b7ba0pgt0i7oi" path="res://scripts/obtain_mushroom_scene.gd" id="1_wpsb0"]
-[ext_resource type="Texture2D" uid="uid://dsirmkq6va1di" path="res://assets/diamond-state1.png" id="2_wpsb0"]
-[ext_resource type="Texture2D" uid="uid://ie27ih0u5mmo" path="res://assets/initial-mushroom-state1.png" id="3_75dnn"]
-[ext_resource type="Texture2D" uid="uid://b5jq7jujpamlq" path="res://assets/initial_label.png" id="4_jej6m"]
-[ext_resource type="Texture2D" uid="uid://bge030bdjd7i4" path="res://assets/initial-mushroom-state2.png" id="4_mv40p"]
-[ext_resource type="Texture2D" uid="uid://dvrlau45nii3k" path="res://assets/button-texture.png" id="5_cqg6r"]
+[ext_resource type="Texture2D" uid="uid://ddml0aa2qa1de" path="res://assets/final_label.png" id="1_8m85x"]
+[ext_resource type="Texture2D" uid="uid://bxkej0ftycfj" path="res://assets/diamond-state2.png" id="1_75dnn"]
+[ext_resource type="Script" uid="uid://g0l4u16unfke" path="res://scripts/obtain_mushroom_scene.gd" id="1_wpsb0"]
+[ext_resource type="Texture2D" uid="uid://b1hqdwgyq8hfj" path="res://assets/diamond-state1.png" id="2_wpsb0"]
+[ext_resource type="Texture2D" uid="uid://cp6wxut86jghu" path="res://assets/initial-mushroom-state1.png" id="3_75dnn"]
+[ext_resource type="Texture2D" uid="uid://dbxqnne7asmyc" path="res://assets/initial_label.png" id="4_jej6m"]
+[ext_resource type="Texture2D" uid="uid://cwg5rysk8ld4v" path="res://assets/initial-mushroom-state2.png" id="4_mv40p"]
+[ext_resource type="Texture2D" uid="uid://dly44ua0cepmp" path="res://assets/button-texture.png" id="5_cqg6r"]
+[ext_resource type="AudioStream" uid="uid://7kiy00yc7bre" path="res://audio/Happy Fungi.wav" id="9_mv40p"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_75dnn"]
 animations = [{
@@ -108,3 +109,8 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
 text = "Continuar"
 flat = true
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_mv40p")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
