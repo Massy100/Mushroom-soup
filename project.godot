@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameData="*res://scripts/combat/game_data.gd"
+MushroomData="*res://scripts/Mushroom_data.gd"
 LevelManager="*res://scripts/combat/level_config_manager.gd"
 
 [display]
@@ -33,7 +34,6 @@ left_click={
 "events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":0,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":1,"canceled":false,"pressed":false,"double_click":false,"script":null)
 ]
 }
-
 window/size/initial_position_type=0
 window/size/resizable=false
 window/stretch/mode="viewport"

@@ -9,12 +9,20 @@ enum CombatState {
 }
 
 var current_state: CombatState = CombatState.SELECTING_ATTACKER
-var ally_mushrooms: Array = []
+var ally_mushrooms: Array
 var enemy_mushrooms: Array = []
 var selected_attacker: Mushroom = null
 var turn_order: Array = []
 var current_turn_index: int = 0
 var current_level_data: LevelData
+
+var stats: Dictionary = MushroomData.stats
+
+var mushroom_role_sprites = {
+	"dps": "res://assets/yeast-mushroom.png",
+	"healer": "res://assets/fungus-mushroom.png",
+	"tank": "res://assets/tank-mushroom.png",
+}
 
 signal attack_animation_completed(attacker: Mushroom, target: Mushroom)
 signal turn_changed(current_mushroom: Mushroom)
@@ -69,13 +77,13 @@ func create_enemies_from_config():
 
 func create_default_allies():
 	var default_ally_configs = [
-		create_ally_config("Fungi", Mushroom.Affiliation.SETA, 100, Mushroom.Role.DPS, Mushroom.Type.VENENO),
-		create_ally_config("Shroom", Mushroom.Affiliation.MOHO, 100, Mushroom.Role.TANQUE, Mushroom.Type.PROPAGACION)
+		create_ally_config("Fungi", "fungus", "dps", "poison", stats["dps"]),
+		create_ally_config("Shroom", "mold", "tank", "spread", stats["tank"])
 	]
 	create_allies_from_config(default_ally_configs)
 
-func create_ally_config(name: String, affiliation: Mushroom.Affiliation, hp: int, role: Mushroom.Role, type: Mushroom.Type) -> AllyConfig:
-	var config = AllyConfig.new(name, affiliation, hp)
+func create_ally_config(name: String, affiliation: String, role: String, type: String, stats: Dictionary) -> AllyConfig:
+	var config = AllyConfig.new(name, affiliation, stats["hp"])
 	config.role = role
 	config.type = type
 	return config
@@ -92,16 +100,17 @@ func create_mushroom_from_config(config, is_ally: bool) -> Mushroom:
 	
 	mushroom.character_name = config.name
 	mushroom.affiliation = config.affiliation
-	mushroom.role = config.role
+	mushroom.role = str(config.role)
 	mushroom.type = config.type
 	mushroom.is_ally = is_ally
-	
-	if config.sprite_texture:
-		mushroom.sprite.texture = config.sprite_texture
+	print(config)
 	
 	if is_ally:
-		ally_container.add_child(mushroom)
-		if ally_container.get_child_count() >= 2:
+		#mushroom.sprite.texture = load(get_role_sprite(config.role))
+		#mushroom.sprite.texture = get_role_sprite(config.role)
+		if ally_container.get_child_count() < 3:
+			ally_container.add_child(mushroom)
+		else: 
 			reserve_container.add_child(mushroom)
 		pass
 	
@@ -112,6 +121,10 @@ func create_mushroom_from_config(config, is_ally: bool) -> Mushroom:
 	
 	return mushroom
 
+func get_role_sprite(role: String):
+	return mushroom_role_sprites[role] 
+	
+	
 func start_combat():
 	create_turn_order()
 	current_turn_index = -1

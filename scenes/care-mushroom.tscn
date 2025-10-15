@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b8w7un6fgcnoq" path="res://scenes/stats.tscn" id="4_p76pa"]
 [ext_resource type="PackedScene" uid="uid://cantib7t61irw" path="res://scenes/mushroom-info.tscn" id="5_p76pa"]
 [ext_resource type="Texture2D" uid="uid://dcbln018n6178" path="res://assets/tight-button.png" id="5_sqbg5"]
-[ext_resource type="Texture2D" uid="uid://bxq27ajjkhyji" path="res://assets/button-texture.png" id="7_y8twk"]
+[ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="7_y8twk"]
 [ext_resource type="PackedScene" uid="uid://cntiy02kpvr31" path="res://scenes/change-name.tscn" id="9_j17ja"]
 [ext_resource type="Texture2D" uid="uid://cuhnnkwhqvenr" path="res://assets/floot.png" id="9_rcjp6"]
 
@@ -72,3 +72,5 @@ offset_left = -2.0
 offset_top = 506.0
 offset_right = 723.0
 offset_bottom = 736.0
+
+[connection signal="pressed" from="back" to="." method="_on_back_pressed"]

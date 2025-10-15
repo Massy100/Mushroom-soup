@@ -4,7 +4,7 @@ extends Node
 
 func _ready():
 	var level_to_load = GameData.selected_level
-	var player_allies = GameData.setup_player_allies()
+	var player_allies = MushroomData.mushrooms_selected
 	
 	print("Cargando nivel...: ", level_to_load)
 	
@@ -24,6 +24,24 @@ func _on_attack_completed(attacker: Mushroom, target: Mushroom):
 func _on_turn_changed(current_mushroom: Mushroom):
 	print("Nuevo turno: ", current_mushroom.get_full_description())
 
-
 func _on_back_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/level_map.tscn")
+	clear_all_scenes()
+
+#func _on_back_pressed() -> void:
+	## Eliminar todas las escenas del root
+	#for child in get_tree().root.get_children():
+		#child.queue_free()
+	#
+	## Cargar y agregar la nueva escena
+	#var level_map = load("res://scenes/level_map.tscn").instantiate()
+	#get_tree().root.add_child(level_map)
+	#get_tree().current_scene = level_map
+	
+func clear_all_scenes():
+	# Solo eliminar la escena actual
+	if get_tree().current_scene:
+		get_tree().current_scene.queue_free()
+			
+	var level_map = load("res://scenes/level_map.tscn").instantiate()
+	get_tree().root.add_child(level_map)
+	get_tree().current_scene = level_map

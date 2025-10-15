@@ -3,45 +3,31 @@ extends Control
 @onready var background = $background
 @onready var choose_button = $choose
 
-var mushroom_scene = preload("res://scenes/mushroom-select.tscn")
+var mushroom: Node
+var loading_scene: LoadingScreen
+
 var grid_container: GridContainer
+
 var total_slots: int = 27
-var mushrooms_unlocked: Array = [0, 1, 2, 10, 19, 12, 20, 26]
-var max_amount_mushrooms: int = 4
+var max_amount_mushrooms: int = 1
+var last_scene_name: String = GameData.last_scene_name
 
-var rols:  Array = ["dps", "healer", "tank"]
-var affiliations: Array = ["fungus", "mold", "yeast"]
-var types: Array = ["poison", "spread", "Hallucinogen"]
-
-var mushroom_attributes: Array
 var mushroom_slots: Array = []
 var mushroom_slots_select: Array = []
-var mushrooms_order: Array = []
+var mushrooms_order: Array = MushroomData.create_order()
+var mushrooms_unlocked: Array = GameData.mushrooms_unlock
 
 var color_normal = Color(1.0, 0.85, 0.0)
 var color_selected = Color(0.0, 0.0, 1.0)
-
-var mushroom_role_sprites = {
-	"dps": "res://assets/yeast-mushroom.png",
-	"healer": "res://assets/fungus-mushroom.png",
-	"tank": "res://assets/tank-mushroom.png",
-	"locked": "res://assets/Blocked.png"
-}
-
-var mushroom_affiliation_sprites = {
-	"fungus": "res://assets/fungus.png",
-	"mold": "res://assets/mold.png",
-	"yeast": "res://assets/yeast.png"
-}
+var role_sprites: Dictionary = MushroomData.mushroom_role_sprites
+var affiliation_sprites: Dictionary = MushroomData.mushroom_affiliation_sprites
 
 func _ready():
 	# Crea el contenedor de los hongos
 	create_grid()
-	# Crea el orden en el que se van a mostrar los hongos
-	create_order()
 	# Espera a que se carge el grid
 	await get_tree().process_frame
-	# Toda la logica de los hongos
+	# Se agregan los hongos al gird
 	populate_mushrooms()
 
 func create_grid():
@@ -52,14 +38,7 @@ func create_grid():
 	grid_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	grid_container.position = Vector2(110, 180)
 	grid_container.size = Vector2(500, 900)
-	add_child(grid_container)
-
-func create_order():
-	for rol in rols:
-		for affiliation in affiliations:
-			for type in types:
-				mushroom_attributes = [rol, affiliation, type]
-				mushrooms_order.append(mushroom_attributes)
+	add_child(grid_container) 
 
 func populate_mushrooms():
 	if not grid_container:
@@ -103,7 +82,7 @@ func create_mushroom_slot(index: int) -> Control:
 	circle_panel.add_theme_stylebox_override("panel", stylebox)
 	slot_container.add_child(circle_panel)
 	
-	var mushroom = mushroom_scene.instantiate()
+	mushroom = load("res://scenes/mushroom-select.tscn").instantiate()
 	mushroom.name = "Mushroom"
 	mushroom.position = Vector2(80, 45)
 	mushroom.scale = Vector2(0.7, 0.7)
@@ -127,7 +106,7 @@ func create_mushroom_slot(index: int) -> Control:
 	click_button.set_meta("mushroom_type", mushroom_data.rol)
 	click_button.set_meta("mushroom_unlocked", mushroom_data.unlocked)
 	
-	click_button.pressed.connect(_on_mushroom_clicked.bind(mushroom_data.index, mushroom_data.rol, mushroom_data.affiliation , mushroom_data.type, mushroom_data.unlocked))
+	click_button.pressed.connect(_on_mushroom_clicked.bind(mushroom_data.index, mushroom_data.rol, mushroom_data.affiliation , mushroom_data.type, mushroom_data.name, mushroom_data.stats,mushroom_data.unlocked))
 	slot_container.add_child(click_button)
 	
 	return slot_container
@@ -138,11 +117,11 @@ func apply_mushroom_sprite(mushroom: Control, rol: String, unlocked: bool):
 	if sprite and sprite is Sprite2D:
 		var sprite_path = ""
 		if unlocked:
-			if mushroom_role_sprites.has(rol):
-				sprite_path = mushroom_role_sprites[rol]
+			if role_sprites.has(rol):
+				sprite_path = role_sprites[rol]
 				
 		else:
-			sprite_path = mushroom_role_sprites["locked"]
+			sprite_path = role_sprites["locked"]
 		
 		if sprite_path != "" and ResourceLoader.exists(sprite_path):
 			var texture = load(sprite_path)
@@ -166,8 +145,8 @@ func create_class_icon(affiliation: String) -> TextureRect:
 	icon.size = Vector2(60, 60)
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	
-	if mushroom_affiliation_sprites.has(affiliation):
-		var sprite_path = mushroom_affiliation_sprites[affiliation]
+	if affiliation_sprites.has(affiliation):
+		var sprite_path = affiliation_sprites[affiliation]
 		if ResourceLoader.exists(sprite_path):
 			var texture = load(sprite_path)
 			icon.texture = texture
@@ -175,28 +154,30 @@ func create_class_icon(affiliation: String) -> TextureRect:
 	return icon
 
 func get_mushroom_data(index: int) -> Dictionary:
-	mushroom_attributes = mushrooms_order[index]
+	var mushroom_info: Array = mushrooms_order[index]
 	
 	return {
-		#El mushroom debe de trener las mismas caracteristicas que el guardado
+		#El mushroom debe de tener las mismas caracteristicas que el guardado
+		"index": index,
 		"unlocked": index in mushrooms_unlocked,
-		"rol": mushroom_attributes[0],
-		"affiliation": mushroom_attributes[1],
-		"type": mushroom_attributes[2],
-		"index": index
+		"rol": mushroom_info[0],
+		"affiliation": mushroom_info[1],
+		"type": mushroom_info[2],
+		"name": mushroom_info[3],
+		"stats": mushroom_info[4]
 	}
 
-func _on_mushroom_clicked(index: int, rol: String, affiliation: String, type: String, unlocked: bool):
+func _on_mushroom_clicked(index: int, rol: String, affiliation: String, type: String, name: String, stats: Dictionary, unlocked: bool):
 	if unlocked:
-		print("¡Hongo seleccionado! Índice: ", index, " Rol: ", rol, " Affiliation: ", affiliation, " Tipo: ", type)
 		var mushroom_data = {
 			"index": index,
-			"rol": rol,
+			"name": name,
+			"role": rol,
 			"affiliation": affiliation,
 			"type": type,
+			"stats": stats
 		}
 		is_select(mushroom_data)
-		print(mushroom_slots_select)
 		
 	else:
 		print("Hongo bloqueado - Índice: ", index)
@@ -239,4 +220,29 @@ func reset_border_color(index: int):
 	set_border_color(index, color_normal)
 
 func _on_back_pressed():
-	get_tree().quit()
+	var last_scene: Node
+	if last_scene_name == "main_menu":
+		last_scene = load("res://scenes/main_menu.tscn").instantiate()
+		get_tree().root.add_child(last_scene)
+	elif last_scene_name == "level_map":
+		last_scene = load("res://scenes/level_map.tscn").instantiate()
+		get_tree().root.add_child(last_scene)
+	
+func _on_continue_pressed():
+	MushroomData.mushrooms_selected = mushroom_slots_select
+	if last_scene_name == "level_map" && mushroom_slots_select.size() == 4:
+		_go_to_combat_scene()
+
+	elif last_scene_name == "main_menu" && mushroom_slots_select.size() == 1:
+		_go_to_care_scene()
+		
+	else :
+		print("No hay suficientes hongos")
+
+func _go_to_combat_scene():
+	loading_scene = load("res://scenes/loading_screen.tscn").instantiate()
+	loading_scene.next_scene_path = "res://scenes/combat.tscn"
+	get_tree().root.add_child(loading_scene)
+
+func  _go_to_care_scene():
+	get_tree().change_scene_to_file("res://scenes/care-mushroom.tscn")

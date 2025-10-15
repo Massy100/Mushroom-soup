@@ -46,7 +46,7 @@ offset_bottom = 150.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 35
 theme_override_styles/normal = SubResource("StyleBoxTexture_4ks7x")
-text = "Mushroom gallery"
+text = "Choose your mushroom"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 1
@@ -76,3 +76,4 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_adfbi")
 text = "Continue"
 
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="continue" to="." method="_on_continue_pressed"]

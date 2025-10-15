@@ -1,9 +1,9 @@
 [gd_scene load_steps=7 format=3 uid="uid://bl64xhmtfoxb1"]
 
-[ext_resource type="Texture2D" uid="uid://br3cr6mbad3x6" path="res://assets/combat/bg-combat.png" id="1_764e3"]
-[ext_resource type="Script" uid="uid://cnyu5hkn5nvid" path="res://scripts/combat/combat_scene.gd" id="1_aic3r"]
-[ext_resource type="Script" uid="uid://c2y2h74xstmr6" path="res://scripts/combat/combat_manager.gd" id="1_qajva"]
-[ext_resource type="Texture2D" uid="uid://dly44ua0cepmp" path="res://assets/button-texture.png" id="4_4l26h"]
+[ext_resource type="Texture2D" uid="uid://bh66rdp38s3ig" path="res://assets/combat/bg-combat.png" id="1_764e3"]
+[ext_resource type="Script" uid="uid://bgkrbib772hsi" path="res://scripts/combat/combat_scene.gd" id="1_aic3r"]
+[ext_resource type="Script" uid="uid://bogxho75jqnsu" path="res://scripts/combat/combat_manager.gd" id="1_qajva"]
+[ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="4_4l26h"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p71o4"]
 texture = ExtResource("4_4l26h")

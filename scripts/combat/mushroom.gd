@@ -1,34 +1,16 @@
 extends Control
 class_name Mushroom
 
-enum Affiliation {
-	SETA,
-	MOHO,
-	LEVADURA
-}
-
-enum Role {
-	DPS,
-	CONTROLADOR,
-	TANQUE
-}
-
-enum Type {
-	VENENO,
-	PROPAGACION,
-	ALUCINOGENO
-}
-
-
 # Propiedades del personaje
-@export var character_name: String = "Mushroom"
-@export var affiliation: Affiliation = Affiliation.SETA
-@export var role: Role = Role.DPS
-@export var type: Type = Type.VENENO
+@export var character_name: String
+@export var affiliation: String
+@export var role: String
+@export var type: String
 @export var is_ally: bool = true
-@export var max_hp: int = 100
-@export var current_hp: int = 100
-@export var damage: int = 35
+@export var max_hp: int
+@export var current_hp: int
+@export var damage: int
+@export var defense: int
 @export var is_alive_: bool = true
 
 
@@ -37,6 +19,7 @@ enum Type {
 @onready var health_bar: ProgressBar = $HealthBar
 @onready var name_label: Label = $NameLabel
 @onready var collision_area: Area2D = $CollisionArea2D
+var rol_sprite_ally: Dictionary = MushroomData.mushroom_role_sprites
 
 # Variable para almacenar la escala original
 var original_scale: Vector2
@@ -65,15 +48,12 @@ func _ready():
 func setup_sprite():
 	if sprite:
 		if is_ally:
-			if get_role_name() == "Tanque":
-				sprite.texture = load("res://assets/combat/ally-mushroom-2.png")
-			else:
-				sprite.texture = load("res://assets/combat/ally-mushroom.png")
+				sprite.texture = load(get_ally_sprite(role))
 		else:
-			if get_role_name() == "Tanque":
-				sprite.texture = load("res://assets/combat/enemy-mushroom-2.png")
-			else:
 				sprite.texture = load("res://assets/combat/enemy-mushroom-1.png")
+
+func get_ally_sprite(role: String):
+	return rol_sprite_ally[role]
 
 # Función para destacar como atacante actual
 func set_as_current_attacker(is_current: bool):
@@ -95,33 +75,6 @@ func set_as_available_target(is_available: bool):
 		modulate = Color(1.2, 1.2, 1.2)  # Brillo sutil
 	else:
 		modulate = Color.WHITE
-
-func get_affiliation_name() -> String:
-	match affiliation:
-		Affiliation.SETA: return "Seta"
-		Affiliation.MOHO: return "Moho"
-		Affiliation.LEVADURA: return "Levadura"
-	return "Unknown"
-
-func get_role_name() -> String:
-	match role:
-		Role.DPS: return "DPS"
-		Role.CONTROLADOR: return "Controlador"
-		Role.TANQUE: return "Tanque"
-	return "Unknown"
-
-func get_type_name() -> String:
-	match type:
-		Type.VENENO: return "Veneno"
-		Type.PROPAGACION: return "Propagación"
-		Type.ALUCINOGENO: return "Alucinógeno"
-	return "Unknown"
-
-func get_art() -> Array:
-	return [get_affiliation_name(), get_role_name(), get_type_name()]
-
-func get_full_description() -> String:
-	return character_name + " (" + get_affiliation_name() + ", " + get_role_name() + ", " + get_type_name() + ")"
 
 func flash_color(color: Color, duration: float = 0.2):
 	var original_modulate = modulate
@@ -183,7 +136,7 @@ func die():
 
 
 # MÉTODO ACTUALIZADO - Ahora emite señal en lugar de solo print
-func _on_collision_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_collision_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		print(character_name, " fue clickeado!")
 		# EMITIR SEÑAL para que CombatManager la escuche
