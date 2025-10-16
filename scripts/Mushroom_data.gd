@@ -5,8 +5,9 @@ var mushrooms_selected: Array
 var rols:  Array = ["dps", "healer", "tank"]
 var affiliations: Array = ["fungus", "mold", "yeast"]
 var types: Array = ["poison", "spread", "hallucinogen"]
-var stats: Dictionary = {"dps": {"hp": 100, "def": 50, "atk": 25}, "tank": {"hp": 50, "def": 100, "atk": 15}, "healer": {"hp": 150, "def": 25, "atk": 5}}
-var names: Array = GameData.names
+var combat_stats: Dictionary = {"dps": {"hp": 20, "def": 20, "atk": 40}, "tank": {"hp": 20, "def": 40, "atk": 20}, "healer": {"hp": 40, "def": 20, "atk": 20}}
+var added_stats: Dictionary = GameData.care_stats
+var names: Dictionary = GameData.names
 
 var mushroom_role_sprites = {
 	"dps": "res://assets/yeast-mushroom.png",
@@ -38,14 +39,22 @@ func create_combinations() -> Array:
 
 func create_mushroom_info(index: int, rol: String, affiliation: String, type: String) -> Array:
 	var mushroom_info: Array
-	return [rol, affiliation, type, setup_name(index), setup_stats(rol)]
+	return [rol, affiliation, type, setup_name(str(index)), setup_stats(rol), setup_added_stats(str(index))]
 	
-func setup_name(index: int) -> String:
-	for name in names:
-		if name.id == index:
-			return name.name
+func setup_name(index: String) -> String:
+	if index in names:
+		return names[index]
 	
 	return "mushroom"
 
+func setup_added_stats(id: String) -> Dictionary:
+	if added_stats.size() > 0 and id in added_stats:
+		return added_stats[id]
+		
+	return {"added_hp": 0, "added_atk": 0, "added_def": 0, "energy": 100}
+	
 func setup_stats(rol: String) -> Dictionary:
-	return stats[rol]
+	return combat_stats[rol]
+
+func add_name(index: String, new_name: String):
+	names[index] = new_name

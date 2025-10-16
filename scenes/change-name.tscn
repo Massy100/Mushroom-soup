@@ -47,7 +47,7 @@ offset_bottom = 121.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxTexture_da8j8")
-placeholder_text = "Ingrese el nombre"
+placeholder_text = "put the name"
 alignment = 1
 max_length = 10
 
@@ -74,7 +74,7 @@ theme_override_font_sizes/font_size = 30
 theme_override_styles/hover = SubResource("StyleBoxTexture_wxfjg")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_qti3u")
 theme_override_styles/normal = SubResource("StyleBoxTexture_0hupm")
-text = "confirmar"
+text = "accept"
 
 [node name="cancel" type="Button" parent="."]
 layout_mode = 0
@@ -99,6 +99,6 @@ theme_override_font_sizes/font_size = 30
 theme_override_styles/hover = SubResource("StyleBoxTexture_d4bpn")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_pfaw3")
 theme_override_styles/normal = SubResource("StyleBoxTexture_xbyjm")
-text = "cancelar"
+text = "cancel"
 
 [connection signal="pressed" from="cancel" to="." method="_on_cancel_pressed"]

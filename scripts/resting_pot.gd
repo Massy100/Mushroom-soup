@@ -2,11 +2,12 @@ extends Control
 
 var click_object = false
 
-var initial_pots = 10
+@onready var rest_stat = get_node("../../../stats/StatsBackground/rest")
 @onready var amount = $"resting-pot/amount"
 
-var initial_rest = 0
-@onready var rest_stat = get_node("../../../stats/StatsBackground/rest")
+var mushroom_select = MushroomData.mushrooms_selected[0]
+var initial_rest = mushroom_select.added_stats.energy
+var initial_pots = GameData.objects_amount.pots
 
 func _ready() -> void:
 	# Hace que no se detecte el nodo control
@@ -15,7 +16,7 @@ func _ready() -> void:
 	# Carga la cantidad inicial del objeto
 	amount.text = str(initial_pots)
 	
-	# Carga la salud inicial del hongo
+	#Carga la cantidad inicial de descanso
 	rest_stat.text += str(initial_rest)
 
 func _process(_delta: float) -> void:
@@ -35,7 +36,7 @@ func _on_restingopotarea_area_entered(_area: Area2D) -> void:
 	decrease_headphones()
 	
 func decrease_headphones() -> void:
-	if initial_pots > 0:
+	if initial_pots > 0 and initial_rest < 200:
 		initial_pots -= 1
 		amount.text = str(initial_pots)
 		increment_happiness()
@@ -43,3 +44,4 @@ func decrease_headphones() -> void:
 func increment_happiness() -> void:
 	initial_rest += 20
 	rest_stat.text = "Rest: " + str(initial_rest)
+	ControlStats.set_new_rest(initial_rest)

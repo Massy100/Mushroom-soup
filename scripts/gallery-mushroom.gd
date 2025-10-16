@@ -106,7 +106,9 @@ func create_mushroom_slot(index: int) -> Control:
 	click_button.set_meta("mushroom_type", mushroom_data.rol)
 	click_button.set_meta("mushroom_unlocked", mushroom_data.unlocked)
 	
-	click_button.pressed.connect(_on_mushroom_clicked.bind(mushroom_data.index, mushroom_data.rol, mushroom_data.affiliation , mushroom_data.type, mushroom_data.name, mushroom_data.stats,mushroom_data.unlocked))
+	click_button.pressed.connect(_on_mushroom_clicked.bind(mushroom_data.index, mushroom_data.rol,
+	mushroom_data.affiliation , mushroom_data.type, mushroom_data.name, mushroom_data.stats, 
+	mushroom_data.added_stats, mushroom_data.unlocked))
 	slot_container.add_child(click_button)
 	
 	return slot_container
@@ -164,10 +166,11 @@ func get_mushroom_data(index: int) -> Dictionary:
 		"affiliation": mushroom_info[1],
 		"type": mushroom_info[2],
 		"name": mushroom_info[3],
-		"stats": mushroom_info[4]
+		"stats": mushroom_info[4],
+		"added_stats": mushroom_info[5]
 	}
 
-func _on_mushroom_clicked(index: int, rol: String, affiliation: String, type: String, name: String, stats: Dictionary, unlocked: bool):
+func _on_mushroom_clicked(index: int, rol: String, affiliation: String, type: String, name: String, stats: Dictionary, added, unlocked: bool):
 	if unlocked:
 		var mushroom_data = {
 			"index": index,
@@ -175,7 +178,8 @@ func _on_mushroom_clicked(index: int, rol: String, affiliation: String, type: St
 			"role": rol,
 			"affiliation": affiliation,
 			"type": type,
-			"stats": stats
+			"stats": stats,
+			"added_stats": added
 		}
 		is_select(mushroom_data)
 		

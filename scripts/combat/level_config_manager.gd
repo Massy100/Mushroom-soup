@@ -2,7 +2,7 @@ extends Node
 
 static var instance: Node
 var level_configurations: Dictionary = {}
-var stats: Dictionary = MushroomData.stats
+var stats: Dictionary = MushroomData.combat_stats
 
 func _ready():
 	if instance == null:

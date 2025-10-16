@@ -16,7 +16,7 @@ var turn_order: Array = []
 var current_turn_index: int = 0
 var current_level_data: LevelData
 
-var stats: Dictionary = MushroomData.stats
+var stats: Dictionary = MushroomData.combat_stats
 
 var mushroom_role_sprites = {
 	"dps": "res://assets/yeast-mushroom.png",
@@ -100,14 +100,16 @@ func create_mushroom_from_config(config, is_ally: bool) -> Mushroom:
 	
 	mushroom.character_name = config.name
 	mushroom.affiliation = config.affiliation
-	mushroom.role = str(config.role)
+	mushroom.role = config.role
 	mushroom.type = config.type
 	mushroom.is_ally = is_ally
-	print(config)
 	
 	if is_ally:
-		#mushroom.sprite.texture = load(get_role_sprite(config.role))
-		#mushroom.sprite.texture = get_role_sprite(config.role)
+		print(config.added_stats)
+		mushroom.max_hp = config.stats.hp + config.added_stats.added_hp
+		mushroom.damage = config.stats.atk + config.added_stats.added_atk
+		mushroom.defense = config.stats.def + config.added_stats.added_def
+		mushroom.energy = config.added_stats.energy
 		if ally_container.get_child_count() < 3:
 			ally_container.add_child(mushroom)
 		else: 
@@ -120,10 +122,6 @@ func create_mushroom_from_config(config, is_ally: bool) -> Mushroom:
 
 	
 	return mushroom
-
-func get_role_sprite(role: String):
-	return mushroom_role_sprites[role] 
-	
 	
 func start_combat():
 	create_turn_order()

@@ -7,11 +7,12 @@ class_name Mushroom
 @export var role: String
 @export var type: String
 @export var is_ally: bool = true
-@export var max_hp: int
-@export var current_hp: int
-@export var damage: int
-@export var defense: int
+@export var max_hp: int = 100
+@export var current_hp: int = 100
+@export var damage: int = 25
+@export var defense: int = 10
 @export var is_alive_: bool = true
+@export var energy: int = 100
 
 
 # Referencias visuales
@@ -75,6 +76,12 @@ func set_as_available_target(is_available: bool):
 		modulate = Color(1.2, 1.2, 1.2)  # Brillo sutil
 	else:
 		modulate = Color.WHITE
+		
+func get_art() -> Array:
+	return [affiliation, role, type]
+
+func get_full_description() -> String:
+	return character_name + " (" + affiliation + ", " + role + ", " + type + ")"
 
 func flash_color(color: Color, duration: float = 0.2):
 	var original_modulate = modulate

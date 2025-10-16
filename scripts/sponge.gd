@@ -2,11 +2,12 @@ extends Control
 
 var click_object = false
 
-var initial_sponges = 10
+@onready var clean_stat = get_node("../../../stats/StatsBackground/clean")
 @onready var amount = $sponge/amount
 
-var initial_clean = 0
-@onready var clean_stat = get_node("../../../stats/StatsBackground/clean")
+var mushroom_select = MushroomData.mushrooms_selected[0]
+var initial_clean = mushroom_select.added_stats.added_def
+var initial_sponges = GameData.objects_amount.sponges
 
 func _ready() -> void:
 	# Hace que no se detecte el nodo control
@@ -15,7 +16,7 @@ func _ready() -> void:
 	# Carga la cantidad inicial del objeto
 	amount.text = str(initial_sponges)
 	
-	# Carga la salud inicial del hongo
+	#Carga la cantidad inicial de limpieza
 	clean_stat.text += str(initial_clean)
 	
 func _process(_delta: float) -> void:
@@ -43,3 +44,4 @@ func decrease_headphones() -> void:
 func increment_happiness() -> void:
 	initial_clean += 20
 	clean_stat.text = "Cleaning: " + str(initial_clean)
+	ControlStats.set_new_clean(initial_clean)

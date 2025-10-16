@@ -16,6 +16,8 @@ texture = ExtResource("1_26i34")
 
 [node name="mushroom-area" type="Area2D" parent="mushroom"]
 position = Vector2(0, 371.755)
+collision_layer = 128
+collision_mask = 128
 
 [node name="mushroom-collision" type="CollisionShape2D" parent="mushroom/mushroom-area"]
 position = Vector2(0, -371.756)
