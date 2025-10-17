@@ -1,0 +1,73 @@
+[gd_scene load_steps=9 format=3 uid="uid://cantib7t61irw"]
+
+[ext_resource type="PackedScene" uid="uid://dgof60v6jjut4" path="res://scenes/mushroom-care.tscn" id="1_r3mlf"]
+[ext_resource type="Texture2D" uid="uid://b6ub0nryo1x7x" path="res://assets/edit.png" id="2_b7xwb"]
+[ext_resource type="Texture2D" uid="uid://b5xs72qxlbrpu" path="res://assets/text-box.png" id="3_0dtg3"]
+[ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="3_oi8m0"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aqibt"]
+texture = ExtResource("3_0dtg3")
+region_rect = Rect2(22, 19, 1032, 279)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v0uvs"]
+texture = ExtResource("3_oi8m0")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oi8m0"]
+texture = ExtResource("3_oi8m0")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0dtg3"]
+texture = ExtResource("3_oi8m0")
+region_rect = Rect2(160, 288, 704, 416)
+
+[node name="mushroom-info" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="mushroom" parent="." instance=ExtResource("1_r3mlf")]
+layout_mode = 1
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="name" type="Label" parent="mushroom"]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 861.0
+offset_right = 513.0
+offset_bottom = 930.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_aqibt")
+text = "Francisco"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="edit" type="Button" parent="mushroom"]
+layout_mode = 0
+offset_left = 141.0
+offset_top = 870.0
+offset_right = 191.0
+offset_bottom = 920.0
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_styles/hover = SubResource("StyleBoxTexture_v0uvs")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_oi8m0")
+theme_override_styles/normal = SubResource("StyleBoxTexture_0dtg3")
+icon = ExtResource("2_b7xwb")
+alignment = 0
