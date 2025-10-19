@@ -28,6 +28,8 @@ func setup_level_configurations():
 	var level_3_enemies = [
 		create_enemy_config("Guardián Levadura", "yeast", "tank", "spread", stats["tank"]),
 		create_enemy_config("Protector Seta", "fungus", "dps", "poison", stats["dps"]),
+		create_enemy_config("Gran Moho", "mold", "dps", "poison", stats["dps"]),
+
 	]
 	var level_3 = LevelData.new(3, "Trío Equilibrado", level_3_enemies)
 	level_configurations[3] = level_3

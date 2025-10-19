@@ -105,14 +105,15 @@ func create_mushroom_from_config(config, is_ally: bool) -> Mushroom:
 	mushroom.is_ally = is_ally
 	
 	if is_ally:
-		print(config.added_stats)
 		mushroom.max_hp = config.stats.hp + config.added_stats.added_hp
 		mushroom.damage = config.stats.atk + config.added_stats.added_atk
 		mushroom.defense = config.stats.def + config.added_stats.added_def
 		mushroom.energy = config.added_stats.energy
 		if ally_container.get_child_count() < 3:
+			
 			ally_container.add_child(mushroom)
-		else: 
+		else:
+			mushroom.is_active = false
 			reserve_container.add_child(mushroom)
 		pass
 	
@@ -131,12 +132,14 @@ func start_combat():
 
 func create_turn_order():
 	turn_order.clear()
-	var all_mushrooms = ally_mushrooms + enemy_mushrooms
+	var active_ally_mushrooms = []
+	for mushroom in ally_mushrooms:
+		if mushroom.is_active:
+			active_ally_mushrooms.append(mushroom)
+	var all_mushrooms = active_ally_mushrooms + enemy_mushrooms
 	turn_order = all_mushrooms
 
 func _on_mushroom_clicked(clicked_mushroom: Mushroom):
-	# print("CombatManager recibió click de: ", clicked_mushroom.character_name)
-	
 	# Solo procesar si estamos esperando selección de objetivo
 	if current_state != CombatState.SELECTING_TARGET:
 		return

@@ -13,6 +13,7 @@ class_name EnemyConfig
 @export var special_abilities: Array = []
 @export var drop_items: Array = []
 
+
 func _init(p_name: String = "", p_affiliation: String = "", p_hp: int = 100, p_position: Vector2 = Vector2.ZERO):
 	name = p_name
 	affiliation = p_affiliation

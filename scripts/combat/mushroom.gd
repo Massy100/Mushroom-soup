@@ -8,10 +8,11 @@ class_name Mushroom
 @export var type: String
 @export var is_ally: bool = true
 @export var max_hp: int = 100
-@export var current_hp: int = 100
+@export var current_hp: int = 25
 @export var damage: int = 25
 @export var defense: int = 10
 @export var is_alive_: bool = true
+@export var is_active: bool = true
 @export var energy: int = 100
 
 
@@ -20,6 +21,7 @@ class_name Mushroom
 @onready var health_bar: ProgressBar = $HealthBar
 @onready var name_label: Label = $NameLabel
 @onready var collision_area: Area2D = $CollisionArea2D
+@onready var base: TextureRect = $Base
 var rol_sprite_ally: Dictionary = MushroomData.mushroom_role_sprites
 
 # Variable para almacenar la escala original
@@ -49,9 +51,9 @@ func _ready():
 func setup_sprite():
 	if sprite:
 		if is_ally:
-				sprite.texture = load(get_ally_sprite(role))
+			sprite.texture = load(get_ally_sprite(role))
 		else:
-				sprite.texture = load("res://assets/combat/enemy-mushroom-1.png")
+			sprite.texture = load("res://assets/combat/enemy-mushroom-1.png")
 
 func get_ally_sprite(role: String):
 	return rol_sprite_ally[role]
@@ -63,13 +65,12 @@ func set_as_current_attacker(is_current: bool):
 			sprite.scale = original_scale * 1.2
 		else:
 			sprite.scale = original_scale
-			modulate = Color.WHITE
 
 # Función para resaltar como objetivo disponible
 func set_as_available_target(is_available: bool):
 	# Solo aplicar brillo si está vivo
 	if not is_alive():
-		modulate = Color(0.3, 0.3, 0.3, 0.5)  # Mantener oscuro
+		#modulate = Color(0.3, 0.3, 0.3, 0.5)  # Mantener oscuro
 		return
 	
 	if is_available:
@@ -120,7 +121,7 @@ func update_health_display():
 		var health_percent = float(current_hp) / float(max_hp)
 		var target_color: Color
 		if health_percent < 0.25:
-			target_color = Color.RED
+			target_color = Color.ORANGE
 		elif health_percent < 0.6:
 			target_color = Color.YELLOW
 		else:
@@ -138,8 +139,17 @@ func die():
 	# Efecto visual de muerte
 	var tween = create_tween()
 	tween.tween_property(self, "modulate", Color(0.3, 0.3, 0.3, 0.5), 0.5)
+	sprite.visible = false
 	
 	# Desactivar interacción
+
+func isReserve():
+	print(character_name + "está en la reserva!")
+	is_active = false
+	if base:
+		base.visible = false
+	if sprite:
+		sprite.scale = original_scale * 0.8
 
 
 # MÉTODO ACTUALIZADO - Ahora emite señal en lugar de solo print
