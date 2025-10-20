@@ -118,6 +118,8 @@ func create_mushroom_from_config(config, is_ally: bool) -> Mushroom:
 	
 	else:
 		print(config)
+		mushroom.max_hp = config.max_hp
+		mushroom.current_hp = config.max_hp
 		enemy_container.add_child(mushroom)
 	mushroom.mushroom_clicked.connect(_on_mushroom_clicked)
 
@@ -205,6 +207,8 @@ func execute_attack(attacker: Mushroom, target: Mushroom):
 	next_turn()
 
 func animate_attack(attacker_item: Mushroom, target_item: Mushroom):
+	if attacker_item.jump_tween:
+		attacker_item.jump_tween.kill()
 	var attacker: Sprite2D
 	var target: Sprite2D
 	attacker = attacker_item.sprite
@@ -222,14 +226,14 @@ func animate_attack(attacker_item: Mushroom, target_item: Mushroom):
 	var target_pos = target.global_position + offset
 
 	# Animación: ir hasta el enemigo
-	tween.tween_property(attacker, "global_position", target_pos, 0.4)
+	tween.tween_property(attacker, "global_position", target_pos, 0.8)
 
 	# Flash del objetivo cuando el atacante llega
 	tween.tween_callback(flash_target.bind(target_item))
-	tween.tween_interval(0.3)
+	tween.tween_interval(0.4)
 
 	# Regresar a su posición original
-	tween.tween_property(attacker, "global_position", original_pos, 0.4)
+	tween.tween_property(attacker, "global_position", original_pos, 0.8)
 
 	await tween.finished
 

@@ -24,8 +24,10 @@ class_name Mushroom
 @onready var base: TextureRect = $Base
 var rol_sprite_ally: Dictionary = MushroomData.mushroom_role_sprites
 
-# Variable para almacenar la escala original
+# Variable para almacenar la escala y posición original 
 var original_scale: Vector2
+var original_position: Vector2
+var jump_tween: Tween 
 
 # SEÑAL para comunicarse con CombatManager
 signal mushroom_clicked(mushroom: Mushroom)
@@ -37,6 +39,7 @@ func _ready():
 	health_bar.max_value = max_hp  # Importante: debe ser el max_hp
 	health_bar.value = current_hp
 	health_bar.show_percentage = false
+	
 
 	if health_bar:
 		health_bar.max_value = max_hp
@@ -45,6 +48,7 @@ func _ready():
 	# Guardar la escala original del sprite
 	if sprite:
 		original_scale = sprite.scale
+		original_position = sprite.position
 	
 	setup_sprite()
 
@@ -61,10 +65,28 @@ func get_ally_sprite(role: String):
 # Función para destacar como atacante actual
 func set_as_current_attacker(is_current: bool):
 	if sprite:
+		#if jump_tween:
+			#jump_tween.kill()
+			#pass
+			
 		if is_current:
 			sprite.scale = original_scale * 1.2
+			start_jump_animation()
 		else:
 			sprite.scale = original_scale
+			if jump_tween:
+				jump_tween.kill()
+			
+			#sprite.position = original_positio n
+
+func start_jump_animation():
+	jump_tween = create_tween()
+	jump_tween.set_loops() 
+	
+	jump_tween.tween_property(sprite, "position", original_position + Vector2(0, -20), 0.4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	jump_tween.tween_property(sprite, "position", original_position, 0.4).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	
+	jump_tween.tween_interval(0.2)
 
 # Función para resaltar como objetivo disponible
 func set_as_available_target(is_available: bool):
@@ -76,7 +98,8 @@ func set_as_available_target(is_available: bool):
 	if is_available:
 		modulate = Color(1.2, 1.2, 1.2)  # Brillo sutil
 	else:
-		modulate = Color.WHITE
+		pass
+		#modulate = Color.WHITE
 		
 func get_art() -> Array:
 	return [affiliation, role, type]
