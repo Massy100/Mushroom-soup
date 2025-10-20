@@ -1,0 +1,163 @@
+[gd_scene load_steps=20 format=3 uid="uid://cunor1wh3u15"]
+
+[ext_resource type="Script" uid="uid://gsstvf8nbtry" path="res://scripts/animationStars.gd" id="1_7l423"]
+[ext_resource type="Texture2D" uid="uid://dly44ua0cepmp" path="res://assets/button-texture.png" id="1_ujlt3"]
+[ext_resource type="Texture2D" uid="uid://dfvu6bx36lmyo" path="res://assets/victory_ribbon.png" id="2_ox400"]
+[ext_resource type="Texture2D" uid="uid://dtdxga0gxlhrf" path="res://assets/hongo_moho.png" id="3_7l423"]
+[ext_resource type="Texture2D" uid="uid://dcya2aiulvx07" path="res://assets/hongo_seta.png" id="4_6xhdp"]
+[ext_resource type="Texture2D" uid="uid://bxukkrtahe5m" path="res://assets/hongo_levadura.png" id="5_5dynx"]
+[ext_resource type="Texture2D" uid="uid://cpgld335gn8tq" path="res://assets/hongo_basico.png" id="6_jjx08"]
+[ext_resource type="Texture2D" uid="uid://cpbaj2r820y24" path="res://assets/Star_5.png" id="7_d6idy"]
+[ext_resource type="Texture2D" uid="uid://c1ydwue25tu7s" path="res://assets/Star_3.png" id="8_6qlmt"]
+[ext_resource type="Texture2D" uid="uid://d2w0mr4jre3g4" path="res://assets/Star_1.png" id="9_i46k6"]
+[ext_resource type="Texture2D" uid="uid://b7jcg3kdk8h8g" path="res://assets/Star_6.png" id="10_m71wc"]
+[ext_resource type="Texture2D" uid="uid://b4pdhujxp4y0v" path="res://assets/Star_4.png" id="11_wv4uk"]
+[ext_resource type="Texture2D" uid="uid://lfwrborj605u" path="res://assets/Star_2.png" id="12_1o8pm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ll51u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7l423"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6xhdp"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5dynx"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+draw_center = false
+border_color = Color(0.8, 0.8, 0.8, 0)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7dfkx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_d6idy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_6qlmt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_i46k6")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7u0rg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_m71wc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_wv4uk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_1o8pm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="victory-screen" type="Node2D"]
+script = ExtResource("1_7l423")
+
+[node name="background" type="ColorRect" parent="."]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 729.0
+offset_bottom = 1281.0
+color = Color(0.38039216, 0.65882355, 0.972549, 1)
+
+[node name="ButtonTexture" type="Sprite2D" parent="."]
+position = Vector2(359, 1135)
+scale = Vector2(0.5888672, 0.46875012)
+texture = ExtResource("1_ujlt3")
+
+[node name="Button" type="Button" parent="."]
+offset_left = 208.0
+offset_top = 1069.0
+offset_right = 507.0
+offset_bottom = 1165.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 70
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ll51u")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7l423")
+theme_override_styles/hover = SubResource("StyleBoxFlat_6xhdp")
+theme_override_styles/focus = SubResource("StyleBoxFlat_5dynx")
+text = "Regresar"
+
+[node name="VictoryRibbon" type="Sprite2D" parent="."]
+position = Vector2(365, 537)
+scale = Vector2(0.7080079, 0.86352533)
+texture = ExtResource("2_ox400")
+
+[node name="HongoMoho" type="Sprite2D" parent="."]
+position = Vector2(364, 812.00006)
+scale = Vector2(0.35445604, 0.35445604)
+texture = ExtResource("3_7l423")
+
+[node name="HongoSeta" type="Sprite2D" parent="."]
+position = Vector2(363, 236)
+scale = Vector2(0.4019097, 0.40190974)
+texture = ExtResource("4_6xhdp")
+
+[node name="HongoLevadura" type="Sprite2D" parent="."]
+position = Vector2(605.99994, 326)
+scale = Vector2(0.3778935, 0.3778935)
+texture = ExtResource("5_5dynx")
+
+[node name="HongoBasico" type="Sprite2D" parent="."]
+position = Vector2(117.00001, 341.00003)
+scale = Vector2(0.34519672, 0.34519678)
+texture = ExtResource("6_jjx08")
+
+[node name="AnimationStarA" type="AnimatedSprite2D" parent="."]
+position = Vector2(202.99998, 946)
+scale = Vector2(0.17166544, 0.17166542)
+sprite_frames = SubResource("SpriteFrames_7dfkx")
+frame = 2
+frame_progress = 0.43627757
+
+[node name="AnimationStarA2" type="AnimatedSprite2D" parent="."]
+process_mode = 3
+position = Vector2(533.99994, 948.00006)
+scale = Vector2(0.17166544, 0.17166542)
+sprite_frames = SubResource("SpriteFrames_7dfkx")
+
+[node name="AnimationStarA3" type="AnimatedSprite2D" parent="."]
+position = Vector2(101, 105.00001)
+scale = Vector2(0.17166544, 0.17166542)
+sprite_frames = SubResource("SpriteFrames_7dfkx")
+
+[node name="AnimationStarB" type="AnimatedSprite2D" parent="."]
+position = Vector2(631, 833.00006)
+scale = Vector2(0.14213857, 0.14213856)
+sprite_frames = SubResource("SpriteFrames_7u0rg")
+
+[node name="AnimationStarB2" type="AnimatedSprite2D" parent="."]
+position = Vector2(112, 816.00006)
+scale = Vector2(0.14213857, 0.14213856)
+sprite_frames = SubResource("SpriteFrames_7u0rg")
+
+[node name="AnimationStarB3" type="AnimatedSprite2D" parent="."]
+position = Vector2(610, 95)
+scale = Vector2(0.14213857, 0.14213856)
+sprite_frames = SubResource("SpriteFrames_7u0rg")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 88.0
+offset_top = 518.0
+offset_right = 653.0
+offset_bottom = 618.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "¡Congratulations! Your mushrooms are safe"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
