@@ -50,7 +50,8 @@ func setup_level_configurations():
 	print("Configuraciones de nivel cargadas: ", level_configurations.keys())
 
 func create_enemy_config(name: String, affiliation: String, role: String, type: String, stats: Dictionary) -> EnemyConfig:
-	var config = EnemyConfig.new(name, affiliation, stats["hp"])
+	var config = EnemyConfig.new(name, affiliation, stats["hp"]) 
+#	Aquí se debe cambiar para poner vida máxima
 	config.role = role
 	config.type = type
 	return config

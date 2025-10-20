@@ -110,7 +110,6 @@ func create_mushroom_from_config(config, is_ally: bool) -> Mushroom:
 		mushroom.defense = config.stats.def + config.added_stats.added_def
 		mushroom.energy = config.added_stats.energy
 		if ally_container.get_child_count() < 3:
-			
 			ally_container.add_child(mushroom)
 		else:
 			mushroom.is_active = false
@@ -118,6 +117,7 @@ func create_mushroom_from_config(config, is_ally: bool) -> Mushroom:
 		pass
 	
 	else:
+		print(config)
 		enemy_container.add_child(mushroom)
 	mushroom.mushroom_clicked.connect(_on_mushroom_clicked)
 
@@ -191,6 +191,10 @@ func execute_attack(attacker: Mushroom, target: Mushroom):
 	# Verificar si el objetivo murió
 	if not target.is_alive():
 		update_message(target.character_name + " ha sido derrotado!")
+		if target.is_ally:
+			if reserve_container.get_child_count() > 0:
+				ally_container.add_child(reserve_container.get_child(0))
+				
 
 	update_message("¡Ataque completado!")
 
@@ -247,20 +251,21 @@ func next_turn():
 		current_turn_index = (current_turn_index + 1) % turn_order.size()
 		var current_mushroom = turn_order[current_turn_index]
 		
-		# Si el hongo está vivo, es su turno
-		if current_mushroom.is_alive():
+		# Si el hongo está vivo y está activo (no en reserva), es su turno
+		if current_mushroom.is_alive() and current_mushroom.is_active:
 			turn_changed.emit(current_mushroom)
 			
 			if current_mushroom.is_ally:
 				current_state = CombatState.SELECTING_ATTACKER
 				update_message("Turno de " + current_mushroom.character_name + ". Selecciona un objetivo.")
 				highlight_current_attacker(current_mushroom)
-				check_combat_end()
 				
 			else:
 				current_state = CombatState.ENEMY_TURN
 				highlight_current_attacker(current_mushroom)
 				execute_ai_turn(current_mushroom)
+			check_combat_end()
+			
 			return
 		
 		attempts += 1
@@ -272,6 +277,7 @@ func check_combat_end():
 	
 	if allies_alive == 0:
 		update_message("¡Has sido derrotado!")
+		
 		# Aquí puedes agregar lógica de Game Over
 	elif enemies_alive == 0:
 		update_message("¡Victoria! Has derrotado a todos los enemigos!")
