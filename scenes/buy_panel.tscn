@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cjyirfbc66b45"]
+
+[node name="BuyPanel" type="Node2D"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 704.0
+offset_bottom = 1272.0
+color = Color(1, 0.819608, 0.541176, 1)
