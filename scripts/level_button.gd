@@ -15,8 +15,6 @@ func _ready():
 	if level_label:
 		level_label.text = str(level_number)
 	
-	# Se conecta la señal de presionado
-	pressed.connect(_on_pressed)
 
 func set_unlocked(unlocked: bool):
 	is_unlocked = unlocked
@@ -41,4 +39,3 @@ func set_check():
 
 func _on_pressed():
 	level_selected.emit(level_number)
-	get_tree().change_scene_to_file("res://scenes/loading_screen.tscn")

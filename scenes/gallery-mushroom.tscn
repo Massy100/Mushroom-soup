@@ -1,0 +1,79 @@
+[gd_scene load_steps=8 format=3 uid="uid://dxkaqfugo66i3"]
+
+[ext_resource type="Script" uid="uid://c8mebx1o5jj3b" path="res://scripts/gallery-mushroom.gd" id="1_41p02"]
+[ext_resource type="Texture2D" uid="uid://b5xs72qxlbrpu" path="res://assets/text-box.png" id="1_xf30n"]
+[ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="2_updd5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4ks7x"]
+texture = ExtResource("1_xf30n")
+region_rect = Rect2(22, 19, 1032, 279)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_updd5"]
+texture = ExtResource("2_updd5")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6m53t"]
+texture = ExtResource("2_updd5")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_adfbi"]
+texture = ExtResource("2_updd5")
+region_rect = Rect2(160, 288, 704, 416)
+
+[node name="gallery-mushroom" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_41p02")
+
+[node name="background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.552941, 0.709804, 1, 1)
+
+[node name="choose" type="Label" parent="."]
+layout_mode = 0
+offset_right = 720.0
+offset_bottom = 150.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxTexture_4ks7x")
+text = "Choose your mushroom"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+
+[node name="Back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 1161.0
+offset_right = 248.0
+offset_bottom = 1263.0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/hover = SubResource("StyleBoxTexture_updd5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6m53t")
+theme_override_styles/normal = SubResource("StyleBoxTexture_adfbi")
+text = "Back"
+
+[node name="continue" type="Button" parent="."]
+layout_mode = 0
+offset_left = 457.0
+offset_top = 1161.0
+offset_right = 689.0
+offset_bottom = 1263.0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/hover = SubResource("StyleBoxTexture_updd5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6m53t")
+theme_override_styles/normal = SubResource("StyleBoxTexture_adfbi")
+text = "Continue"
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="continue" to="." method="_on_continue_pressed"]
