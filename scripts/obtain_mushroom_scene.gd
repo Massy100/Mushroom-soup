@@ -1,7 +1,7 @@
 extends Node2D
 
-@onready var animation_mushroom = $InitialMushroom
-@onready var animation_diamond = $Diamond
+@onready var animation_mushroom = $"new-mushroom"
+@onready var animation_diamond = $diamond
 @onready var sound_effect = $AudioStreamPlayer2D  # Añade un AudioStreamPlayer2D a la escena
 
 func _ready():

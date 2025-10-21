@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://fqmqiaij7la1"]
 
-[ext_resource type="Script" uid="uid://bbqtif0tkrwok" path="res://scripts/clouds.gd" id="1_bqqt6"]
+[ext_resource type="Script" uid="uid://cfl23l1n8yfg5" path="res://scripts/clouds.gd" id="1_bqqt6"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="1_l6cm7"]
 [ext_resource type="Script" uid="uid://3twjc2odjj3s" path="res://scripts/main_menu.gd" id="1_wu84c"]
 [ext_resource type="Texture2D" uid="uid://dy28j50brdank" path="res://assets/cloud-texture.png" id="2_wu84c"]
@@ -147,7 +147,7 @@ text = "Quit
 "
 
 [connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="VBoxContainer/Store" to="." method="_on_store_pressed"]
 [connection signal="pressed" from="VBoxContainer/Care" to="." method="_on_care_pressed"]
+[connection signal="pressed" from="VBoxContainer/Store" to="." method="_on_store_pressed"]
 [connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

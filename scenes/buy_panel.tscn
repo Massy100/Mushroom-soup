@@ -1,8 +1,67 @@
-[gd_scene format=3 uid="uid://cjyirfbc66b45"]
+[gd_scene load_steps=7 format=3 uid="uid://cjyirfbc66b45"]
+
+[ext_resource type="Texture2D" uid="uid://cuy75g1tweq6n" path="res://assets/Buy_mushroom.png" id="1_lqr4q"]
+[ext_resource type="Texture2D" uid="uid://b5xs72qxlbrpu" path="res://assets/text-box.png" id="2_uyl20"]
+[ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="3_uyl20"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wgexy"]
+texture = ExtResource("2_uyl20")
+region_rect = Rect2(22, 19, 1032, 279)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_teud4"]
+texture = ExtResource("3_uyl20")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k5g82"]
+texture = ExtResource("3_uyl20")
+region_rect = Rect2(160, 288, 704, 416)
 
 [node name="BuyPanel" type="Node2D"]
 
-[node name="ColorRect" type="ColorRect" parent="."]
-offset_right = 704.0
+[node name="background" type="ColorRect" parent="."]
+offset_right = 725.0
 offset_bottom = 1272.0
-color = Color(1, 0.819608, 0.541176, 1)
+color = Color(4.33177e-07, 0.527463, 0.439313, 1)
+
+[node name="buy-item" type="Sprite2D" parent="."]
+position = Vector2(361, 600)
+scale = Vector2(0.318056, 0.318056)
+texture = ExtResource("1_lqr4q")
+
+[node name="question" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 90.0
+offset_top = 198.0
+offset_right = 643.0
+offset_bottom = 323.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_wgexy")
+text = "do you want to buy this?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="confirm" type="Button" parent="."]
+offset_left = 140.0
+offset_top = 926.0
+offset_right = 354.0
+offset_bottom = 1022.0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_teud4")
+text = "confirm"
+
+[node name="cancel" type="Button" parent="."]
+offset_left = 400.0
+offset_top = 926.0
+offset_right = 623.0
+offset_bottom = 1022.0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_k5g82")
+text = "cancel"
