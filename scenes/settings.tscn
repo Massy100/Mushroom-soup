@@ -1,7 +1,8 @@
-[gd_scene load_steps=12 format=3 uid="uid://r7njcwv8ctuy"]
+[gd_scene load_steps=13 format=3 uid="uid://r7njcwv8ctuy"]
 
-[ext_resource type="Texture2D" uid="uid://dly44ua0cepmp" path="res://assets/button-texture.png" id="1_f4mfi"]
-[ext_resource type="Script" uid="uid://b3rr5e2r2b4jg" path="res://scripts/clouds.gd" id="1_r6d6q"]
+[ext_resource type="Script" uid="uid://ropi3ni0mh8b" path="res://scripts/settings.gd" id="1_4ppmf"]
+[ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="1_f4mfi"]
+[ext_resource type="Script" uid="uid://cfl23l1n8yfg5" path="res://scripts/clouds.gd" id="1_r6d6q"]
 [ext_resource type="Texture2D" uid="uid://d4clppej5yvgw" path="res://assets/cloud-texture.png" id="2_6wm04"]
 [ext_resource type="Texture2D" uid="uid://dmlfigraoy1mf" path="res://assets/text.png" id="3_6wm04"]
 [ext_resource type="Texture2D" uid="uid://cbqm157wwrj4v" path="res://assets/barrita.png" id="5_4ppmf"]
@@ -26,9 +27,13 @@ expand_margin_right = 60.0
 expand_margin_bottom = 87.0
 modulate_color = Color(1, 1, 1, 0.701961)
 
-[node name="Settings" type="Node2D"]
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_4ppmf")
 
 [node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
 offset_left = -2.0
 offset_top = -1.0
 offset_right = 719.0
@@ -82,6 +87,7 @@ texture = ExtResource("2_6wm04")
 
 [node name="TextureButton" type="TextureButton" parent="."]
 clip_contents = true
+layout_mode = 0
 offset_left = 176.0
 offset_top = 191.0
 offset_right = 3.58002e+07
@@ -93,6 +99,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="TextureButton2" type="TextureButton" parent="."]
 clip_contents = true
+layout_mode = 0
 offset_left = 183.0
 offset_top = 527.0
 offset_right = 3.58002e+07
@@ -103,6 +110,7 @@ stretch_mode = 0
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="."]
+layout_mode = 0
 offset_left = 279.0
 offset_top = 229.0
 offset_right = 449.0
@@ -112,6 +120,7 @@ text = "Music"
 metadata/_edit_use_anchors_ = true
 
 [node name="Label2" type="Label" parent="."]
+layout_mode = 0
 offset_left = 277.0
 offset_top = 566.0
 offset_right = 447.0
@@ -121,6 +130,7 @@ text = "Effects"
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureButton3" type="TextureButton" parent="."]
+layout_mode = 0
 offset_left = 223.0
 offset_top = 419.0
 offset_right = 1303.0
@@ -141,6 +151,7 @@ scale = Vector2(3, 3)
 value = 50.0
 
 [node name="TextureButton6" type="TextureButton" parent="."]
+layout_mode = 0
 offset_left = 231.0
 offset_top = 761.0
 offset_right = 1311.0
@@ -159,6 +170,7 @@ scale = Vector2(3, 3)
 value = 50.0
 
 [node name="TextureButton4" type="TextureButton" parent="."]
+layout_mode = 0
 offset_left = 138.0
 offset_top = 414.0
 offset_right = 7.00014e+06
@@ -168,6 +180,7 @@ texture_normal = ExtResource("7_uhhto")
 stretch_mode = 0
 
 [node name="TextureButton8" type="TextureButton" parent="."]
+layout_mode = 0
 offset_left = 135.0
 offset_top = 756.0
 offset_right = 7.00014e+06
@@ -177,6 +190,7 @@ texture_normal = ExtResource("7_am25x")
 stretch_mode = 0
 
 [node name="TextureButton5" type="TextureButton" parent="."]
+layout_mode = 0
 offset_left = 495.0
 offset_top = 412.0
 offset_right = 7.0005e+06
@@ -186,6 +200,7 @@ texture_normal = ExtResource("9_1g033")
 stretch_mode = 0
 
 [node name="TextureButton7" type="TextureButton" parent="."]
+layout_mode = 0
 offset_left = 508.0
 offset_top = 761.0
 offset_right = 7.00051e+06
@@ -194,6 +209,6 @@ scale = Vector2(1e-05, 1e-05)
 texture_normal = ExtResource("9_4ppmf")
 stretch_mode = 0
 
-[connection signal="pressed" from="ColorRect/Back" to="Clouds" method="_on_back_pressed"]
+[connection signal="pressed" from="ColorRect/Back" to="." method="_on_back_pressed"]
 [connection signal="value_changed" from="TextureButton3/HSlider" to="Clouds" method="_on_h_slider_value_changed"]
 [connection signal="value_changed" from="TextureButton6/HSlider" to="Clouds" method="_on_h_slider_value_changed"]

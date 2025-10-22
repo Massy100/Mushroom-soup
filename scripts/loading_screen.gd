@@ -65,29 +65,28 @@ func _on_loading_complete():
 	# Pequeña pausa antes de cambiar de escena para mejor transición
 	await get_tree().create_timer(0.4).timeout
 	
+	# Reanudar música antes de cambiar de escena
+	resume_background_music()
+	
 	# Cambiar a la siguiente escena
 	if next_scene_path:
 		get_tree().change_scene_to_file(next_scene_path)
 	else:
 		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
-# Función opcional para pausar/reanudar la carga
-func pause_loading():
-	if loading_tween:
-		loading_tween.pause()
-
-func resume_loading():
-	if loading_tween:
-		loading_tween.play()
 
 func pause_background_music():
-	var music_manager = get_node("/root/MusicManager")
-	if music_manager and music_manager is AudioStreamPlayer2D:
-		music_manager.stream_paused = true
+	var music_manager = get_node_or_null("/root/MusicManager")
+	if music_manager and music_manager.has_method("pause_background_music"):
+		music_manager.pause_background_music()
+	else:
+		print("MusicManager no encontrado o no tiene el método necesario")
 
 func resume_background_music():
-	var music_manager = get_node("/root/MusicManager")
-	if music_manager and music_manager is AudioStreamPlayer2D:
-		music_manager.stream_paused = false
+	var music_manager = get_node_or_null("/root/MusicManager")
+	if music_manager and music_manager.has_method("resume_background_music"):
+		music_manager.resume_background_music()
+	else:
+		print("MusicManager no encontrado o no tiene el método necesario")
 
 # Cuando la escena termina (cuando se cierra o cambia)
 func _exit_tree():
