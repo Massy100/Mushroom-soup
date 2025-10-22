@@ -33,6 +33,7 @@ func create_item_data() -> Dictionary:
 	return {
 		"index": data.index,
 		"item_texture": data.sprite_path,
-		"type": data.type
+		"type": data.type,
+		"price": data.price
 	}
 	

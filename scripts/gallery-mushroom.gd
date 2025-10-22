@@ -210,11 +210,10 @@ func reset_border_color(index: int):
 func _on_back_pressed():
 	var last_scene: Node
 	if last_scene_name == "main_menu":
-		last_scene = load("res://scenes/main_menu.tscn").instantiate()
-		get_tree().root.add_child(last_scene)
+		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+		
 	elif last_scene_name == "level_map":
-		last_scene = load("res://scenes/level_map.tscn").instantiate()
-		get_tree().root.add_child(last_scene)
+		get_tree().change_scene_to_file("res://scenes/level_map.tscn")
 	
 func _on_continue_pressed():
 	MushroomData.mushrooms_selected = mushroom_slots_select

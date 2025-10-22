@@ -1,28 +1,27 @@
 extends Node
 
-var mushrooms_items: int = MushroomData.total_mushrooms
-var items_types: Array = ["mushroom", "bag", "headphone", "pot", "sponge"]
+var items_types: Array = ["mushroom", "bags", "headphones", "pots", "sponges"]
 var item_selected: Dictionary
 var items_stock: Dictionary = {
-	"mushroom": 6,
-	"bag": 10,
-	"headphone": 10, 
-	"pot": 10,
-	"sponge": 10 
+	"mushroom": 24,
+	"bags": 10,
+	"headphones": 10, 
+	"pots": 10,
+	"sponges": 10 
 }
 var items_sprites: Dictionary = {
 	"mushroom": "res://assets/Buy_mushroom.png",
-	"bag": "res://assets/mini_Medicine.png",
-	"headphone": "res://assets/mini_Headsets.png", 
-	"pot": "res://assets/mini_Pot.png",
-	"sponge": "res://assets/mini_Sponge.png" 
+	"bags": "res://assets/mini_Medicine.png",
+	"headphones": "res://assets/mini_Headsets.png", 
+	"pots": "res://assets/mini_Pot.png",
+	"sponges": "res://assets/mini_Sponge.png" 
 }
 var items_price: Dictionary = {
 	"mushroom": 100,
-	"bag": 200,
-	"headphone": 150, 
-	"pot": 100,
-	"sponge": 250 
+	"bags": 200,
+	"headphones": 150, 
+	"pots": 100,
+	"sponges": 250 
 }
 
 var item_scene = preload("res://scenes/store_item.tscn")
@@ -64,13 +63,6 @@ func decrement_stock(type: String):
 
 func update_stock(type: String, amount: int):
 	items_stock[type] += amount
-
-func get_mushroom() -> Array:
-	var mushrooms_list = MushroomData.create_combinations()
-	var mushroom_index = randi_range(0, mushrooms_items)
-	var unlock_new_mushroom = MushroomData.get_mushroom_data(mushroom_index, mushrooms_list)
-	if unlock_new_mushroom.unlocked == true:
-		get_mushroom()
-		
-	return mushrooms_list
 	
+func spent_money(price: int):
+	GameData.money -= price
