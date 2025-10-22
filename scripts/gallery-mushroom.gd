@@ -8,14 +8,13 @@ var loading_scene: LoadingScreen
 
 var grid_container: GridContainer
 
-var total_slots: int = 27
+var total_slots: int = MushroomData.total_mushrooms
 var max_amount_mushrooms: int = 1
 var last_scene_name: String = GameData.last_scene_name
 
 var mushroom_slots: Array = []
 var mushroom_slots_select: Array = []
 var mushrooms_order: Array = MushroomData.create_order()
-var mushrooms_unlocked: Array = GameData.mushrooms_unlock
 
 var color_normal = Color(1.0, 0.85, 0.0)
 var color_selected = Color(0.0, 0.0, 1.0)
@@ -60,7 +59,7 @@ func create_mushroom_slot(index: int) -> Control:
 	slot_container.custom_minimum_size = Vector2(160, 90)
 	slot_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	
-	var mushroom_data = get_mushroom_data(index)
+	var mushroom_data = MushroomData.get_mushroom_data(index, mushrooms_order)
 	
 	var circle_panel = Panel.new()
 	circle_panel.name = "CirclePanel"
@@ -154,21 +153,6 @@ func create_class_icon(affiliation: String) -> TextureRect:
 			icon.texture = texture
 			
 	return icon
-
-func get_mushroom_data(index: int) -> Dictionary:
-	var mushroom_info: Array = mushrooms_order[index]
-	
-	return {
-		#El mushroom debe de tener las mismas caracteristicas que el guardado
-		"index": index,
-		"unlocked": index in mushrooms_unlocked,
-		"rol": mushroom_info[0],
-		"affiliation": mushroom_info[1],
-		"type": mushroom_info[2],
-		"name": mushroom_info[3],
-		"stats": mushroom_info[4],
-		"added_stats": mushroom_info[5]
-	}
 
 func _on_mushroom_clicked(index: int, rol: String, affiliation: String, type: String, name: String, stats: Dictionary, added, unlocked: bool):
 	if unlocked:

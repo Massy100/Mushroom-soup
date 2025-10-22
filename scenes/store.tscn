@@ -1,8 +1,7 @@
-[gd_scene load_steps=13 format=3 uid="uid://nrpkra8hcaq5"]
+[gd_scene load_steps=12 format=3 uid="uid://nrpkra8hcaq5"]
 
 [ext_resource type="Script" uid="uid://dil15f13seh2h" path="res://scripts/store.gd" id="1_phafb"]
 [ext_resource type="Texture2D" uid="uid://kmwhj5se7u7f" path="res://images/store-background.png" id="2_atuvt"]
-[ext_resource type="PackedScene" uid="uid://cbnn26p4h80iq" path="res://scenes/store_item.tscn" id="3_codmc"]
 [ext_resource type="Texture2D" uid="uid://b5xs72qxlbrpu" path="res://assets/text-box.png" id="3_dq3y1"]
 [ext_resource type="Texture2D" uid="uid://dcbln018n6178" path="res://assets/tight-button.png" id="5_5bups"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="6_vb4ln"]
@@ -38,6 +37,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_phafb")
 
 [node name="background" type="TextureRect" parent="."]
@@ -69,7 +69,7 @@ offset_bottom = 370.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxTexture_gf6f2")
-text = "Money: 999999"
+text = "Money: "
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -105,39 +105,19 @@ offset_left = 136.0
 offset_top = 623.0
 offset_right = 586.0
 offset_bottom = 663.0
+mouse_filter = 2
 theme_override_constants/separation = 150
-
-[node name="store-item-1" parent="container-mushrooms" instance=ExtResource("3_codmc")]
-layout_mode = 2
-
-[node name="store-item-2" parent="container-mushrooms" instance=ExtResource("3_codmc")]
-layout_mode = 2
-
-[node name="store-item-3" parent="container-mushrooms" instance=ExtResource("3_codmc")]
-layout_mode = 2
-
-[node name="store-item-4" parent="container-mushrooms" instance=ExtResource("3_codmc")]
-layout_mode = 2
+alignment = 1
 
 [node name="container-objects" type="HBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 136.0
-offset_top = 976.0
+offset_top = 975.0
 offset_right = 586.0
-offset_bottom = 1016.0
+offset_bottom = 1015.0
+mouse_filter = 2
 theme_override_constants/separation = 150
-
-[node name="store-item-5" parent="container-objects" instance=ExtResource("3_codmc")]
-layout_mode = 2
-
-[node name="store-item-6" parent="container-objects" instance=ExtResource("3_codmc")]
-layout_mode = 2
-
-[node name="store-item-7" parent="container-objects" instance=ExtResource("3_codmc")]
-layout_mode = 2
-
-[node name="store-item-8" parent="container-objects" instance=ExtResource("3_codmc")]
-layout_mode = 2
+alignment = 1
 
 [node name="back" type="Button" parent="."]
 layout_mode = 0
@@ -150,3 +130,5 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_phafb")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_q788m")
 theme_override_styles/normal = SubResource("StyleBoxTexture_ipyd8")
 text = "Back"
+
+[connection signal="pressed" from="back" to="." method="_on_back_pressed"]

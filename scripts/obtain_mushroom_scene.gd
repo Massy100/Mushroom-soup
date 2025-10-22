@@ -13,7 +13,7 @@ func _ready():
 		sound_effect.play()
 	
 	# Iniciar animaciones
-	animation_mushroom.play("animation-mushroom")
+	animation_mushroom.play("animation-dps")
 	animation_diamond.play("diamond-animation")
 
 func pause_background_music():

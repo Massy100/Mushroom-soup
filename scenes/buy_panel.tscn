@@ -1,15 +1,33 @@
-[gd_scene load_steps=7 format=3 uid="uid://cjyirfbc66b45"]
+[gd_scene load_steps=13 format=3 uid="uid://cjyirfbc66b45"]
 
 [ext_resource type="Texture2D" uid="uid://cuy75g1tweq6n" path="res://assets/Buy_mushroom.png" id="1_lqr4q"]
+[ext_resource type="Script" uid="uid://cqfc5a0ar5hil" path="res://scripts/buy_panel.gd" id="1_wgexy"]
 [ext_resource type="Texture2D" uid="uid://b5xs72qxlbrpu" path="res://assets/text-box.png" id="2_uyl20"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="3_uyl20"]
+[ext_resource type="Texture2D" uid="uid://dcbln018n6178" path="res://assets/tight-button.png" id="4_teud4"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wgexy"]
 texture = ExtResource("2_uyl20")
 region_rect = Rect2(22, 19, 1032, 279)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vajys"]
+texture = ExtResource("4_teud4")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_afl4n"]
+texture = ExtResource("4_teud4")
+region_rect = Rect2(160, 288, 704, 416)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_teud4"]
 texture = ExtResource("3_uyl20")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tp7de"]
+texture = ExtResource("4_teud4")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5ne13"]
+texture = ExtResource("4_teud4")
 region_rect = Rect2(160, 288, 704, 416)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k5g82"]
@@ -17,6 +35,7 @@ texture = ExtResource("3_uyl20")
 region_rect = Rect2(160, 288, 704, 416)
 
 [node name="BuyPanel" type="Node2D"]
+script = ExtResource("1_wgexy")
 
 [node name="background" type="ColorRect" parent="."]
 offset_right = 725.0
@@ -49,19 +68,26 @@ vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="confirm" type="Button" parent="."]
-offset_left = 140.0
+offset_left = 421.0
 offset_top = 926.0
-offset_right = 354.0
+offset_right = 635.0
 offset_bottom = 1022.0
 theme_override_font_sizes/font_size = 40
+theme_override_styles/hover = SubResource("StyleBoxTexture_vajys")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_afl4n")
 theme_override_styles/normal = SubResource("StyleBoxTexture_teud4")
 text = "confirm"
 
 [node name="cancel" type="Button" parent="."]
-offset_left = 400.0
+offset_left = 90.0
 offset_top = 926.0
-offset_right = 623.0
+offset_right = 313.0
 offset_bottom = 1022.0
 theme_override_font_sizes/font_size = 40
+theme_override_styles/hover = SubResource("StyleBoxTexture_tp7de")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5ne13")
 theme_override_styles/normal = SubResource("StyleBoxTexture_k5g82")
 text = "cancel"
+
+[connection signal="pressed" from="confirm" to="." method="_on_confirm_pressed"]
+[connection signal="pressed" from="cancel" to="." method="_on_cancel_pressed"]
