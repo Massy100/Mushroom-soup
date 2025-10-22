@@ -24,6 +24,25 @@ var mushroom_role_sprites = {
 	"tank": "res://assets/tank-mushroom.png",
 }
 
+var affiliation_advantages = {
+	"fungus": "mold",
+	"mold": "yeast",
+	"yeast": "fungus"
+}
+
+var role_advantages = {
+	"dps": "healer",
+	"healer": "tank",
+	"tank": "dps"
+}
+
+var type_advantages = {
+	"poison": "hallucinogen",
+	"hallucinogen": "spread",
+	"spread": "poison"
+}
+
+
 signal attack_animation_completed(attacker: Mushroom, target: Mushroom)
 signal turn_changed(current_mushroom: Mushroom)
 
@@ -106,6 +125,7 @@ func create_mushroom_from_config(config, is_ally: bool) -> Mushroom:
 	
 	if is_ally:
 		mushroom.max_hp = config.stats.hp + config.added_stats.added_hp
+		mushroom.current_hp = mushroom.max_hp
 		mushroom.damage = config.stats.atk + config.added_stats.added_atk
 		mushroom.defense = config.stats.def + config.added_stats.added_def
 		mushroom.energy = config.added_stats.energy
@@ -188,23 +208,92 @@ func execute_attack(attacker: Mushroom, target: Mushroom):
 	update_message(attacker.character_name + " ataca a " + target.character_name + "!")
 
 	await animate_attack(attacker, target)
-	target.take_damage(attacker.damage)
+	
+	var damage_result = calculate_damage(attacker, target)
+	var damage_dealt = damage_result["damage"]
+	var effectiveness_msg = damage_result["effectiveness_message"]
+	
+	target.take_damage(damage_dealt)
+	
+	if effectiveness_msg != "":
+		await get_tree().create_timer(0.3).timeout
+		update_message(effectiveness_msg)
+		await get_tree().create_timer(1.2).timeout
 
-	# Verificar si el objetivo murió
 	if not target.is_alive():
 		update_message(target.character_name + " ha sido derrotado!")
 		if target.is_ally:
 			if reserve_container.get_child_count() > 0:
 				ally_container.add_child(reserve_container.get_child(0))
-				
-
-	update_message("¡Ataque completado!")
+	else:
+		update_message("¡Ataque completado! Daño infligido: " + str(damage_dealt))
 
 	attack_animation_completed.emit(attacker, target)
 
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(1.2).timeout
 
 	next_turn()
+	
+	
+func calculate_damage(attacker: Mushroom, defender: Mushroom) -> Dictionary:
+	var base_damage = attacker.damage
+	
+	var affiliation_mod = calculate_attribute_modifier(
+		attacker.affiliation, 
+		defender.affiliation, 
+		affiliation_advantages
+	)
+	var role_mod = calculate_attribute_modifier(
+		attacker.role, 
+		defender.role, 
+		role_advantages
+	)
+	var type_mod = calculate_attribute_modifier(
+		attacker.type, 
+		defender.type, 
+		type_advantages
+	)
+	
+	var total_percentage = 1.0 + affiliation_mod + role_mod + type_mod
+	var modified_damage = base_damage * total_percentage
+	var final_damage = modified_damage * (100.0 / (100.0 + defender.defense))
+	var damage_dealt = int(round(final_damage))
+	
+	var effectiveness_msg = get_effectiveness_message(total_percentage)
+	
+	return {
+		"damage": damage_dealt,
+		"effectiveness_message": effectiveness_msg,
+		"percentage": total_percentage * 100
+	}
+	
+
+func get_effectiveness_message(total_percentage: float) -> String:
+	var percentage_value = total_percentage * 100
+	
+	if percentage_value >= 160:
+		return "¡Es supereficaz!"
+	elif percentage_value >= 130:
+		return "¡Es muy eficaz!"
+	elif percentage_value <= 70:
+		return "No es muy eficaz..."
+	elif percentage_value <= 40:
+		return "Apenas hizo efecto..."
+	else:
+		return "" 
+		
+		
+func calculate_attribute_modifier(attacker_attr: String, defender_attr: String, advantages_dict: Dictionary) -> float:
+	var att = attacker_attr.to_lower()
+	var def = defender_attr.to_lower()
+	
+	if advantages_dict.has(att) and advantages_dict[att] == def:
+		return 0.30
+	
+	if advantages_dict.has(def) and advantages_dict[def] == att:
+		return -0.30
+	
+	return 0.0
 
 func animate_attack(attacker_item: Mushroom, target_item: Mushroom):
 	if attacker_item.jump_tween:
@@ -215,13 +304,11 @@ func animate_attack(attacker_item: Mushroom, target_item: Mushroom):
 	target = target_item.sprite
 	var tween = create_tween()
 
-	# Guardamos la posición global actual
 	var original_pos = attacker.global_position
 
-	# Calculamos una posición cercana al objetivo, sin encima
 	var offset = Vector2(80, 0)
 	if attacker.global_position.x > target.global_position.x:
-		offset.x = -80  # Si viene desde la derecha, que se quede a la izquierda
+		offset.x = -80 
 
 	var target_pos = target.global_position + offset
 
@@ -230,7 +317,7 @@ func animate_attack(attacker_item: Mushroom, target_item: Mushroom):
 
 	# Flash del objetivo cuando el atacante llega
 	tween.tween_callback(flash_target.bind(target_item))
-	tween.tween_interval(0.4)
+	tween.tween_interval(1)
 
 	# Regresar a su posición original
 	tween.tween_property(attacker, "global_position", original_pos, 0.8)
@@ -269,23 +356,18 @@ func next_turn():
 				highlight_current_attacker(current_mushroom)
 				execute_ai_turn(current_mushroom)
 			check_combat_end()
-			
 			return
-		
 		attempts += 1
 	
 
 func check_combat_end():
 	var allies_alive = ally_mushrooms.filter(func(m): return m.is_alive()).size()
 	var enemies_alive = enemy_mushrooms.filter(func(m): return m.is_alive()).size()
-	
 	if allies_alive == 0:
 		update_message("¡Has sido derrotado!")
 		
-		# Aquí puedes agregar lógica de Game Over
 	elif enemies_alive == 0:
 		update_message("¡Victoria! Has derrotado a todos los enemigos!")
-		# Aquí puedes agregar lógica de Victoria
 		
 func highlight_current_attacker(current_attacker: Mushroom):
 	# Resetear todos los hongos a su estado normal

@@ -90,13 +90,12 @@ func start_jump_animation():
 
 # Función para resaltar como objetivo disponible
 func set_as_available_target(is_available: bool):
-	# Solo aplicar brillo si está vivo
 	if not is_alive():
 		#modulate = Color(0.3, 0.3, 0.3, 0.5)  # Mantener oscuro
 		return
 	
 	if is_available:
-		modulate = Color(1.2, 1.2, 1.2)  # Brillo sutil
+		modulate = Color(1.2, 1.2, 1.2) 
 	else:
 		pass
 		#modulate = Color.WHITE
@@ -159,9 +158,9 @@ func die():
 	current_hp = 0
 	print(character_name + " ha muerto!")
 	
-	# Efecto visual de muerte
-	var tween = create_tween()
-	tween.tween_property(self, "modulate", Color(0.3, 0.3, 0.3, 0.5), 0.5)
+	## Efecto visual de muerte
+	#var tween = create_tween()
+	#tween.tween_property(self, "modulate", Color(0.3, 0.3, 0.3, 0.5), 0.5)
 	sprite.visible = false
 	
 	# Desactivar interacción
