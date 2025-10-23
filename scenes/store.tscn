@@ -1,0 +1,281 @@
+[gd_scene load_steps=12 format=3 uid="uid://nrpkra8hcaq5"]
+
+[ext_resource type="Texture2D" uid="uid://cqpr5bgp5o6hx" path="res://assets/tienda 2 (2).png" id="1_jmp1n"]
+[ext_resource type="Script" uid="uid://dpijy4c808hqu" path="res://scenes/store.gd" id="1_phafb"]
+[ext_resource type="Texture2D" uid="uid://dmkl22g478882" path="res://assets/Buy_mushroom.png" id="2_atuvt"]
+[ext_resource type="Texture2D" uid="uid://cjrbcejbr5foh" path="res://assets/mini_Medicine.png" id="3_5bups"]
+[ext_resource type="Texture2D" uid="uid://bhajfyae2t0jv" path="res://assets/mini_Headsets.png" id="4_vb4ln"]
+[ext_resource type="Texture2D" uid="uid://bg1ktcvc7p63q" path="res://assets/mini_Pot.png" id="5_tmp5q"]
+[ext_resource type="Texture2D" uid="uid://cerv235k1apdw" path="res://assets/mini_Sponge.png" id="6_phafb"]
+[ext_resource type="Texture2D" uid="uid://dly44ua0cepmp" path="res://assets/button-texture.png" id="7_vb4ln"]
+[ext_resource type="Texture2D" uid="uid://cl56vtsxi0oku" path="res://assets/tag.png" id="8_tmp5q"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tmp5q"]
+texture = ExtResource("7_vb4ln")
+expand_margin_left = 60.0
+expand_margin_top = 80.0
+expand_margin_right = 60.0
+expand_margin_bottom = 87.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phafb"]
+resource_local_to_scene = true
+texture = ExtResource("7_vb4ln")
+expand_margin_left = 60.0
+expand_margin_top = 80.0
+expand_margin_right = 60.0
+expand_margin_bottom = 87.0
+modulate_color = Color(1, 1, 1, 0.701961)
+
+[node name="Store" type="Node2D"]
+script = ExtResource("1_phafb")
+
+[node name="Tienda2(2)" type="Sprite2D" parent="."]
+position = Vector2(397.5, 643.5)
+scale = Vector2(1.4502, 1.31934)
+texture = ExtResource("1_jmp1n")
+
+[node name="Label" type="Label" parent="Tienda2(2)"]
+offset_left = -123.776
+offset_top = -436.962
+offset_right = 62.2236
+offset_bottom = -353.962
+theme_override_font_sizes/font_size = 60
+text = "STORE"
+
+[node name="MushroomContainer" type="HBoxContainer" parent="Tienda2(2)"]
+offset_left = -245.0
+offset_top = -120.0
+offset_right = 4087.0
+offset_bottom = 960.0
+scale = Vector2(0.1, 0.1)
+
+[node name="TextureButton" type="TextureButton" parent="Tienda2(2)/MushroomContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_atuvt")
+
+[node name="TextureButton2" type="TextureButton" parent="Tienda2(2)/MushroomContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_atuvt")
+
+[node name="TextureButton3" type="TextureButton" parent="Tienda2(2)/MushroomContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_atuvt")
+
+[node name="TextureButton4" type="TextureButton" parent="Tienda2(2)/MushroomContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_atuvt")
+
+[node name="ItemContainer" type="HBoxContainer" parent="Tienda2(2)"]
+offset_left = -250.0
+offset_top = 150.0
+offset_right = 4082.0
+offset_bottom = 1230.0
+scale = Vector2(0.1, 0.1)
+
+[node name="TextureButton" type="TextureButton" parent="Tienda2(2)/ItemContainer"]
+layout_mode = 2
+texture_normal = ExtResource("3_5bups")
+
+[node name="TextureButton2" type="TextureButton" parent="Tienda2(2)/ItemContainer"]
+layout_mode = 2
+texture_normal = ExtResource("4_vb4ln")
+
+[node name="TextureButton3" type="TextureButton" parent="Tienda2(2)/ItemContainer"]
+layout_mode = 2
+texture_normal = ExtResource("5_tmp5q")
+
+[node name="TextureButton4" type="TextureButton" parent="Tienda2(2)/ItemContainer"]
+layout_mode = 2
+texture_normal = ExtResource("6_phafb")
+
+[node name="Back" type="Button" parent="Tienda2(2)"]
+clip_contents = true
+anchors_preset = -1
+anchor_left = 0.222
+anchor_top = 0.036
+anchor_right = 0.222
+anchor_bottom = 0.036
+offset_left = -342.14
+offset_top = 332.64
+offset_right = -106.14
+offset_bottom = 448.64
+scale = Vector2(0.8, 0.8)
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxTexture_tmp5q")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_phafb")
+theme_override_styles/normal = SubResource("StyleBoxTexture_tmp5q")
+text = "Back
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="MushTag1" type="HBoxContainer" parent="Tienda2(2)"]
+offset_left = -254.104
+offset_top = -64.805
+offset_right = 257.896
+offset_bottom = 447.195
+scale = Vector2(0.3, 0.3)
+
+[node name="TextureButton2" type="TextureButton" parent="Tienda2(2)/MushTag1"]
+layout_mode = 2
+texture_normal = ExtResource("8_tmp5q")
+
+[node name="Label" type="Label" parent="Tienda2(2)/MushTag1/TextureButton2"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 210.0
+offset_right = 271.0
+offset_bottom = 347.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 90
+text = "100"
+
+[node name="MushTag5" type="HBoxContainer" parent="Tienda2(2)"]
+offset_left = -254.104
+offset_top = 200.0
+offset_right = 257.896
+offset_bottom = 712.0
+scale = Vector2(0.3, 0.3)
+
+[node name="TextureButton2" type="TextureButton" parent="Tienda2(2)/MushTag5"]
+layout_mode = 2
+texture_normal = ExtResource("8_tmp5q")
+
+[node name="Label" type="Label" parent="Tienda2(2)/MushTag5/TextureButton2"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 210.0
+offset_right = 271.0
+offset_bottom = 347.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 90
+text = "100"
+
+[node name="MushTag2" type="HBoxContainer" parent="Tienda2(2)"]
+offset_left = -150.0
+offset_top = -64.805
+offset_right = 362.0
+offset_bottom = 447.195
+scale = Vector2(0.3, 0.3)
+
+[node name="TextureButton2" type="TextureButton" parent="Tienda2(2)/MushTag2"]
+layout_mode = 2
+texture_normal = ExtResource("8_tmp5q")
+
+[node name="Label" type="Label" parent="Tienda2(2)/MushTag2/TextureButton2"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 210.0
+offset_right = 271.0
+offset_bottom = 347.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 90
+text = "100"
+
+[node name="MushTag6" type="HBoxContainer" parent="Tienda2(2)"]
+offset_left = -150.0
+offset_top = 200.0
+offset_right = 362.0
+offset_bottom = 712.0
+scale = Vector2(0.3, 0.3)
+
+[node name="TextureButton2" type="TextureButton" parent="Tienda2(2)/MushTag6"]
+layout_mode = 2
+texture_normal = ExtResource("8_tmp5q")
+
+[node name="Label" type="Label" parent="Tienda2(2)/MushTag6/TextureButton2"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 210.0
+offset_right = 271.0
+offset_bottom = 347.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 90
+text = "100"
+
+[node name="MushTag3" type="HBoxContainer" parent="Tienda2(2)"]
+offset_left = -40.0
+offset_top = -64.805
+offset_right = 472.0
+offset_bottom = 447.195
+scale = Vector2(0.3, 0.3)
+
+[node name="TextureButton2" type="TextureButton" parent="Tienda2(2)/MushTag3"]
+layout_mode = 2
+texture_normal = ExtResource("8_tmp5q")
+
+[node name="Label" type="Label" parent="Tienda2(2)/MushTag3/TextureButton2"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 210.0
+offset_right = 271.0
+offset_bottom = 347.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 90
+text = "100"
+
+[node name="MushTag7" type="HBoxContainer" parent="Tienda2(2)"]
+offset_left = -40.0
+offset_top = 200.0
+offset_right = 472.0
+offset_bottom = 712.0
+scale = Vector2(0.3, 0.3)
+
+[node name="TextureButton2" type="TextureButton" parent="Tienda2(2)/MushTag7"]
+layout_mode = 2
+texture_normal = ExtResource("8_tmp5q")
+
+[node name="Label" type="Label" parent="Tienda2(2)/MushTag7/TextureButton2"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 210.0
+offset_right = 271.0
+offset_bottom = 347.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 90
+text = "100"
+
+[node name="MushTag4" type="HBoxContainer" parent="Tienda2(2)"]
+offset_left = 65.0
+offset_top = -64.805
+offset_right = 577.0
+offset_bottom = 447.195
+scale = Vector2(0.3, 0.3)
+
+[node name="TextureButton2" type="TextureButton" parent="Tienda2(2)/MushTag4"]
+layout_mode = 2
+texture_normal = ExtResource("8_tmp5q")
+
+[node name="Label" type="Label" parent="Tienda2(2)/MushTag4/TextureButton2"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 210.0
+offset_right = 271.0
+offset_bottom = 347.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 90
+text = "100"
+
+[node name="MushTag8" type="HBoxContainer" parent="Tienda2(2)"]
+offset_left = 65.0
+offset_top = 200.0
+offset_right = 577.0
+offset_bottom = 712.0
+scale = Vector2(0.3, 0.3)
+
+[node name="TextureButton2" type="TextureButton" parent="Tienda2(2)/MushTag8"]
+layout_mode = 2
+texture_normal = ExtResource("8_tmp5q")
+
+[node name="Label" type="Label" parent="Tienda2(2)/MushTag8/TextureButton2"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 210.0
+offset_right = 271.0
+offset_bottom = 347.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 90
+text = "100"
+
+[connection signal="pressed" from="Tienda2(2)/Back" to="." method="_on_back_pressed"]

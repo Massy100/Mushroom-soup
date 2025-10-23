@@ -1,14 +1,14 @@
 [gd_scene load_steps=12 format=3 uid="uid://bms78mycg6iln"]
 
-[ext_resource type="Texture2D" uid="uid://bfqbpnpipyweh" path="res://assets/final_label.png" id="1_8m85x"]
-[ext_resource type="Texture2D" uid="uid://km0wub6j84hq" path="res://assets/diamond-state2.png" id="1_75dnn"]
-[ext_resource type="Script" uid="uid://bf61jp02j1pmt" path="res://scripts/obtain_mushroom_scene.gd" id="1_wpsb0"]
-[ext_resource type="Texture2D" uid="uid://qte2qtqp4f26" path="res://assets/diamond-state1.png" id="2_wpsb0"]
-[ext_resource type="Texture2D" uid="uid://bybv743av88ma" path="res://assets/initial-mushroom-state1.png" id="3_75dnn"]
+[ext_resource type="Texture2D" uid="uid://ddml0aa2qa1de" path="res://assets/final_label.png" id="1_8m85x"]
+[ext_resource type="Texture2D" uid="uid://bxkej0ftycfj" path="res://assets/diamond-state2.png" id="1_75dnn"]
+[ext_resource type="Script" uid="uid://g0l4u16unfke" path="res://scripts/obtain_mushroom_scene.gd" id="1_wpsb0"]
+[ext_resource type="Texture2D" uid="uid://b1hqdwgyq8hfj" path="res://assets/diamond-state1.png" id="2_wpsb0"]
+[ext_resource type="Texture2D" uid="uid://cp6wxut86jghu" path="res://assets/initial-mushroom-state1.png" id="3_75dnn"]
 [ext_resource type="Texture2D" uid="uid://dbxqnne7asmyc" path="res://assets/initial_label.png" id="4_jej6m"]
-[ext_resource type="Texture2D" uid="uid://3wknjhyw6m1y" path="res://assets/initial-mushroom-state2.png" id="4_mv40p"]
+[ext_resource type="Texture2D" uid="uid://cwg5rysk8ld4v" path="res://assets/initial-mushroom-state2.png" id="4_mv40p"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="5_cqg6r"]
-[ext_resource type="AudioStream" uid="uid://ca40142nm8qem" path="res://audio/Happy Fungi.wav" id="9_mv40p"]
+[ext_resource type="AudioStream" uid="uid://7kiy00yc7bre" path="res://audio/Happy Fungi.wav" id="9_mv40p"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_75dnn"]
 animations = [{
