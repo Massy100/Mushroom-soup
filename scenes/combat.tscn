@@ -1,9 +1,9 @@
 [gd_scene load_steps=7 format=3 uid="uid://bl64xhmtfoxb1"]
 
-[ext_resource type="Script" uid="uid://bwxbdd6yrysu8" path="res://scripts/combat/combat_scene.gd" id="1_aic3r"]
-[ext_resource type="Script" uid="uid://bo0jyia5qvcqi" path="res://scripts/combat/combat_manager.gd" id="1_qajva"]
-[ext_resource type="Texture2D" uid="uid://6fy10ak3wux" path="res://assets/combat/combat-bg.png" id="2_4l26h"]
+[ext_resource type="Script" uid="uid://2whcinuqo5xj" path="res://scripts/combat/combat_scene.gd" id="1_aic3r"]
+[ext_resource type="Script" uid="uid://dbwvakwjekegh" path="res://scripts/combat/combat_manager.gd" id="1_qajva"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="4_4l26h"]
+[ext_resource type="Texture2D" uid="uid://bvpx6jn003xyh" path="res://images/combat-bg.png" id="4_p71o4"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p71o4"]
 texture = ExtResource("4_4l26h")
@@ -27,6 +27,7 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -34,16 +35,6 @@ mouse_filter = 2
 [node name="CombatScene" type="Node2D" parent="."]
 position = Vector2(1, 0)
 script = ExtResource("1_aic3r")
-
-[node name="Background" type="TextureRect" parent="CombatScene"]
-offset_left = -200.0
-offset_top = -1.0
-offset_right = 922.0
-offset_bottom = 1284.0
-size_flags_horizontal = 4
-size_flags_vertical = 4
-mouse_filter = 2
-texture = ExtResource("2_4l26h")
 
 [node name="CombatManager" type="Node" parent="CombatScene"]
 script = ExtResource("1_qajva")
@@ -157,5 +148,17 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_p71o4")
 text = "Back
 "
 metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_p71o4")
 
 [connection signal="pressed" from="Back" to="CombatScene" method="_on_back_pressed"]

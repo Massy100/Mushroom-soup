@@ -11,7 +11,7 @@ func _ready() -> void:
 	setup_containers()
 	
 func setup_money():
-	current_money_label.text += str(current_money)
+	current_money_label.text += " " + str(current_money)
 	
 func setup_containers():
 	mushroom_container = StoreManager.populate_container(mushroom_container, 4, "mushrooms")

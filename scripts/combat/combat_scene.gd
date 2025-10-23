@@ -17,7 +17,14 @@ func _ready():
 	
 	combat_manager.attack_animation_completed.connect(_on_attack_completed)
 	combat_manager.turn_changed.connect(_on_turn_changed)
-
+	
+	#Eliminacion de las pantalla inecesarias
+	if get_tree().root.has_node("LoadingScreen"):
+		get_tree().root.get_node("LoadingScreen").queue_free()
+	
+	if get_tree().root.has_node("gallery-mushroom"):
+		get_tree().root.get_node("gallery-mushroom").queue_free()
+	
 func _on_attack_completed(attacker: Mushroom, target: Mushroom):
 	print("Ataque completado: ", attacker.character_name, " → ", target.character_name)
 

@@ -32,6 +32,9 @@ func _ready():
 	if confirm_button:
 		_on_confirm_pressed()
 
+func set_custom_cursor():
+	Input.set_custom_mouse_cursor(cursor_style)
+
 func _on_edit_pressed():
 	edit_button.connect("pressed", Callable(self, "change_visible"))
 	
@@ -53,10 +56,8 @@ func change_name():
 		MushroomData.add_name(str(mushroom_select.index), line_edit_node.text)
 		
 	change_visible()
-	
-func set_custom_cursor():
-	Input.set_custom_mouse_cursor(cursor_style)
 
 func _on_back_pressed() -> void:
 	ControlStats.add_stats(str(mushroom_select.index))
+	Input.set_custom_mouse_cursor(null)
 	get_tree().change_scene_to_file("res://scenes/gallery-mushroom.tscn")
