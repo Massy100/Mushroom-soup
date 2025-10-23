@@ -77,7 +77,7 @@ func set_as_current_attacker(is_current: bool):
 			if jump_tween:
 				jump_tween.kill()
 			
-			#sprite.position = original_positio n
+			sprite.position = original_position
 
 func start_jump_animation():
 	jump_tween = create_tween()
@@ -163,13 +163,10 @@ func die():
 	#tween.tween_property(self, "modulate", Color(0.3, 0.3, 0.3, 0.5), 0.5)
 	sprite.visible = false
 	
-	# Desactivar interacción
 
 func isReserve():
 	print(character_name + "está en la reserva!")
 	is_active = false
-	if base:
-		base.visible = false
 	if sprite:
 		sprite.scale = original_scale * 0.8
 

@@ -5,7 +5,7 @@ var mushrooms_selected: Array
 var rols:  Array = ["dps", "healer", "tank"]
 var affiliations: Array = ["fungus", "mold", "yeast"]
 var types: Array = ["poison", "spread", "hallucinogen"]
-var combat_stats: Dictionary = {"dps": {"hp": 50, "def": 20, "atk": 40}, "tank": {"hp": 50, "def": 40, "atk": 20}, "healer": {"hp": 50, "def": 20, "atk": 20}}
+var combat_stats: Dictionary = {"dps": {"hp": 50, "def": 20, "atk": 25}, "tank": {"hp": 50, "def": 40, "atk": 15}, "healer": {"hp": 50, "def": 20, "atk": 5}}
 var added_stats: Dictionary = GameData.care_stats
 var names: Dictionary = GameData.names
 
