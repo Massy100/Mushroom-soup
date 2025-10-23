@@ -217,7 +217,7 @@ func _on_back_pressed():
 	
 func _on_continue_pressed():
 	MushroomData.mushrooms_selected = mushroom_slots_select
-	if last_scene_name == "level_map" && mushroom_slots_select.size() == 4:
+	if last_scene_name == "level_map" && mushroom_slots_select.size() <= 4 && mushroom_slots_select.size() >= 1:
 		_go_to_combat_scene()
 
 	elif last_scene_name == "main_menu" && mushroom_slots_select.size() == 1:
