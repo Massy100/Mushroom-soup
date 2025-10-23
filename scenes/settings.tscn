@@ -98,6 +98,7 @@ stretch_mode = 0
 metadata/_edit_use_anchors_ = true
 
 [node name="TextureButton2" type="TextureButton" parent="."]
+visible = false
 clip_contents = true
 layout_mode = 0
 offset_left = 183.0
@@ -120,6 +121,7 @@ text = "Music"
 metadata/_edit_use_anchors_ = true
 
 [node name="Label2" type="Label" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 277.0
 offset_top = 566.0
@@ -151,6 +153,7 @@ scale = Vector2(3, 3)
 value = 50.0
 
 [node name="TextureButton6" type="TextureButton" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 231.0
 offset_top = 761.0
@@ -180,6 +183,7 @@ texture_normal = ExtResource("7_uhhto")
 stretch_mode = 0
 
 [node name="TextureButton8" type="TextureButton" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 135.0
 offset_top = 756.0
@@ -200,6 +204,7 @@ texture_normal = ExtResource("9_1g033")
 stretch_mode = 0
 
 [node name="TextureButton7" type="TextureButton" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 508.0
 offset_top = 761.0
