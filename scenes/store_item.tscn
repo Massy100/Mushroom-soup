@@ -1,0 +1,59 @@
+[gd_scene load_steps=7 format=3 uid="uid://cbnn26p4h80iq"]
+
+[ext_resource type="Script" uid="uid://b22sl7es6g1ia" path="res://scripts/store_item.gd" id="1_0mtax"]
+[ext_resource type="Texture2D" uid="uid://cuy75g1tweq6n" path="res://assets/Buy_mushroom.png" id="1_hniln"]
+[ext_resource type="Texture2D" uid="uid://dpoeyqk5aa2ej" path="res://assets/combat/mushroom-base.png" id="1_rb2ip"]
+[ext_resource type="Texture2D" uid="uid://b07ctaew3cwp2" path="res://assets/tag.png" id="2_rb2ip"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wi1nt"]
+size = Vector2(894.479, 881.227)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ks5b1"]
+texture = ExtResource("2_rb2ip")
+region_rect = Rect2(72, 216, 328, 128)
+
+[node name="store-item" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_0mtax")
+
+[node name="base" type="Sprite2D" parent="."]
+position = Vector2(1.5, 82)
+scale = Vector2(0.263672, 0.150926)
+texture = ExtResource("1_rb2ip")
+
+[node name="item" type="Sprite2D" parent="."]
+scale = Vector2(0.150926, 0.150926)
+texture = ExtResource("1_hniln")
+
+[node name="item-area" type="Area2D" parent="item"]
+collision_layer = 64
+collision_mask = 64
+
+[node name="item-collision" type="CollisionShape2D" parent="item/item-area"]
+position = Vector2(9.93865, -3.31288)
+shape = SubResource("RectangleShape2D_wi1nt")
+
+[node name="price" type="Label" parent="item"]
+offset_left = -437.3
+offset_top = 543.313
+offset_right = 6.69958
+offset_bottom = 748.313
+theme_override_font_sizes/font_size = 150
+theme_override_styles/normal = SubResource("StyleBoxTexture_ks5b1")
+text = "100"
+
+[node name="amount" type="Label" parent="item"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -742.086
+offset_top = -437.3
+offset_right = -623.086
+offset_bottom = -313.3
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 90
+text = "10"
+
+[connection signal="input_event" from="item/item-area" to="." method="_on_itemarea_input_event"]

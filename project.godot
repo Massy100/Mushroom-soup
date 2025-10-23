@@ -21,6 +21,7 @@ GameData="*res://scripts/combat/game_data.gd"
 MushroomData="*res://scripts/Mushroom_data.gd"
 ControlStats="*res://scripts/control_stats.gd"
 LevelManager="*res://scripts/combat/level_config_manager.gd"
+StoreManager="*res://scripts/store_manager.gd"
 
 [display]
 

@@ -1,20 +1,27 @@
-[gd_scene load_steps=12 format=3 uid="uid://bms78mycg6iln"]
+[gd_scene load_steps=27 format=3 uid="uid://bms78mycg6iln"]
 
-[ext_resource type="Texture2D" uid="uid://ddml0aa2qa1de" path="res://assets/final_label.png" id="1_8m85x"]
-[ext_resource type="Texture2D" uid="uid://bxkej0ftycfj" path="res://assets/diamond-state2.png" id="1_75dnn"]
-[ext_resource type="Script" uid="uid://g0l4u16unfke" path="res://scripts/obtain_mushroom_scene.gd" id="1_wpsb0"]
-[ext_resource type="Texture2D" uid="uid://b1hqdwgyq8hfj" path="res://assets/diamond-state1.png" id="2_wpsb0"]
-[ext_resource type="Texture2D" uid="uid://cp6wxut86jghu" path="res://assets/initial-mushroom-state1.png" id="3_75dnn"]
-[ext_resource type="Texture2D" uid="uid://dbxqnne7asmyc" path="res://assets/initial_label.png" id="4_jej6m"]
-[ext_resource type="Texture2D" uid="uid://cwg5rysk8ld4v" path="res://assets/initial-mushroom-state2.png" id="4_mv40p"]
+[ext_resource type="Texture2D" uid="uid://bfqbpnpipyweh" path="res://assets/final_label.png" id="1_8m85x"]
+[ext_resource type="Texture2D" uid="uid://km0wub6j84hq" path="res://assets/diamond-state2.png" id="1_75dnn"]
+[ext_resource type="Script" uid="uid://bf61jp02j1pmt" path="res://scripts/obtain_mushroom_scene.gd" id="1_wpsb0"]
+[ext_resource type="Texture2D" uid="uid://qte2qtqp4f26" path="res://assets/diamond-state1.png" id="2_wpsb0"]
+[ext_resource type="Texture2D" uid="uid://c8fnoh5flia77" path="res://assets/yeast-mushroom.png" id="4_flm7f"]
+[ext_resource type="Texture2D" uid="uid://de5k32ororgrc" path="res://assets/fungus-mushroom.png" id="5_c6eka"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="5_cqg6r"]
-[ext_resource type="AudioStream" uid="uid://7kiy00yc7bre" path="res://audio/Happy Fungi.wav" id="9_mv40p"]
+[ext_resource type="Texture2D" uid="uid://dytbdfichupx0" path="res://assets/fungus.png" id="6_c6eka"]
+[ext_resource type="Texture2D" uid="uid://b5xs72qxlbrpu" path="res://assets/text-box.png" id="6_mv40p"]
+[ext_resource type="Texture2D" uid="uid://drpvu6t2mpb11" path="res://assets/tank-mushroom.png" id="6_ws8j7"]
+[ext_resource type="Texture2D" uid="uid://dcbln018n6178" path="res://assets/tight-button.png" id="8_flm7f"]
+[ext_resource type="AudioStream" uid="uid://ca40142nm8qem" path="res://audio/Happy Fungi.wav" id="9_mv40p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flm7f"]
+atlas = ExtResource("2_wpsb0")
+region = Rect2(38, 52, 730, 636)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_75dnn"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_wpsb0")
+"texture": SubResource("AtlasTexture_flm7f")
 }, {
 "duration": 1.0,
 "texture": ExtResource("1_75dnn")
@@ -24,93 +31,161 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_c6eka"]
+atlas = ExtResource("4_flm7f")
+region = Rect2(0, 0, 864, 1079)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ws8j7"]
+atlas = ExtResource("4_flm7f")
+region = Rect2(0, 0, 864, 930)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_it617"]
+atlas = ExtResource("5_c6eka")
+region = Rect2(0, 0, 864, 1079)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stp1u"]
+atlas = ExtResource("5_c6eka")
+region = Rect2(0, 0, 864, 930)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vbo5e"]
+atlas = ExtResource("6_ws8j7")
+region = Rect2(0, 0, 864, 935)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_getw8"]
+atlas = ExtResource("6_ws8j7")
+region = Rect2(0, 0, 864, 1079)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_wpsb0"]
 resource_local_to_scene = true
 animations = [{
 "frames": [{
-"duration": 2.0,
-"texture": ExtResource("3_75dnn")
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c6eka")
 }, {
-"duration": 2.0,
-"texture": ExtResource("4_mv40p")
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ws8j7")
 }],
 "loop": true,
-"name": &"animation-mushroom",
+"name": &"animation-dps",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_it617")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stp1u")
+}],
+"loop": true,
+"name": &"animation-healer",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vbo5e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_getw8")
+}],
+"loop": true,
+"name": &"animation-tank",
 "speed": 5.0
 }]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c6eka"]
+texture = ExtResource("6_mv40p")
+region_rect = Rect2(22, 19, 1032, 279)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ws8j7"]
+texture = ExtResource("1_8m85x")
+region_rect = Rect2(32, 39, 544, 208)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_stp1u"]
+texture = ExtResource("8_flm7f")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vbo5e"]
+texture = ExtResource("8_flm7f")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_it617"]
+texture = ExtResource("5_cqg6r")
+region_rect = Rect2(160, 288, 704, 416)
 
 [node name="obtain_mushroom" type="Node2D"]
 script = ExtResource("1_wpsb0")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="background" type="ColorRect" parent="."]
 clip_contents = true
-offset_left = 1.0
-offset_top = 9.0
-offset_right = 724.0
-offset_bottom = 1285.0
-color = Color(0, 0.337255, 1, 1)
-metadata/_edit_use_anchors_ = true
+offset_right = 723.0
+offset_bottom = 1276.0
+color = Color(9.96788e-05, 0.215349, 0.67188, 1)
 
-[node name="Diamond" type="AnimatedSprite2D" parent="."]
-position = Vector2(360, 480)
+[node name="diamond" type="AnimatedSprite2D" parent="."]
+position = Vector2(360, 534)
 scale = Vector2(0.818733, 0.717734)
 sprite_frames = SubResource("SpriteFrames_75dnn")
 animation = &"diamond-animation"
-frame_progress = 0.682069
+frame_progress = 0.312682
 
-[node name="InitialMushroom" type="AnimatedSprite2D" parent="."]
-position = Vector2(368, 496)
-scale = Vector2(0.28363, 0.287989)
+[node name="new-mushroom" type="AnimatedSprite2D" parent="."]
+position = Vector2(358, 532)
+scale = Vector2(0.431167, 0.418323)
 sprite_frames = SubResource("SpriteFrames_wpsb0")
-animation = &"animation-mushroom"
-frame_progress = 0.088385
+animation = &"animation-tank"
+frame_progress = 0.874667
 
-[node name="InitialLabel" type="Sprite2D" parent="."]
-position = Vector2(366.5, 43)
-scale = Vector2(1.77846, 0.469424)
-texture = ExtResource("4_jej6m")
+[node name="affiliation" type="Sprite2D" parent="."]
+position = Vector2(51, 808)
+scale = Vector2(0.0945065, 0.0945065)
+texture = ExtResource("6_c6eka")
 
-[node name="Label" type="Label" parent="."]
-offset_left = 157.0
-offset_top = 9.0
-offset_right = 563.0
-offset_bottom = 78.0
-theme_override_font_sizes/font_size = 50
-text = "¡Haz conseguido!"
-metadata/_edit_use_anchors_ = true
+[node name="type" type="Sprite2D" parent="."]
+position = Vector2(144, 808)
+scale = Vector2(0.0945065, 0.0945065)
+texture = ExtResource("6_c6eka")
 
-[node name="FinalLabel" type="Sprite2D" parent="."]
-position = Vector2(224, 992)
-scale = Vector2(0.816331, 0.58171)
-texture = ExtResource("1_8m85x")
-
-[node name="Label2" type="Label" parent="."]
-offset_left = 62.0
-offset_top = 968.0
-offset_right = 468.0
-offset_bottom = 1037.0
-theme_override_font_sizes/font_size = 30
-text = "Hongo Basico"
-metadata/_edit_use_anchors_ = true
-
-[node name="Button-texture" type="Sprite2D" parent="."]
-position = Vector2(376, 1192)
-scale = Vector2(0.422607, 0.266357)
-texture = ExtResource("5_cqg6r")
-
-[node name="Button" type="Button" parent="."]
-offset_left = 264.0
-offset_top = 1144.0
-offset_right = 493.0
-offset_bottom = 1223.0
-theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+[node name="obtain" type="Label" parent="."]
+offset_left = 14.0
+offset_top = 20.0
+offset_right = 707.0
+offset_bottom = 209.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_c6eka")
+text = "¡you have achieved!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="mushroom-name" type="Label" parent="."]
+offset_top = 878.0
+offset_right = 482.0
+offset_bottom = 934.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_ws8j7")
+text = "Hongo Basico"
+vertical_alignment = 1
+
+[node name="button-background" type="ColorRect" parent="."]
+clip_contents = true
+offset_top = 981.0
+offset_right = 723.0
+offset_bottom = 1276.0
+color = Color(1.90116e-05, 0.0801199, 0.308293, 1)
+
+[node name="continue" type="Button" parent="."]
+offset_left = 250.0
+offset_top = 1090.0
+offset_right = 479.0
+offset_bottom = 1169.0
 theme_override_font_sizes/font_size = 30
+theme_override_styles/hover = SubResource("StyleBoxTexture_stp1u")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vbo5e")
+theme_override_styles/normal = SubResource("StyleBoxTexture_it617")
 text = "Continuar"
-flat = true
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("9_mv40p")
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="continue" to="." method="_on_button_pressed"]
