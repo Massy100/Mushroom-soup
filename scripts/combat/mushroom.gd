@@ -8,10 +8,11 @@ class_name Mushroom
 @export var type: String
 @export var is_ally: bool = true
 @export var max_hp: int = 100
-@export var current_hp: int = 100
+@export var current_hp: int = 25
 @export var damage: int = 25
 @export var defense: int = 10
 @export var is_alive_: bool = true
+@export var is_active: bool = true
 @export var energy: int = 100
 
 
@@ -20,10 +21,13 @@ class_name Mushroom
 @onready var health_bar: ProgressBar = $HealthBar
 @onready var name_label: Label = $NameLabel
 @onready var collision_area: Area2D = $CollisionArea2D
+@onready var base: TextureRect = $Base
 var rol_sprite_ally: Dictionary = MushroomData.mushroom_role_sprites
 
-# Variable para almacenar la escala original
+# Variable para almacenar la escala y posición original 
 var original_scale: Vector2
+var original_position: Vector2
+var jump_tween: Tween 
 
 # SEÑAL para comunicarse con CombatManager
 signal mushroom_clicked(mushroom: Mushroom)
@@ -35,6 +39,7 @@ func _ready():
 	health_bar.max_value = max_hp  # Importante: debe ser el max_hp
 	health_bar.value = current_hp
 	health_bar.show_percentage = false
+	
 
 	if health_bar:
 		health_bar.max_value = max_hp
@@ -43,15 +48,16 @@ func _ready():
 	# Guardar la escala original del sprite
 	if sprite:
 		original_scale = sprite.scale
+		original_position = sprite.position
 	
 	setup_sprite()
 
 func setup_sprite():
 	if sprite:
 		if is_ally:
-				sprite.texture = load(get_ally_sprite(role))
+			sprite.texture = load(get_ally_sprite(role))
 		else:
-				sprite.texture = load("res://assets/combat/enemy-mushroom-1.png")
+			sprite.texture = load("res://assets/combat/enemy-mushroom-1.png")
 
 func get_ally_sprite(role: String):
 	return rol_sprite_ally[role]
@@ -59,23 +65,40 @@ func get_ally_sprite(role: String):
 # Función para destacar como atacante actual
 func set_as_current_attacker(is_current: bool):
 	if sprite:
+		#if jump_tween:
+			#jump_tween.kill()
+			#pass
+			
 		if is_current:
 			sprite.scale = original_scale * 1.2
+			start_jump_animation()
 		else:
 			sprite.scale = original_scale
-			modulate = Color.WHITE
+			if jump_tween:
+				jump_tween.kill()
+			
+			sprite.position = original_position
+
+func start_jump_animation():
+	jump_tween = create_tween()
+	jump_tween.set_loops() 
+	
+	jump_tween.tween_property(sprite, "position", original_position + Vector2(0, -20), 0.4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+	jump_tween.tween_property(sprite, "position", original_position, 0.4).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	
+	jump_tween.tween_interval(0.2)
 
 # Función para resaltar como objetivo disponible
 func set_as_available_target(is_available: bool):
-	# Solo aplicar brillo si está vivo
 	if not is_alive():
-		modulate = Color(0.3, 0.3, 0.3, 0.5)  # Mantener oscuro
+		#modulate = Color(0.3, 0.3, 0.3, 0.5)  # Mantener oscuro
 		return
 	
 	if is_available:
-		modulate = Color(1.2, 1.2, 1.2)  # Brillo sutil
+		modulate = Color(1.2, 1.2, 1.2) 
 	else:
-		modulate = Color.WHITE
+		pass
+		#modulate = Color.WHITE
 		
 func get_art() -> Array:
 	return [affiliation, role, type]
@@ -120,7 +143,7 @@ func update_health_display():
 		var health_percent = float(current_hp) / float(max_hp)
 		var target_color: Color
 		if health_percent < 0.25:
-			target_color = Color.RED
+			target_color = Color.ORANGE
 		elif health_percent < 0.6:
 			target_color = Color.YELLOW
 		else:
@@ -135,11 +158,17 @@ func die():
 	current_hp = 0
 	print(character_name + " ha muerto!")
 	
-	# Efecto visual de muerte
-	var tween = create_tween()
-	tween.tween_property(self, "modulate", Color(0.3, 0.3, 0.3, 0.5), 0.5)
+	## Efecto visual de muerte
+	#var tween = create_tween()
+	#tween.tween_property(self, "modulate", Color(0.3, 0.3, 0.3, 0.5), 0.5)
+	sprite.visible = false
 	
-	# Desactivar interacción
+
+func isReserve():
+	print(character_name + "está en la reserva!")
+	is_active = false
+	if sprite:
+		sprite.scale = original_scale * 0.8
 
 
 # MÉTODO ACTUALIZADO - Ahora emite señal en lugar de solo print

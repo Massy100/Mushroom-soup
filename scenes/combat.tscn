@@ -1,5 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://bl64xhmtfoxb1"]
 
+
 [ext_resource type="Texture2D" uid="uid://cetx11fgjcd7m" path="res://assets/combat/bg-combat.png" id="1_764e3"]
 [ext_resource type="Script" uid="uid://b5wxkifgqr78h" path="res://scripts/combat/combat_scene.gd" id="1_aic3r"]
 [ext_resource type="Script" uid="uid://cxfa0k4xj6u7s" path="res://scripts/combat/combat_manager.gd" id="1_qajva"]
@@ -36,12 +37,14 @@ position = Vector2(1, 0)
 script = ExtResource("1_aic3r")
 
 [node name="Background" type="TextureRect" parent="CombatScene"]
-offset_right = 1024.0
-offset_bottom = 1280.0
+offset_left = -200.0
+offset_top = -1.0
+offset_right = 922.0
+offset_bottom = 1284.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_filter = 2
-texture = ExtResource("1_764e3")
+texture = ExtResource("2_4l26h")
 
 [node name="CombatManager" type="Node" parent="CombatScene"]
 script = ExtResource("1_qajva")
@@ -88,11 +91,13 @@ anchors_preset = -1
 anchor_top = 0.158
 anchor_right = 1.0
 anchor_bottom = 0.553
-offset_top = -0.240005
-offset_bottom = -84.84
+offset_left = 19.0
+offset_top = -36.24
+offset_right = -14.0
+offset_bottom = -174.84
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 75
+theme_override_constants/separation = 45
 
 [node name="ColorRect2" type="ColorRect" parent="CombatScene/CombatManager/CombatUI"]
 visible = false
@@ -108,25 +113,27 @@ color = Color(0.345098, 0.470588, 0.67451, 0.541176)
 [node name="AllyContainer" type="HBoxContainer" parent="CombatScene/CombatManager/CombatUI"]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.469938
-anchor_right = 1.0
-anchor_bottom = 0.8125
+anchor_left = 0.0180556
+anchor_top = 0.599625
+anchor_right = 0.983333
+anchor_bottom = 0.85625
 offset_top = -0.520081
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_constants/separation = 75
+theme_override_constants/separation = 45
 metadata/_edit_use_anchors_ = true
 
 [node name="ReserveContainer" type="HBoxContainer" parent="CombatScene/CombatManager/CombatUI"]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.543056
-anchor_top = 0.819938
-anchor_right = 0.995833
-anchor_bottom = 0.994531
+anchor_left = 0.781944
+anchor_top = 0.794938
+anchor_right = 1.03472
+anchor_bottom = 1.04219
 offset_top = -0.520081
 grow_horizontal = 2
 grow_vertical = 0
+scale = Vector2(0.8, 0.8)
 theme_override_constants/separation = 75
 metadata/_edit_use_anchors_ = true
 

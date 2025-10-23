@@ -25,16 +25,19 @@ func setup_level_configurations():
 	var level_2 = LevelData.new(2, "Dúo Peligroso", level_2_enemies)
 	level_configurations[2] = level_2
 	
+	
 	var level_3_enemies = [
-		create_enemy_config("Guardián Levadura", "yeast", "tank", "spread", stats["tank"]),
+		create_enemy_config("Guardián Levadura", "yeast", "tank", "spread", stats["dps"]),
 		create_enemy_config("Protector Seta", "fungus", "dps", "poison", stats["dps"]),
+		create_enemy_config("Gran Moho", "mold", "dps", "poison", stats["dps"]),
+
 	]
 	var level_3 = LevelData.new(3, "Trío Equilibrado", level_3_enemies)
 	level_configurations[3] = level_3
 	
 	var level_4_enemies = [
 		create_enemy_config("Champiñón Veterano", "fungus", "tank", "spread", stats["tank"]),
-		create_enemy_config("Moho Corrupto", "mold", "dps", "halludinogen", stats["dps"])
+		create_enemy_config("Moho Corrupto", "mold", "dps", "hallucinogen", stats["dps"])
 	]
 	var level_4 = LevelData.new(4, "Veteranos Corruptos", level_4_enemies)
 	level_configurations[4] = level_4
@@ -48,7 +51,8 @@ func setup_level_configurations():
 	print("Configuraciones de nivel cargadas: ", level_configurations.keys())
 
 func create_enemy_config(name: String, affiliation: String, role: String, type: String, stats: Dictionary) -> EnemyConfig:
-	var config = EnemyConfig.new(name, affiliation, stats["hp"])
+	var config = EnemyConfig.new(name, affiliation, stats["hp"]) 
+#	Aquí se debe cambiar para poner vida máxima
 	config.role = role
 	config.type = type
 	return config

@@ -1,6 +1,7 @@
-[gd_scene load_steps=6 format=3 uid="uid://tyouskvq2iro"]
+[gd_scene load_steps=7 format=3 uid="uid://tyouskvq2iro"]
 
 [ext_resource type="Script" uid="uid://1py4pkof7d83" path="res://scripts/level_map.gd" id="1_uex8f"]
+[ext_resource type="Texture2D" uid="uid://boie0p6lbld1k" path="res://images/level_path_large.jpg" id="2_26e65"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="3_26e65"]
 [ext_resource type="PackedScene" uid="uid://bdu47gyecmom6" path="res://scenes/level_button.tscn" id="3_e7mj4"]
 
@@ -56,108 +57,149 @@ metadata/_edit_use_anchors_ = true
 
 [node name="LevelContainer" type="Control" parent="VScrollBar"]
 clip_contents = true
-custom_minimum_size = Vector2(0, 1700)
+custom_minimum_size = Vector2(0, 3500)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 10
 
-[node name="ColorRect2" type="ColorRect" parent="VScrollBar/LevelContainer"]
+[node name="TextureRect" type="TextureRect" parent="VScrollBar/LevelContainer"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -48.0
+offset_right = -48.0
+offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.54487, 0.418528, 0.308215, 1)
+texture = ExtResource("2_26e65")
+expand_mode = 1
+stretch_mode = 2
 
 [node name="LevelButton" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
 layout_mode = 1
-offset_left = -269.0
-offset_top = -800.0
-offset_right = 99.0
-offset_bottom = -432.0
-
-[node name="Line2D" type="Line2D" parent="VScrollBar/LevelContainer"]
-position = Vector2(270.16, 139.022)
-scale = Vector2(0.654292, 0.62776)
-points = PackedVector2Array(-4, 2, 153, 20, 252, 75, 362, 165, 407, 299)
-default_color = Color(0.439911, 0.16711, 0, 1)
+offset_left = -291.0
+offset_top = -1681.0
+offset_right = 77.0
+offset_bottom = -1313.0
+scale = Vector2(0.4, 0.4)
 
 [node name="LevelButton2" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
 layout_mode = 1
-offset_left = 110.0
-offset_top = -533.0
-offset_right = 478.0
-offset_bottom = -165.0
+offset_left = 149.0
+offset_top = -1424.0
+offset_right = 517.0
+offset_bottom = -1056.0
+scale = Vector2(0.4, 0.4)
 level_number = 2
-
-[node name="Line2D4" type="Line2D" parent="VScrollBar/LevelContainer"]
-position = Vector2(-62.9364, -384.271)
-scale = Vector2(1.44545, 1.26168)
-points = PackedVector2Array(366.623, 624.778, 278, 625, 214, 670, 170.836, 739.704, 170.836, 803.904)
-default_color = Color(0.439911, 0.16711, 0, 1)
 
 [node name="LevelButton3" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
 layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.788
-anchor_bottom = 0.788
-offset_left = -266.0
-offset_top = -709.6
-offset_right = 102.0
-offset_bottom = -341.6
+offset_left = -282.0
+offset_top = -1183.0
+offset_right = 86.0
+offset_bottom = -815.0
+scale = Vector2(0.4, 0.4)
 level_number = 3
-
-[node name="Line2D2" type="Line2D" parent="VScrollBar/LevelContainer"]
-position = Vector2(278.412, 725.927)
-scale = Vector2(0.648893, 0.828716)
-points = PackedVector2Array(-4, 2, 153, 20, 252, 75, 362, 165, 407, 299)
-default_color = Color(0.439911, 0.16711, 0, 1)
 
 [node name="LevelButton4" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
 layout_mode = 1
-offset_left = 96.0
-offset_top = 118.0
-offset_right = 464.0
-offset_bottom = 486.0
+offset_left = 149.0
+offset_top = -936.0
+offset_right = 517.0
+offset_bottom = -568.0
+scale = Vector2(0.4, 0.4)
 level_number = 4
-
-[node name="Line2D5" type="Line2D" parent="VScrollBar/LevelContainer"]
-position = Vector2(-75.9633, 515.227)
-scale = Vector2(1.43901, 0.868237)
-points = PackedVector2Array(366.623, 624.778, 278, 625, 214, 670, 170.836, 739.704, 170.836, 803.904)
-default_color = Color(0.439911, 0.16711, 0, 1)
 
 [node name="LevelButton5" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
 layout_mode = 1
-offset_left = -282.0
-offset_top = 337.0
-offset_right = 86.0
-offset_bottom = 705.0
+offset_left = -292.0
+offset_top = -668.0
+offset_right = 76.0
+offset_bottom = -300.0
+scale = Vector2(0.4, 0.4)
 level_number = 5
-
-[node name="Line2D3" type="Line2D" parent="VScrollBar/LevelContainer"]
-position = Vector2(264.046, 1277.07)
-scale = Vector2(0.652168, 0.462554)
-points = PackedVector2Array(-4, 2, 153, 20, 252, 75, 362, 165, 407, 299)
-default_color = Color(0.439911, 0.16711, 0, 1)
 
 [node name="LevelButton6" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
 layout_mode = 1
-offset_left = 122.0
-offset_top = 554.0
-offset_right = 490.0
-offset_bottom = 922.0
+offset_left = 144.0
+offset_top = -416.0
+offset_right = 512.0
+offset_bottom = -48.0
+scale = Vector2(0.4, 0.4)
 level_number = 6
+
+[node name="LevelButton7" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = -271.0
+offset_top = -172.0
+offset_right = 97.0
+offset_bottom = 196.0
+scale = Vector2(0.4, 0.4)
+level_number = 7
+
+[node name="LevelButton8" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = 144.0
+offset_top = 72.0
+offset_right = 512.0
+offset_bottom = 440.0
+scale = Vector2(0.4, 0.4)
+level_number = 8
+
+[node name="LevelButton9" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = -285.0
+offset_top = 345.0
+offset_right = 83.0
+offset_bottom = 713.0
+scale = Vector2(0.4, 0.4)
+level_number = 9
+
+[node name="LevelButton10" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = 152.0
+offset_top = 593.0
+offset_right = 520.0
+offset_bottom = 961.0
+scale = Vector2(0.4, 0.4)
+level_number = 10
+
+[node name="LevelButton11" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = -288.0
+offset_top = 836.0
+offset_right = 80.0
+offset_bottom = 1204.0
+scale = Vector2(0.4, 0.4)
+level_number = 11
+
+[node name="LevelButton12" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = 149.0
+offset_top = 1086.0
+offset_right = 517.0
+offset_bottom = 1454.0
+scale = Vector2(0.4, 0.4)
+level_number = 12
+
+[node name="LevelButton13" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = -294.0
+offset_top = 1338.0
+offset_right = 74.0
+offset_bottom = 1706.0
+scale = Vector2(0.4, 0.4)
+level_number = 13
 
 [node name="Back" type="Button" parent="."]
 clip_contents = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.0111111
-anchor_top = -0.0234375
+anchor_top = -0.009375
 anchor_right = -0.0111111
-anchor_bottom = -0.0234375
+anchor_bottom = -0.009375
 offset_left = 37.0
 offset_top = 58.0
 offset_right = 337.0

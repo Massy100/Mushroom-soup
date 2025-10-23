@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="2_4jxtf"]
 [ext_resource type="Texture2D" uid="uid://b0qsfqgvmaep2" path="res://assets/cauldron-texture.png" id="3_16xn5"]
 [ext_resource type="Texture2D" uid="uid://dbxqnne7asmyc" path="res://assets/initial_label.png" id="4_ichah"]
-[ext_resource type="AudioStream" uid="uid://bbr7l10go3ro" path="res://audio/Sad Fungi.wav" id="5_4jxtf"]
+[ext_resource type="AudioStream" uid="uid://dv7e54ao0ll4o" path="res://audio/Sad Fungi.wav" id="5_4jxtf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hrxrw"]
 atlas = ExtResource("3_16xn5")
