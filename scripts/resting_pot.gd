@@ -5,19 +5,14 @@ var click_object = false
 @onready var rest_stat = get_node("../../../stats/StatsBackground/rest")
 @onready var amount = $"resting-pot/amount"
 
-var mushroom_select = MushroomData.mushrooms_selected[0]
+var mushroom_select = GameData.mushrooms_selected[0]
 var initial_rest = mushroom_select.added_stats.energy
 var initial_pots = GameData.objects_amount.pots
 
 func _ready() -> void:
-	# Hace que no se detecte el nodo control
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	
-	# Carga la cantidad inicial del objeto
 	amount.text = str(initial_pots)
-	
-	#Carga la cantidad inicial de descanso
-	rest_stat.text += str(initial_rest)
+	rest_stat.text = "Rest: " + str(initial_rest)
 
 func _process(_delta: float) -> void:
 	if click_object:
@@ -33,15 +28,16 @@ func _on_restingopotarea_input_event(_viewport: Node, _event: InputEvent, _shape
 
 func _on_restingopotarea_area_entered(_area: Area2D) -> void:
 	click_object = false
-	decrease_headphones()
-	
-func decrease_headphones() -> void:
+	decrease_pots()
+
+func decrease_pots() -> void:
 	if initial_pots > 0 and initial_rest < 200:
 		initial_pots -= 1
+		GameData.objects_amount.pots = initial_pots
 		amount.text = str(initial_pots)
-		increment_happiness()
+		increment_rest()
 
-func increment_happiness() -> void:
+func increment_rest() -> void:
 	initial_rest += 20
 	rest_stat.text = "Rest: " + str(initial_rest)
 	ControlStats.set_new_rest(initial_rest)
