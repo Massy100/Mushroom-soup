@@ -5,9 +5,9 @@ var click_object = false
 @onready var rest_stat = get_node("../../../stats/StatsBackground/rest")
 @onready var amount = $"resting-pot/amount"
 
-var mushroom_select = GameData.mushrooms_selected[0]
-var initial_rest = mushroom_select.added_stats.energy
-var initial_pots = GameData.objects_amount.pots
+var mushroom_select: Dictionary = GameData.mushrooms_selected[0]
+var initial_rest: int = mushroom_select.added_stats.energy
+var initial_pots: int = GameData.objects_amount.pots
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE

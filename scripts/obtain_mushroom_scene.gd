@@ -17,9 +17,10 @@ func _ready():
 	
 	new_mushroom_data = get_new_mushroom()
 	
-	setup_affiliation(new_mushroom_data.affiliation)
 	setup_name(new_mushroom_data.name)
-	setup_animation(new_mushroom_data.role)
+	setup_affiliation(new_mushroom_data.affiliation)
+	setup_type(new_mushroom_data.type)
+	setup_animation(new_mushroom_data.role, new_mushroom_data.affiliation)
 	animation_diamond.play("diamond-animation")
 
 func pause_background_music():
@@ -45,14 +46,14 @@ func get_new_mushroom() -> Dictionary:
 	
 	return unlock_new_mushroom
 
-func setup_animation(role: String):
-	if role == "dps":
-		animation_mushroom.play("animation-dps")
-	elif role == "healer":
-		animation_mushroom.play("animation-healer")
-	elif role == "tank":
-		animation_mushroom.play("animation-tank")
-
+func setup_animation(role: String, affiliation: String):
+	var animation_name = MushroomFactory.get_animation_name(
+		MushroomFactory.string_to_role(role),
+		MushroomFactory.string_to_affiliation(affiliation)
+	)
+	
+	animation_mushroom.play(animation_name)
+	
 func setup_affiliation(affiliation: String):
 	var sprite_path = MushroomFactory.get_affiliation_sprite_path(
 		MushroomFactory.string_to_affiliation(affiliation)

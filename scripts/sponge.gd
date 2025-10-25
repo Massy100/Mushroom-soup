@@ -5,9 +5,9 @@ var click_object = false
 @onready var clean_stat = get_node("../../../stats/StatsBackground/clean")
 @onready var amount = $sponge/amount
 
-var mushroom_select = GameData.mushrooms_selected[0]
-var initial_clean = mushroom_select.added_stats.added_def
-var initial_sponges = GameData.objects_amount.sponges
+var mushroom_select: Dictionary = GameData.mushrooms_selected[0]
+var initial_clean: int = mushroom_select.added_stats.added_def
+var initial_sponges: int = GameData.objects_amount.sponges
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE

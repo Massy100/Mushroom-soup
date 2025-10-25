@@ -7,6 +7,7 @@ extends Control
 var current_money: int = GameData.money
 
 func _ready() -> void:
+	print(current_money)
 	setup_money()
 	setup_containers()
 

@@ -15,7 +15,8 @@ class_name Mushroom
 @export var energy: int = 100
 
 # Referencias visuales
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: Sprite2D = $mushroom
+@onready var type_node: Sprite2D = $type
 @onready var health_bar: ProgressBar = $HealthBar
 @onready var name_label: Label = $NameLabel
 @onready var collision_area: Area2D = $CollisionArea2D
@@ -39,8 +40,9 @@ func _ready():
 		original_scale = sprite.scale
 		original_position = sprite.position
 	
-	setup_sprite()
-
+	setup_sprite_mushroom()
+	setup_sprite_type()
+	
 # NUEVO: Inicializar desde MushroomData
 func initialize_from_data(data: MushroomData) -> void:
 	character_name = data.mushroom_name
@@ -81,7 +83,7 @@ func setup_sprite_from_data(data: MushroomData):
 	if not sprite_path.is_empty() and ResourceLoader.exists(sprite_path):
 		sprite.texture = load(sprite_path)
 
-func setup_sprite():
+func setup_sprite_mushroom():
 	if sprite:
 		if is_ally:
 			var sprite_path = MushroomFactory.get_base_sprite_path_from_strings(role, affiliation)
@@ -89,6 +91,14 @@ func setup_sprite():
 				sprite.texture = load(sprite_path)
 		else:
 			sprite.texture = load("res://assets/combat/enemy-mushroom-1.png")
+
+func setup_sprite_type():
+	if type_node:
+		var sprite_path = MushroomFactory.get_type_sprite_path(
+			MushroomFactory.string_to_type(type)
+		)
+		if not sprite_path.is_empty() and ResourceLoader.exists(sprite_path):
+			type_node.texture = load(sprite_path)
 
 func set_as_current_attacker(is_current: bool):
 	if sprite:

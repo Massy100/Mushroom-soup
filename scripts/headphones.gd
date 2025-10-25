@@ -5,9 +5,9 @@ var click_object = false
 @onready var amount = $headphones/amount
 @onready var happiness_stat = get_node("../../../stats/StatsBackground/happiness")
 
-var mushroom_select = GameData.mushrooms_selected[0]
-var initial_happiness = mushroom_select.added_stats.added_atk
-var initial_headphones = GameData.objects_amount.headphones
+var mushroom_select: Dictionary = GameData.mushrooms_selected[0]
+var initial_happiness: int = mushroom_select.added_stats.added_atk
+var initial_headphones: int = GameData.objects_amount.headphones
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE

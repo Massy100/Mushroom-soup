@@ -60,15 +60,28 @@ const TYPE_MODIFIERS = {
 
 # Rutas de sprites base (rol + afiliación)
 const BASE_SPRITE_PATHS = {
-	[MushroomData.Role.DPS, MushroomData.Affiliation.FUNGUS]: "res://assets/dps_fungus.png",
-	[MushroomData.Role.DPS, MushroomData.Affiliation.MOLD]: "res://assets/dps_mold.png",
-	[MushroomData.Role.DPS, MushroomData.Affiliation.YEAST]: "res://assets/yeast-mushroom.png",
-	[MushroomData.Role.HEALER, MushroomData.Affiliation.FUNGUS]: "res://assets/fungus-mushroom.png",
-	[MushroomData.Role.HEALER, MushroomData.Affiliation.MOLD]: "res://assets/healer_mold.png",
-	[MushroomData.Role.HEALER, MushroomData.Affiliation.YEAST]: "res://assets/healer_yeast.png",
-	[MushroomData.Role.TANK, MushroomData.Affiliation.FUNGUS]: "res://assets/tank_fungus.png",
-	[MushroomData.Role.TANK, MushroomData.Affiliation.MOLD]: "res://assets/tank_mold.png",
-	[MushroomData.Role.TANK, MushroomData.Affiliation.YEAST]: "res://assets/tank-mushroom.png",
+	[MushroomData.Role.DPS, MushroomData.Affiliation.FUNGUS]:"res://assets/dps-fungus.png" ,
+	[MushroomData.Role.DPS, MushroomData.Affiliation.MOLD]: "res://assets/dps-mold.png",
+	[MushroomData.Role.DPS, MushroomData.Affiliation.YEAST]: "res://assets/dps-yeast.png",
+	[MushroomData.Role.HEALER, MushroomData.Affiliation.FUNGUS]: "res://assets/healer-fungus.png",
+	[MushroomData.Role.HEALER, MushroomData.Affiliation.MOLD]: "res://assets/healer-mold.png",
+	[MushroomData.Role.HEALER, MushroomData.Affiliation.YEAST]: "res://assets/healer-yeast.png",
+	[MushroomData.Role.TANK, MushroomData.Affiliation.FUNGUS]: "res://assets/tank-fungus.png",
+	[MushroomData.Role.TANK, MushroomData.Affiliation.MOLD]: "res://assets/tank-mold.png",
+	[MushroomData.Role.TANK, MushroomData.Affiliation.YEAST]:"res://assets/tank-yeast.png" ,
+}
+
+# Nombres de las animaciones base (rol + afiliacion)
+const BASE_ANIMATION_NAMES = {
+	[MushroomData.Role.DPS, MushroomData.Affiliation.FUNGUS]:"dps-fungus-animation" ,
+	[MushroomData.Role.DPS, MushroomData.Affiliation.MOLD]: "dps-mold-animation",
+	[MushroomData.Role.DPS, MushroomData.Affiliation.YEAST]: "dps-yeast-animation",
+	[MushroomData.Role.HEALER, MushroomData.Affiliation.FUNGUS]: "healer-fungus-animation",
+	[MushroomData.Role.HEALER, MushroomData.Affiliation.MOLD]: "healer-mold-animation",
+	[MushroomData.Role.HEALER, MushroomData.Affiliation.YEAST]: "healer-yeast-animation",
+	[MushroomData.Role.TANK, MushroomData.Affiliation.FUNGUS]: "tank-fungus-animation",
+	[MushroomData.Role.TANK, MushroomData.Affiliation.MOLD]: "tank-mold-animation",
+	[MushroomData.Role.TANK, MushroomData.Affiliation.YEAST]:"tank-yeast-animation" ,
 }
 
 # Rutas de sprites de afiliación
@@ -80,14 +93,10 @@ const AFFILIATION_SPRITE_PATHS = {
 
 # Rutas de sprites de tipo
 const TYPE_SPRITE_PATHS = {
-	MushroomData.Type.POISON: "res://assets/types/poison.png",
-	MushroomData.Type.SPREAD: "res://assets/types/spread.png",
-	MushroomData.Type.HALLUCINOGEN: "res://assets/types/hallucinogen.png",
+	MushroomData.Type.POISON: "res://assets/Poison.png",
+	MushroomData.Type.SPREAD: "res://assets/Propagation_.png",
+	MushroomData.Type.HALLUCINOGEN: "res://assets/Hallucinogen.png",
 }
-
-# ============================================================================
-# MÉTODOS PRINCIPALES
-# ============================================================================
 
 # Crear hongo desde configuración del combate
 static func create_from_config(config, is_ally: bool = true) -> MushroomData:
@@ -149,10 +158,6 @@ static func calculate_stats(data: MushroomData) -> void:
 	data.base_defense = defense
 	data.base_attack = attack
 
-# ============================================================================
-# CONVERSIÓN STRING <-> ENUM
-# ============================================================================
-
 static func string_to_role(role_str: String) -> MushroomData.Role:
 	match role_str.to_lower():
 		"dps": return MushroomData.Role.DPS
@@ -174,10 +179,6 @@ static func string_to_type(type_str: String) -> MushroomData.Type:
 		"hallucinogen": return MushroomData.Type.HALLUCINOGEN
 		_: return MushroomData.Type.POISON
 
-# ============================================================================
-# RUTAS DE SPRITES
-# ============================================================================
-
 static func get_base_sprite_path(role: MushroomData.Role, affiliation: MushroomData.Affiliation) -> String:
 	return BASE_SPRITE_PATHS.get([role, affiliation], "")
 
@@ -186,6 +187,9 @@ static func get_affiliation_sprite_path(affiliation: MushroomData.Affiliation) -
 
 static func get_type_sprite_path(type: MushroomData.Type) -> String:
 	return TYPE_SPRITE_PATHS.get(type, "")
+	
+static func get_animation_name(rol: MushroomData.Role, affiliation: MushroomData.Affiliation):
+	return BASE_ANIMATION_NAMES.get([rol, affiliation], "")
 
 static func get_base_sprite_path_from_strings(role: String, affiliation: String) -> String:
 	var role_enum = string_to_role(role)

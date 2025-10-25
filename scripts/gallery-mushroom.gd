@@ -79,14 +79,12 @@ func create_mushroom_slot(index: int, mushroom_data: Dictionary) -> Control:
 	mushroom.position = Vector2(80, 45)
 	mushroom.scale = Vector2(0.7, 0.7)
 	
-	apply_mushroom_sprite(mushroom, mushroom_data.role, mushroom_data.unlocked)
+	apply_mushroom_sprite(mushroom, mushroom_data.role, mushroom_data.affiliation, mushroom_data.unlocked)
 	slot_container.add_child(mushroom)
 	
 	if mushroom_data.unlocked:
-		var class_icon = create_class_icon(mushroom_data.affiliation)
-		class_icon.position = Vector2(105, 40)
-		slot_container.add_child(class_icon)
-	
+		create_icons(slot_container, mushroom_data.affiliation, mushroom_data.type)
+		
 	var click_button = Button.new()
 	click_button.size = Vector2(85, 85)
 	click_button.position = Vector2(37.5, 2.5)
@@ -112,13 +110,13 @@ func create_mushroom_slot(index: int, mushroom_data: Dictionary) -> Control:
 	
 	return slot_container
 
-func apply_mushroom_sprite(mushroom: Control, role: String, unlocked: bool):
+func apply_mushroom_sprite(mushroom: Control, role: String, affiliation: String,unlocked: bool):
 	var sprite = find_sprite_in_node(mushroom)
 	
 	if sprite and sprite is Sprite2D:
 		var sprite_path = ""
 		if unlocked:
-			sprite_path = MushroomFactory.get_base_sprite_path_from_strings(role, "fungus")
+			sprite_path = MushroomFactory.get_base_sprite_path_from_strings(role, affiliation)
 		else:
 			sprite_path = "res://assets/Blocked.png"
 		
@@ -137,15 +135,42 @@ func find_sprite_in_node(node: Node) -> Sprite2D:
 	
 	return null
 
-func create_class_icon(affiliation: String) -> TextureRect:
+func create_icons(slot: Control, affiliation: String, type: String) -> void:
+	var affiliation_icon = create_icon_affiliation(affiliation)
+	var type_icon = create_icon_type(type)
+	
+	affiliation_icon.position = Vector2(115, 0)
+	type_icon.position = Vector2(80, 40)
+	
+	slot.add_child(affiliation_icon)
+	slot.add_child(type_icon)
+
+func create_icon_affiliation(affiliation: String) -> TextureRect:
+	var icon = TextureRect.new()
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.custom_minimum_size = Vector2(30, 30)
+	icon.size = Vector2(40, 40)
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	
+	var sprite_path = MushroomFactory.get_affiliation_sprite_path(
+		MushroomFactory.string_to_affiliation(affiliation)
+	)
+	
+	if not sprite_path.is_empty() and ResourceLoader.exists(sprite_path):
+		var texture = load(sprite_path)
+		icon.texture = texture
+	
+	return icon
+
+func create_icon_type(type: String) -> TextureRect:
 	var icon = TextureRect.new()
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.custom_minimum_size = Vector2(30, 30)
 	icon.size = Vector2(60, 60)
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	
-	var sprite_path = MushroomFactory.get_affiliation_sprite_path(
-		MushroomFactory.string_to_affiliation(affiliation)
+	var sprite_path = MushroomFactory.get_type_sprite_path(
+		MushroomFactory.string_to_type(type)
 	)
 	
 	if not sprite_path.is_empty() and ResourceLoader.exists(sprite_path):
