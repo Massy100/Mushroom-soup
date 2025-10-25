@@ -135,11 +135,22 @@ func _on_mushroom_clicked(clicked_mushroom: Mushroom):
 		execute_attack(selected_attacker, clicked_mushroom)
 		clicked_mushroom.update_health_display()
 	elif clicked_mushroom.is_ally and selected_attacker.role == "healer":
-		update_message(selected_attacker.character_name + " has cured " + clicked_mushroom.character_name)
+		execute_heal(selected_attacker, clicked_mushroom)
+
+		 
 	elif clicked_mushroom.is_ally and selected_attacker.role != "healer":
 		update_message(clicked_mushroom.character_name + ", you are not a healer...")
 	else:
 		update_message(clicked_mushroom.get_full_description())
+
+func execute_heal(healer: Mushroom, healed: Mushroom):
+	var total_heal = calculate_heal(healer, healed)
+	healed.heal(total_heal)
+	update_message(healer.character_name + " heal " + healed.character_name)
+	await get_tree().create_timer(3)
+	next_turn()
+	
+
 
 func execute_attack(attacker: Mushroom, target: Mushroom):
 	current_state = CombatState.EXECUTING_ATTACK
@@ -208,6 +219,11 @@ func calculate_damage(attacker: Mushroom, defender: Mushroom) -> Dictionary:
 		"effectiveness_message": effectiveness_msg,
 		"percentage": total_percentage * 100
 	}
+
+func calculate_heal(healer: Mushroom, healed: Mushroom) -> float:
+	var heal = (healed.max_hp - healed.current_hp) / (5 - (healer.max_hp / 100))
+	var total_healed = min(healed.max_hp, heal + healed.current_hp)
+	return total_healed
 
 func calculate_advantage_multiplier(attacker_attr: String, defender_attr: String, advantages: Dictionary) -> float:
 	var att = attacker_attr.to_lower()
