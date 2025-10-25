@@ -2,26 +2,29 @@ extends Node
 
 var items_types: Array = ["mushroom", "bags", "headphones", "pots", "sponges"]
 var item_selected: Dictionary
+
 var items_stock: Dictionary = {
 	"mushroom": 24,
 	"bags": 10,
-	"headphones": 10, 
+	"headphones": 10,
 	"pots": 10,
-	"sponges": 10 
+	"sponges": 10
 }
+
 var items_sprites: Dictionary = {
 	"mushroom": "res://assets/Buy_mushroom.png",
 	"bags": "res://assets/mini_Medicine.png",
-	"headphones": "res://assets/mini_Headsets.png", 
+	"headphones": "res://assets/mini_Headsets.png",
 	"pots": "res://assets/mini_Pot.png",
-	"sponges": "res://assets/mini_Sponge.png" 
+	"sponges": "res://assets/mini_Sponge.png"
 }
+
 var items_price: Dictionary = {
 	"mushroom": 100,
 	"bags": 200,
-	"headphones": 150, 
+	"headphones": 150,
 	"pots": 100,
-	"sponges": 250 
+	"sponges": 250
 }
 
 var item_scene = preload("res://scenes/store_item.tscn")
@@ -29,22 +32,22 @@ var item_scene = preload("res://scenes/store_item.tscn")
 func populate_container(container: HBoxContainer, slots: int, type_container: String) -> HBoxContainer:
 	if container.get_child_count() > 0:
 		return container
-		
+	
 	for i in range(slots):
-		var type = get_type(i, type_container) 
+		var type = get_type(i, type_container)
 		var item = create_item(i, type)
 		container.add_child(item)
-			
+	
 	return container
 
-func get_type(index: int, type_container) -> String:
+func get_type(index: int, type_container: String) -> String:
 	if type_container == "objects":
 		return items_types[index + 1]
-		
+	
 	return items_types[0]
 
 func create_item(index: int, type: String) -> Control:
-	var new_item = item_scene.instantiate() as StoreItem 
+	var new_item = item_scene.instantiate() as StoreItem
 	var item_data = create_data(index, type)
 	new_item.data = item_data
 	return new_item
@@ -59,10 +62,13 @@ func create_data(index: int, type: String) -> Dictionary:
 	}
 
 func decrement_stock(type: String):
-	items_stock[type] -= 1
+	if items_stock.has(type):
+		items_stock[type] -= 1
 
 func update_stock(type: String, amount: int):
-	items_stock[type] += amount
-	
+	if items_stock.has(type):
+		items_stock[type] += amount
+
 func spent_money(price: int):
 	GameData.money -= price
+	SaveManager.save_game()

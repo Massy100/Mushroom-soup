@@ -13,18 +13,15 @@ var cursor_style: Texture
 
 @onready var rack_objects_scene = $"rack-objects"
 
-var mushroom_select = MushroomData.mushrooms_selected[0]
+var mushroom_select = GameData.mushrooms_selected[0]
 
 func _ready():
-	#Define el cursor para la scena
 	cursor_style = load("res://assets/Hand.png")
 	if cursor_style:
 		set_custom_cursor()
 	
-	#Define el nombre del hongo
 	name_node.text = mushroom_select.name
 	
-	#Define la interaccion del cambio de nombre
 	if edit_button:
 		_on_edit_pressed()
 	if cancel_button:
@@ -32,9 +29,12 @@ func _ready():
 	if confirm_button:
 		_on_confirm_pressed()
 
+func set_custom_cursor():
+	Input.set_custom_mouse_cursor(cursor_style)
+
 func _on_edit_pressed():
 	edit_button.connect("pressed", Callable(self, "change_visible"))
-	
+
 func _on_cancel_pressed():
 	cancel_button.connect("pressed", Callable(self, "change_visible"))
 
@@ -46,17 +46,17 @@ func change_visible():
 	name_node.visible = not name_node.visible
 	edit_button.visible = not edit_button.visible
 	rack_objects_scene.visible = not rack_objects_scene.visible
-	
+
 func change_name():
 	if line_edit_node:
 		name_node.text = line_edit_node.text
-		MushroomData.add_name(str(mushroom_select.index), line_edit_node.text)
-		
-	change_visible()
+		MushroomRegistry.set_custom_name(mushroom_select.index, line_edit_node.text)
+		SaveManager.save_game()
 	
-func set_custom_cursor():
-	Input.set_custom_mouse_cursor(cursor_style)
+	change_visible()
 
 func _on_back_pressed() -> void:
 	ControlStats.add_stats(str(mushroom_select.index))
+	SaveManager.save_game()
+	Input.set_custom_mouse_cursor(null)
 	get_tree().change_scene_to_file("res://scenes/gallery-mushroom.tscn")

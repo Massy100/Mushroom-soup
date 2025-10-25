@@ -1,9 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://dnddvmx4ln8m8"]
+[gd_scene load_steps=8 format=3 uid="uid://dnddvmx4ln8m8"]
 
-
-[ext_resource type="Script" uid="uid://ds3fybyqwhuwt" path="res://scripts/combat/mushroom.gd" id="1_0bdi0"]
-[ext_resource type="Texture2D" uid="uid://csajllqbxen4n" path="res://assets/combat/ally-mushroom.png" id="1_b0s10"]
-[ext_resource type="Texture2D" uid="uid://dxguqygvputr6" path="res://assets/combat/mushroom-base.png" id="2_qxrkd"]
+[ext_resource type="Script" uid="uid://c5s4lthggeeeo" path="res://scripts/combat/mushroom.gd" id="1_0bdi0"]
+[ext_resource type="Texture2D" uid="uid://6phic7oq7l21" path="res://assets/combat/ally-mushroom.png" id="1_b0s10"]
+[ext_resource type="Texture2D" uid="uid://bwrfiu53a20gv" path="res://assets/combat/mushroom-base.png" id="2_qxrkd"]
+[ext_resource type="Texture2D" uid="uid://bvlixcjmkpo2d" path="res://assets/Propagation_.png" id="4_6c3h1"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0bdi0"]
 radius = 66.0
@@ -57,7 +57,7 @@ offset_bottom = 269.0
 texture = ExtResource("2_qxrkd")
 expand_mode = 1
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="mushroom" type="Sprite2D" parent="."]
 position = Vector2(107, 100)
 scale = Vector2(0.166098, 0.152597)
 texture = ExtResource("1_b0s10")
@@ -96,5 +96,10 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Example"
+
+[node name="type" type="Sprite2D" parent="."]
+position = Vector2(151, 134)
+scale = Vector2(0.150391, 0.150391)
+texture = ExtResource("4_6c3h1")
 
 [connection signal="input_event" from="CollisionArea2D" to="." method="_on_collision_area_2d_input_event"]

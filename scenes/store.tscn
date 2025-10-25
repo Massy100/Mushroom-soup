@@ -1,9 +1,10 @@
-[gd_scene load_steps=12 format=3 uid="uid://nrpkra8hcaq5"]
+[gd_scene load_steps=13 format=3 uid="uid://nrpkra8hcaq5"]
 
-[ext_resource type="Script" uid="uid://dil15f13seh2h" path="res://scripts/store.gd" id="1_phafb"]
-[ext_resource type="Texture2D" uid="uid://kmwhj5se7u7f" path="res://images/store-background.png" id="2_atuvt"]
+[ext_resource type="Script" uid="uid://wykfuc37cjc0" path="res://scripts/store.gd" id="1_phafb"]
+[ext_resource type="Texture2D" uid="uid://dd7x3y8lyikn3" path="res://images/store-background.png" id="2_atuvt"]
 [ext_resource type="Texture2D" uid="uid://b5xs72qxlbrpu" path="res://assets/text-box.png" id="3_dq3y1"]
 [ext_resource type="Texture2D" uid="uid://dcbln018n6178" path="res://assets/tight-button.png" id="5_5bups"]
+[ext_resource type="Texture2D" uid="uid://dyyxcdh0v3dau" path="res://assets/SPORE.png" id="6_5bups"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="6_vb4ln"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gf6f2"]
@@ -69,7 +70,7 @@ offset_bottom = 370.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxTexture_gf6f2")
-text = "Money: "
+text = "spore: "
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -130,5 +131,10 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_phafb")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_q788m")
 theme_override_styles/normal = SubResource("StyleBoxTexture_ipyd8")
 text = "Back"
+
+[node name="Spore" type="Sprite2D" parent="."]
+position = Vector2(472, 323)
+scale = Vector2(0.196777, 0.196777)
+texture = ExtResource("6_5bups")
 
 [connection signal="pressed" from="back" to="." method="_on_back_pressed"]

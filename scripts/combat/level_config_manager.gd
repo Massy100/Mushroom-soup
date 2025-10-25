@@ -2,7 +2,6 @@ extends Node
 
 static var instance: Node
 var level_configurations: Dictionary = {}
-var stats: Dictionary = MushroomData.combat_stats
 
 func _ready():
 	if instance == null:
@@ -13,37 +12,35 @@ func _ready():
 
 func setup_level_configurations():
 	var level_1_enemies = [
-		create_enemy_config("Débil Champiñón", "fungus", "tank", "poison", stats["tank"])
+		create_enemy_config("Débil Champiñón", "fungus", "tank", "poison", CombatStats.ROLE_BASE_STATS["tank"])
 	]
 	var level_1 = LevelData.new(1, "Primer Encuentro", level_1_enemies)
 	level_configurations[1] = level_1
 	
 	var level_2_enemies = [
-		create_enemy_config("Champiñón Salvaje", "fungus", "dps", "hallucinogen", stats["dps"]),
-		create_enemy_config("Hongo Venenoso", "mold", "healer", "poison", stats["healer"])
+		create_enemy_config("Champiñón Salvaje", "fungus", "dps", "hallucinogen", CombatStats.ROLE_BASE_STATS["dps"]),
+		create_enemy_config("Hongo Venenoso", "mold", "healer", "poison", CombatStats.ROLE_BASE_STATS["healer"])
 	]
 	var level_2 = LevelData.new(2, "Dúo Peligroso", level_2_enemies)
 	level_configurations[2] = level_2
 	
-	
 	var level_3_enemies = [
-		create_enemy_config("Guardián Levadura", "yeast", "tank", "spread", stats["dps"]),
-		create_enemy_config("Protector Seta", "fungus", "dps", "poison", stats["dps"]),
-		create_enemy_config("Gran Moho", "mold", "dps", "poison", stats["dps"]),
-
+		create_enemy_config("Guardián Levadura", "yeast", "tank", "spread", CombatStats.ROLE_BASE_STATS["tank"]),
+		create_enemy_config("Protector Seta", "fungus", "dps", "poison", CombatStats.ROLE_BASE_STATS["dps"]),
+		create_enemy_config("Gran Moho", "mold", "dps", "poison", CombatStats.ROLE_BASE_STATS["dps"]),
 	]
 	var level_3 = LevelData.new(3, "Trío Equilibrado", level_3_enemies)
 	level_configurations[3] = level_3
 	
 	var level_4_enemies = [
-		create_enemy_config("Champiñón Veterano", "fungus", "tank", "spread", stats["tank"]),
-		create_enemy_config("Moho Corrupto", "mold", "dps", "hallucinogen", stats["dps"])
+		create_enemy_config("Champiñón Veterano", "fungus", "tank", "spread", CombatStats.ROLE_BASE_STATS["tank"]),
+		create_enemy_config("Moho Corrupto", "mold", "dps", "hallucinogen", CombatStats.ROLE_BASE_STATS["dps"])
 	]
 	var level_4 = LevelData.new(4, "Veteranos Corruptos", level_4_enemies)
 	level_configurations[4] = level_4
 	
 	var level_5_enemies = [
-		create_enemy_config("Rey Levadura", "yeast", "tank", "spread", stats["tank"])
+		create_enemy_config("Rey Levadura", "yeast", "tank", "spread", CombatStats.ROLE_BASE_STATS["tank"])
 	]
 	var level_5 = LevelData.new(5, "El Rey Levadura", level_5_enemies)
 	level_configurations[5] = level_5
@@ -51,8 +48,7 @@ func setup_level_configurations():
 	print("Configuraciones de nivel cargadas: ", level_configurations.keys())
 
 func create_enemy_config(name: String, affiliation: String, role: String, type: String, stats: Dictionary) -> EnemyConfig:
-	var config = EnemyConfig.new(name, affiliation, stats["hp"]) 
-#	Aquí se debe cambiar para poner vida máxima
+	var config = EnemyConfig.new(name, affiliation, stats["hp"])
 	config.role = role
 	config.type = type
 	return config
