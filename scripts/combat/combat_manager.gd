@@ -365,6 +365,12 @@ func check_combat_end():
 			ally.start_jump_animation()
 			ally.sprite.scale = ally.original_scale
 		await get_tree().create_timer(4)
+		if current_level_data.level_number == GameData.selected_level:
+			GameData.money += current_level_data.coins_reward
+			GameData.unlock_next_level()
+			if current_level_data.unlock_new_mushroom:
+				get_tree().change_scene_to_file("res://scenes/obtain_mushroom_scene.tscn")
+				return
 		get_tree().change_scene_to_file("res://scenes/victory_screen.tscn")
 
 func highlight_current_attacker(current_attacker: Mushroom):
