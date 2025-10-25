@@ -15,6 +15,8 @@ func setup_level_configurations():
 		create_enemy_config("Débil Champiñón", "fungus", "tank", "poison", CombatStats.ROLE_BASE_STATS["tank"])
 	]
 	var level_1 = LevelData.new(1, "Primer Encuentro", level_1_enemies)
+	level_1.coins_reward = 200
+	level_1.unlock_new_mushroom = true
 	level_configurations[1] = level_1
 	
 	var level_2_enemies = [
@@ -43,6 +45,7 @@ func setup_level_configurations():
 		create_enemy_config("Rey Levadura", "yeast", "tank", "spread", CombatStats.ROLE_BASE_STATS["tank"])
 	]
 	var level_5 = LevelData.new(5, "El Rey Levadura", level_5_enemies)
+	level_5.coins_reward = 75
 	level_configurations[5] = level_5
 	
 	print("Configuraciones de nivel cargadas: ", level_configurations.keys())

@@ -105,7 +105,7 @@ func create_mushroom_from_config(config, is_ally: bool) -> Mushroom:
 func start_combat():
 	create_turn_order()
 	current_turn_index = -1
-	update_message("¡El combate ha comenzado! Nivel: " + current_level_data.level_name)
+	update_message("The battle has begun! Level:" + current_level_data.level_name)
 	next_turn()
 
 func create_turn_order():
@@ -122,7 +122,11 @@ func _on_mushroom_clicked(clicked_mushroom: Mushroom):
 		return
 	
 	if not clicked_mushroom.is_alive():
-		update_message(clicked_mushroom.character_name + " ya está derrotado!")
+		update_message(clicked_mushroom.character_name + " is already defeated!")
+		return
+	
+	if clicked_mushroom == selected_attacker:
+		update_message(clicked_mushroom.character_name)
 		return
 	
 	var valid_targets = enemy_mushrooms if selected_attacker.is_ally else ally_mushrooms
@@ -131,14 +135,27 @@ func _on_mushroom_clicked(clicked_mushroom: Mushroom):
 		execute_attack(selected_attacker, clicked_mushroom)
 		clicked_mushroom.update_health_display()
 	elif clicked_mushroom.is_ally and selected_attacker.role == "healer":
-		update_message(selected_attacker.character_name + " ha curado a " + clicked_mushroom.character_name)
+		execute_heal(selected_attacker, clicked_mushroom)
+
+		 
+	elif clicked_mushroom.is_ally and selected_attacker.role != "healer":
+		update_message(clicked_mushroom.character_name + ", you are not a healer...")
 	else:
-		update_message(clicked_mushroom.character_name + " es un aliado (y no eres healer)!")
+		update_message(clicked_mushroom.get_full_description())
+
+func execute_heal(healer: Mushroom, healed: Mushroom):
+	var total_heal = calculate_heal(healer, healed)
+	healed.heal(total_heal)
+	update_message(healer.character_name + " heal " + healed.character_name)
+	await get_tree().create_timer(3)
+	next_turn()
+	
+
 
 func execute_attack(attacker: Mushroom, target: Mushroom):
 	current_state = CombatState.EXECUTING_ATTACK
 	
-	update_message(attacker.character_name + " ataca a " + target.character_name + "!")
+	update_message(attacker.character_name + " attacks " + target.character_name + "!")
 	
 	await animate_attack(attacker, target)
 	
@@ -151,19 +168,19 @@ func execute_attack(attacker: Mushroom, target: Mushroom):
 	if effectiveness_msg != "":
 		await get_tree().create_timer(0.3).timeout
 		update_message(effectiveness_msg)
-		await get_tree().create_timer(0.8).timeout
+		await get_tree().create_timer(1.5).timeout
 	
 	if not target.is_alive():
-		update_message(target.character_name + " ha sido derrotado!")
+		update_message(target.character_name + " has been defeated!")
 		await get_tree().create_timer(1.0).timeout
 		
 		if target.is_ally:
 			var was_replaced = await animate_reserve_replacement(target)
 			if was_replaced:
-				update_message("¡El reemplazo está listo para combatir!")
+				update_message("The replacement mushroom is ready to fight!")
 				await get_tree().create_timer(1.0).timeout
 	else:
-		update_message("¡Ataque completado! Daño infligido: " + str(damage_dealt))
+		update_message("Attack completed! Damage dealt: " + str(damage_dealt))
 	
 	attack_animation_completed.emit(attacker, target)
 	
@@ -203,6 +220,11 @@ func calculate_damage(attacker: Mushroom, defender: Mushroom) -> Dictionary:
 		"percentage": total_percentage * 100
 	}
 
+func calculate_heal(healer: Mushroom, healed: Mushroom) -> float:
+	var heal = (healed.max_hp - healed.current_hp) / (5 - (healer.max_hp / 100))
+	var total_healed = min(healed.max_hp, heal + healed.current_hp)
+	return total_healed
+
 func calculate_advantage_multiplier(attacker_attr: String, defender_attr: String, advantages: Dictionary) -> float:
 	var att = attacker_attr.to_lower()
 	var def = defender_attr.to_lower()
@@ -219,13 +241,13 @@ func get_effectiveness_message(total_percentage: float) -> String:
 	var percentage_value = total_percentage * 100
 	
 	if percentage_value >= 160:
-		return "¡Es supereficaz!"
+		return "It's super effective!"
 	elif percentage_value >= 130:
-		return "¡Es muy eficaz!"
-	elif percentage_value <= 70:
-		return "No es muy eficaz..."
+		return "It's very effective!"
+	elif percentage_value > 40 and percentage_value <= 70:
+		return "It's not very effective..."
 	elif percentage_value <= 40:
-		return "Apenas hizo efecto..."
+		return "It barely had any effect..."
 	else:
 		return ""
 
@@ -286,7 +308,7 @@ func animate_reserve_replacement(fallen_mushroom: Mushroom) -> bool:
 	
 	reserve_mushroom.global_position = start_position
 	
-	update_message("¡" + reserve_mushroom.character_name + " entra en combate!")
+	update_message(reserve_mushroom.character_name + " enter combat!")
 	
 	var tween = create_tween()
 	tween.set_ease(Tween.EASE_IN_OUT)
@@ -327,7 +349,7 @@ func next_turn():
 			
 			if current_mushroom.is_ally:
 				current_state = CombatState.SELECTING_ATTACKER
-				update_message("Turno de " + current_mushroom.character_name + ". Selecciona un objetivo.")
+				update_message(current_mushroom.character_name + "'s turn. Select a target...")
 				highlight_current_attacker(current_mushroom)
 			else:
 				current_state = CombatState.ENEMY_TURN
@@ -344,7 +366,7 @@ func check_combat_end():
 	var enemies_alive = enemy_mushrooms.filter(func(m): return m.is_alive()).size()
 	
 	if allies_alive == 0:
-		update_message("¡Has sido derrotado!")
+		update_message("You have been defeated!")
 		var enemies_alive_list = enemy_mushrooms.filter(func(m): return m.is_alive())
 		for enemy in enemies_alive_list:
 			enemy.start_jump_animation()
@@ -354,10 +376,18 @@ func check_combat_end():
 	
 	elif enemies_alive == 0:
 		var allies_alive_list = ally_mushrooms.filter(func(m): return m.is_alive())
-		update_message("¡Victoria! Has derrotado a todos los enemigos!")
+		update_message("Victory! You have defeated all enemies!")
 		for ally in allies_alive_list:
 			ally.start_jump_animation()
 			ally.sprite.scale = ally.original_scale
+		await get_tree().create_timer(4)
+		if current_level_data.level_number == GameData.selected_level:
+			GameData.money += current_level_data.coins_reward
+			GameData.unlock_next_level()
+			if current_level_data.unlock_new_mushroom:
+				get_tree().change_scene_to_file("res://scenes/obtain_mushroom_scene.tscn")
+				return
+		get_tree().change_scene_to_file("res://scenes/victory_screen.tscn")
 
 func highlight_current_attacker(current_attacker: Mushroom):
 	for mushroom in ally_mushrooms + enemy_mushrooms:
@@ -367,7 +397,7 @@ func highlight_current_attacker(current_attacker: Mushroom):
 	selected_attacker = current_attacker
 	
 	current_state = CombatState.SELECTING_TARGET
-	update_message("Turno de " + current_attacker.character_name + ". Selecciona un objetivo enemigo.")
+	update_message(current_attacker.character_name + "'s turn. Select an enemy target...")
 	highlight_available_targets()
 
 func highlight_available_targets():
@@ -380,7 +410,7 @@ func highlight_available_targets():
 			mushroom.set_as_available_target(false)
 
 func execute_ai_turn(ai_mushroom: Mushroom):
-	update_message(ai_mushroom.character_name + " está eligiendo objetivo...")
+	update_message(ai_mushroom.character_name + " is choosing a target...")
 	
 	var available_allies = ally_mushrooms.filter(func(m): return m != null and m.is_alive() and m.is_active)
 	
