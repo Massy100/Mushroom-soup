@@ -2,9 +2,8 @@
 
 [ext_resource type="Script" uid="uid://blc18a47s5w1y" path="res://scripts/level_button.gd" id="1_i0sit"]
 [ext_resource type="Texture2D" uid="uid://b2gjox2wufqvt" path="res://assets/box-level.png" id="1_o8246"]
-
-[ext_resource type="Texture2D" uid="uid://1no5ue246cao" path="res://assets/lock-icon.png" id="3_hrusj"]
-[ext_resource type="Texture2D" uid="uid://bn7ti2wp3phom" path="res://assets/check-icon.png" id="4_6g3el"]
+[ext_resource type="Texture2D" uid="uid://ckaropxjpyoit" path="res://assets/lock-icon.png" id="3_hrusj"]
+[ext_resource type="Texture2D" uid="uid://c33sl6f418pdv" path="res://assets/check-icon.png" id="4_6g3el"]
 
 [node name="LevelButton" type="TextureButton"]
 custom_minimum_size = Vector2(25, 25)
