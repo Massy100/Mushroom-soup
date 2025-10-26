@@ -155,8 +155,8 @@ func execute_action(action: CombatAction):
 	current_state = CombatState.EXECUTING_ATTACK
 	
 	update_message(action.get_action_name() + "!")
-	
-	await animator.animate_attack(action.executor, action.target)
+	if action is CombatAction.AttackAction:
+		await animator.animate_attack(action.executor, action.target)
 	
 	# Ejecutar lógica
 	if action is CombatAction.AttackAction:
