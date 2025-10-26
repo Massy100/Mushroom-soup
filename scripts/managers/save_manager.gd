@@ -12,7 +12,7 @@ func save_game() -> void:
 		"care_stats": MushroomRegistry.care_stats,
 		"money": GameData.money,
 		"objects": GameData.objects_amount,
-		"max_level": GameData.selected_level
+		"max_level": GameData.max_level
 	}
 	
 	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -53,6 +53,7 @@ func load_game() -> void:
 				"sponges": 0
 			})
 			GameData.selected_level = data.get("max_level", 1)
+			GameData.max_level = GameData.selected_level
 			
 			print("Juego cargado exitosamente")
 			print("Hongos desbloqueados: ", MushroomRegistry.unlocked_mushrooms)
@@ -78,3 +79,4 @@ func delete_save() -> void:
 			"sponges": 0
 		}
 		GameData.selected_level = 1
+		GameData.max_level = 1

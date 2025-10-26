@@ -8,7 +8,7 @@ var level_buttons: Array[LevelButton] = []
 var gallery_scene: Node
 
 func _ready():
-	max_unlocked_level = GameData.selected_level
+	max_unlocked_level = GameData.max_level
 	collect_all_level_buttons()
 	update_levels()
 

@@ -1,14 +1,14 @@
 [gd_resource type="SpriteFrames" load_steps=37 format=3 uid="uid://7bio35ei2eur"]
 
-[ext_resource type="Texture2D" uid="uid://kxnwpv06j38y" path="res://assets/dps-fungus.png" id="1_3vyvm"]
-[ext_resource type="Texture2D" uid="uid://dm7qn7blhv8u2" path="res://assets/dps-mold.png" id="2_vfra8"]
-[ext_resource type="Texture2D" uid="uid://dtu3ukobcih7n" path="res://assets/dps-yeast.png" id="3_xwoj6"]
-[ext_resource type="Texture2D" uid="uid://brtr0xbny4rsi" path="res://assets/healer-fungus.png" id="4_ryu6l"]
-[ext_resource type="Texture2D" uid="uid://t6btetj3hh47" path="res://assets/healer-mold.png" id="5_gsmth"]
-[ext_resource type="Texture2D" uid="uid://byt08f8o71ga3" path="res://assets/healer-yeast.png" id="6_41wnf"]
-[ext_resource type="Texture2D" uid="uid://cjvyfv21j2od1" path="res://assets/tank-fungus.png" id="7_je7as"]
-[ext_resource type="Texture2D" uid="uid://begv6d8vrnubt" path="res://assets/tank-mold.png" id="8_6jea1"]
-[ext_resource type="Texture2D" uid="uid://d4vysar0g0bl" path="res://assets/tank-yeast.png" id="9_0vhts"]
+[ext_resource type="Texture2D" uid="uid://bsri7imiararf" path="res://assets/dps-fungus.png" id="1_3vyvm"]
+[ext_resource type="Texture2D" uid="uid://dmbbkwslftlm8" path="res://assets/dps-mold.png" id="2_vfra8"]
+[ext_resource type="Texture2D" uid="uid://clyfjbqnyujpw" path="res://assets/dps-yeast.png" id="3_xwoj6"]
+[ext_resource type="Texture2D" uid="uid://cv1fhryw1w183" path="res://assets/healer-fungus.png" id="4_ryu6l"]
+[ext_resource type="Texture2D" uid="uid://b83niqa1ryuwk" path="res://assets/healer-mold.png" id="5_gsmth"]
+[ext_resource type="Texture2D" uid="uid://n6bgaw7bbgok" path="res://assets/healer-yeast.png" id="6_41wnf"]
+[ext_resource type="Texture2D" uid="uid://b1gjxmeowxmem" path="res://assets/tank-fungus.png" id="7_je7as"]
+[ext_resource type="Texture2D" uid="uid://b75kf13i8ibeg" path="res://assets/tank-mold.png" id="8_6jea1"]
+[ext_resource type="Texture2D" uid="uid://bxwudb7dablsw" path="res://assets/tank-yeast.png" id="9_0vhts"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y6mfg"]
 atlas = ExtResource("1_3vyvm")

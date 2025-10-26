@@ -2,6 +2,7 @@ extends Node
 
 var last_scene_name: String
 var selected_level: int = 1
+var max_level: int
 var mushrooms_selected: Array = []
 
 var objects_amount: Dictionary = {
@@ -21,5 +22,6 @@ func increment_amount(type: String):
 		objects_amount[type] += 1
 
 func unlock_next_level():
+	max_level += 1
 	selected_level += 1
 	save_data()

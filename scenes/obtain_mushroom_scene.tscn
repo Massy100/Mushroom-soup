@@ -1,16 +1,16 @@
 [gd_scene load_steps=19 format=3 uid="uid://bms78mycg6iln"]
 
-[ext_resource type="Texture2D" uid="uid://7xdpb6lhshwr" path="res://assets/final_label.png" id="1_8m85x"]
-[ext_resource type="Texture2D" uid="uid://dii8qd6pxmyyu" path="res://assets/diamond-state2.png" id="1_75dnn"]
-[ext_resource type="Script" uid="uid://jo31y7hq7aan" path="res://scripts/obtain_mushroom_scene.gd" id="1_wpsb0"]
-[ext_resource type="Texture2D" uid="uid://dlokihurtx6fh" path="res://assets/diamond-state1.png" id="2_wpsb0"]
+[ext_resource type="Texture2D" uid="uid://c8cvbga2ur3oe" path="res://assets/final_label.png" id="1_8m85x"]
+[ext_resource type="Texture2D" uid="uid://b1cubed2h8xbc" path="res://assets/diamond-state2.png" id="1_75dnn"]
+[ext_resource type="Script" uid="uid://dd3skhq6pnu4d" path="res://scripts/obtain_mushroom_scene.gd" id="1_wpsb0"]
+[ext_resource type="Texture2D" uid="uid://cpg117860lhp2" path="res://assets/diamond-state1.png" id="2_wpsb0"]
 [ext_resource type="SpriteFrames" uid="uid://7bio35ei2eur" path="res://animations/mushroom-care.tres" id="4_flm7f"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="5_cqg6r"]
 [ext_resource type="Texture2D" uid="uid://dytbdfichupx0" path="res://assets/fungus.png" id="6_c6eka"]
 [ext_resource type="Texture2D" uid="uid://b5xs72qxlbrpu" path="res://assets/text-box.png" id="6_mv40p"]
-[ext_resource type="Texture2D" uid="uid://jq356425m6ec" path="res://assets/Poison.png" id="6_ws8j7"]
+[ext_resource type="Texture2D" uid="uid://bccafwhmlbglw" path="res://assets/Poison.png" id="6_ws8j7"]
 [ext_resource type="Texture2D" uid="uid://dcbln018n6178" path="res://assets/tight-button.png" id="8_flm7f"]
-[ext_resource type="AudioStream" uid="uid://b4ilkncdltstu" path="res://audio/Happy Fungi.wav" id="9_mv40p"]
+[ext_resource type="AudioStream" uid="uid://5idras14xya0" path="res://audio/Happy Fungi.wav" id="9_mv40p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_flm7f"]
 atlas = ExtResource("2_wpsb0")

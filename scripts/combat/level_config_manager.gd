@@ -31,6 +31,7 @@ func setup_level_configurations():
 			CombatStats.ROLE_BASE_STATS["healer"], "weakest")  # Ataca al más débil
 	]
 	var level_2 = LevelData.new(2, "Dúo Peligroso", level_2_enemies)
+	level_2.unlock_new_mushroom = true
 	level_configurations[2] = level_2
 	
 	# Combinación de estrategias

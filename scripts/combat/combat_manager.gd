@@ -269,10 +269,11 @@ func handle_victory():
 	animator.animate_victory(allies_alive_list)
 	await get_tree().create_timer(4)
 	
-	if current_level_data.level_number == GameData.selected_level:
+	if current_level_data.level_number == GameData.max_level:
 		GameData.money += current_level_data.coins_reward
 		GameData.unlock_next_level()
 		if current_level_data.unlock_new_mushroom:
+			GameData.last_scene_name = "combat"
 			get_tree().change_scene_to_file("res://scenes/obtain_mushroom_scene.tscn")
 			return
 	

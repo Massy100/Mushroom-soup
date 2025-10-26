@@ -8,6 +8,7 @@ extends Node2D
 @onready var sound_effect = $AudioStreamPlayer2D
 
 var new_mushroom_data: Dictionary
+var last_scene: String = GameData.last_scene_name
 
 func _ready():
 	pause_background_music()
@@ -79,4 +80,7 @@ func _on_animation_finished():
 	get_tree().change_scene_to_file("res://scenes/store.tscn")
 
 func _on_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/store.tscn")
+	if last_scene == "combat":
+		get_tree().change_scene_to_file("res://scenes/level_map.tscn")
+	else:
+		get_tree().change_scene_to_file("res://scenes/store.tscn")
