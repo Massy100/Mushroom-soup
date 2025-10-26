@@ -19,3 +19,7 @@ func save_data():
 func increment_amount(type: String):
 	if objects_amount.has(type):
 		objects_amount[type] += 1
+
+func unlock_next_level():
+	selected_level += 1
+	save_data()

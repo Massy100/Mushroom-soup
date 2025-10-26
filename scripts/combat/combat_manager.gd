@@ -12,10 +12,12 @@ var current_state: CombatState = CombatState.SELECTING_ATTACKER
 var ally_mushrooms: Array
 var enemy_mushrooms: Array = []
 var selected_attacker: Mushroom = null
-var turn_order: Array = []
-var current_turn_index: int = 0
 var current_level_data: LevelData
 var is_replacing_mushroom: bool = false
+
+var turn_manager: TurnManager
+var animator: CombatAnimator
+var ai_strategies: Dictionary = {}
 
 signal attack_animation_completed(attacker: Mushroom, target: Mushroom)
 signal turn_changed(current_mushroom: Mushroom)
@@ -27,7 +29,20 @@ signal turn_changed(current_mushroom: Mushroom)
 @onready var reserve_container: HBoxContainer = $CombatUI/ReserveContainer
 
 func _ready():
-	pass
+	turn_manager = TurnManager.new()
+	animator = CombatAnimator.new()
+	add_child(animator)
+	
+	setup_ai_strategies()
+	
+	turn_manager.turn_changed.connect(_on_turn_changed)
+	animator.animation_completed.connect(_on_animation_completed)
+
+func setup_ai_strategies():
+	ai_strategies["default"] = EnemyAIStrategy.create_strategy("random")
+	ai_strategies["tank"] = EnemyAIStrategy.create_strategy("random")
+	ai_strategies["dps"] = EnemyAIStrategy.create_strategy("random")
+	ai_strategies["healer"] = EnemyAIStrategy.create_strategy("random")
 
 func initialize_combat(level_number: int, ally_configs: Array = []) -> bool:
 	current_level_data = LevelManager.get_level_config(level_number)
@@ -87,7 +102,6 @@ func create_allies_from_config(ally_configs: Array):
 				reserve_container.add_child(mushroom)
 				mushroom.isReserve()
 
-# MÉTODO CORREGIDO usando MushroomFactory
 func create_mushroom_from_config(config, is_ally: bool) -> Mushroom:
 	var mushroom_data = MushroomFactory.create_from_config(config, is_ally)
 	var mushroom_scene = preload("res://scenes/mushroom.tscn")
@@ -97,267 +111,172 @@ func create_mushroom_from_config(config, is_ally: bool) -> Mushroom:
 	
 	if not is_ally:
 		enemy_container.add_child(mushroom)
+		
+		# OCP: Asignar estrategia de IA desde la configuración
+		if config.ai_strategy:
+			var strategy_type = config.ai_strategy
+			ai_strategies[mushroom.get_instance_id()] = EnemyAIStrategy.create_strategy(strategy_type)
 	
 	mushroom.mushroom_clicked.connect(_on_mushroom_clicked)
 	
 	return mushroom
 
 func start_combat():
-	create_turn_order()
-	current_turn_index = -1
-	update_message("¡El combate ha comenzado! Nivel: " + current_level_data.level_name)
+	turn_manager.initialize(ally_mushrooms, enemy_mushrooms)
+	update_message("The battle has begun! Level: " + current_level_data.level_name)
 	next_turn()
-
-func create_turn_order():
-	turn_order.clear()
-	var active_ally_mushrooms = []
-	for mushroom in ally_mushrooms:
-		if mushroom.is_active:
-			active_ally_mushrooms.append(mushroom)
-	var all_mushrooms = active_ally_mushrooms + enemy_mushrooms
-	turn_order = all_mushrooms
 
 func _on_mushroom_clicked(clicked_mushroom: Mushroom):
 	if current_state != CombatState.SELECTING_TARGET:
 		return
 	
 	if not clicked_mushroom.is_alive():
-		update_message(clicked_mushroom.character_name + " ya está derrotado!")
+		update_message(clicked_mushroom.character_name + " is already defeated!")
+		return
+	
+	if clicked_mushroom == selected_attacker:
 		return
 	
 	var valid_targets = enemy_mushrooms if selected_attacker.is_ally else ally_mushrooms
 	
 	if clicked_mushroom in valid_targets:
-		execute_attack(selected_attacker, clicked_mushroom)
-		clicked_mushroom.update_health_display()
+		var action = CombatAction.AttackAction.new(selected_attacker, clicked_mushroom)
+		execute_action(action)
 	elif clicked_mushroom.is_ally and selected_attacker.role == "healer":
-		update_message(selected_attacker.character_name + " ha curado a " + clicked_mushroom.character_name)
+		var action = CombatAction.HealAction.new(selected_attacker, clicked_mushroom)
+		execute_action(action)
+	elif clicked_mushroom.is_ally and selected_attacker.role != "healer":
+		update_message(clicked_mushroom.character_name + ", you are not a healer...")
 	else:
-		update_message(clicked_mushroom.character_name + " es un aliado (y no eres healer)!")
+		update_message(clicked_mushroom.get_full_description())
 
-func execute_attack(attacker: Mushroom, target: Mushroom):
+# Ejecuta cualquier acción de combate
+func execute_action(action: CombatAction):
 	current_state = CombatState.EXECUTING_ATTACK
 	
-	update_message(attacker.character_name + " ataca a " + target.character_name + "!")
+	update_message(action.get_action_name() + "!")
 	
-	await animate_attack(attacker, target)
+	await animator.animate_attack(action.executor, action.target)
 	
-	var damage_result = calculate_damage(attacker, target)
+	# Ejecutar lógica
+	if action is CombatAction.AttackAction:
+		handle_attack_action(action)
+	elif action is CombatAction.HealAction:
+		handle_heal_action(action)
+	
+	attack_animation_completed.emit(action.executor, action.target)
+	await get_tree().create_timer(1.0).timeout
+	next_turn()
+
+func handle_attack_action(action: CombatAction.AttackAction):
+	var damage_result = DamageCalculator.calculate_damage(action.executor, action.target)
 	var damage_dealt = damage_result["damage"]
 	var effectiveness_msg = damage_result["effectiveness_message"]
 	
-	target.take_damage(damage_dealt)
+	action.target.take_damage(damage_dealt)
 	
 	if effectiveness_msg != "":
 		await get_tree().create_timer(0.3).timeout
 		update_message(effectiveness_msg)
-		await get_tree().create_timer(0.8).timeout
+		await get_tree().create_timer(1.5).timeout
 	
-	if not target.is_alive():
-		update_message(target.character_name + " ha sido derrotado!")
+	if not action.target.is_alive():
+		update_message(action.target.character_name + " has been defeated!")
 		await get_tree().create_timer(1.0).timeout
 		
-		if target.is_ally:
-			var was_replaced = await animate_reserve_replacement(target)
+		if action.target.is_ally:
+			var was_replaced = await handle_mushroom_replacement(action.target)
 			if was_replaced:
-				update_message("¡El reemplazo está listo para combatir!")
+				update_message("The replacement mushroom is ready to fight!")
 				await get_tree().create_timer(1.0).timeout
 	else:
-		update_message("¡Ataque completado! Daño infligido: " + str(damage_dealt))
-	
-	attack_animation_completed.emit(attacker, target)
-	
-	await get_tree().create_timer(1.0).timeout
-	
-	next_turn()
+		update_message("Attack completed! Damage dealt: " + str(damage_dealt))
 
-func calculate_damage(attacker: Mushroom, defender: Mushroom) -> Dictionary:
-	var base_damage = attacker.damage
-	
-	var affiliation_mod = calculate_advantage_multiplier(
-		attacker.affiliation,
-		defender.affiliation,
-		CombatStats.AFFILIATION_ADVANTAGES
-	)
-	var role_mod = calculate_advantage_multiplier(
-		attacker.role,
-		defender.role,
-		CombatStats.ROLE_ADVANTAGES
-	)
-	var type_mod = calculate_advantage_multiplier(
-		attacker.type,
-		defender.type,
-		CombatStats.TYPE_ADVANTAGES
-	)
-	
-	var total_percentage = 1.0 + affiliation_mod + role_mod + type_mod
-	var modified_damage = base_damage * total_percentage
-	var final_damage = modified_damage * (100.0 / (100.0 + defender.defense))
-	var damage_dealt = int(round(final_damage))
-	
-	var effectiveness_msg = get_effectiveness_message(total_percentage)
-	
-	return {
-		"damage": damage_dealt,
-		"effectiveness_message": effectiveness_msg,
-		"percentage": total_percentage * 100
-	}
+func handle_heal_action(action: CombatAction.HealAction):
+	action.execute()
+	update_message(action.get_action_name())
+	await get_tree().create_timer(2.0).timeout
 
-func calculate_advantage_multiplier(attacker_attr: String, defender_attr: String, advantages: Dictionary) -> float:
-	var att = attacker_attr.to_lower()
-	var def = defender_attr.to_lower()
-	
-	if advantages.has(att) and advantages[att] == def:
-		return CombatStats.ADVANTAGE_MODIFIER
-	
-	if advantages.has(def) and advantages[def] == att:
-		return -CombatStats.ADVANTAGE_MODIFIER
-	
-	return 0.0
-
-func get_effectiveness_message(total_percentage: float) -> String:
-	var percentage_value = total_percentage * 100
-	
-	if percentage_value >= 160:
-		return "¡Es supereficaz!"
-	elif percentage_value >= 130:
-		return "¡Es muy eficaz!"
-	elif percentage_value <= 70:
-		return "No es muy eficaz..."
-	elif percentage_value <= 40:
-		return "Apenas hizo efecto..."
-	else:
-		return ""
-
-func animate_attack(attacker_item: Mushroom, target_item: Mushroom):
-	if attacker_item.jump_tween:
-		attacker_item.jump_tween.kill()
-	
-	var attacker: Sprite2D = attacker_item.sprite
-	var target: Sprite2D = target_item.sprite
-	var tween = create_tween()
-	
-	var original_pos = attacker.global_position
-	
-	var offset = Vector2(80, 0)
-	if attacker.global_position.x > target.global_position.x:
-		offset.x = -80
-	
-	var target_pos = target.global_position + offset
-	
-	tween.tween_property(attacker, "global_position", target_pos, 0.8)
-	tween.tween_callback(flash_target.bind(target_item))
-	tween.tween_interval(1)
-	tween.tween_property(attacker, "global_position", original_pos, 0.8)
-	
-	await tween.finished
-
-func flash_target(target: Mushroom):
-	var flash_tween = create_tween()
-	flash_tween.tween_property(target, "modulate", Color.RED, 0.1)
-	flash_tween.tween_property(target, "modulate", Color.WHITE, 0.1)
-	flash_tween.tween_property(target, "modulate", Color.RED, 0.1)
-	flash_tween.tween_property(target, "modulate", Color.WHITE, 0.1)
-
-func animate_reserve_replacement(fallen_mushroom: Mushroom) -> bool:
+func handle_mushroom_replacement(fallen_mushroom: Mushroom) -> bool:
 	if reserve_container.get_child_count() == 0:
 		return false
 	
 	is_replacing_mushroom = true
-	
 	var reserve_mushroom = reserve_container.get_child(0) as Mushroom
 	
 	if not reserve_mushroom:
 		is_replacing_mushroom = false
 		return false
 	
-	var fallen_index = fallen_mushroom.get_index()
-	var end_position = fallen_mushroom.global_position
-	var start_position = reserve_mushroom.global_position
+	update_message(reserve_mushroom.character_name + " enters combat!")
 	
-	reserve_mushroom.is_active = true
-	if reserve_mushroom.sprite:
-		reserve_mushroom.sprite.scale = reserve_mushroom.original_scale
+	await animator.animate_replacement(reserve_mushroom, fallen_mushroom, reserve_container, ally_container)
 	
-	reserve_container.remove_child(reserve_mushroom)
-	ally_container.add_child(reserve_mushroom)
-	ally_container.move_child(reserve_mushroom, fallen_index)
-	ally_container.remove_child(fallen_mushroom)
-	
-	reserve_mushroom.global_position = start_position
-	
-	update_message("¡" + reserve_mushroom.character_name + " entra en combate!")
-	
-	var tween = create_tween()
-	tween.set_ease(Tween.EASE_IN_OUT)
-	tween.set_trans(Tween.TRANS_CUBIC)
-	
-	tween.tween_property(reserve_mushroom, "global_position", end_position, 1.0)
-	tween.parallel().tween_property(reserve_mushroom, "scale", Vector2(1.2, 1.2), 0.5)
-	tween.tween_property(reserve_mushroom, "scale", Vector2(1.0, 1.0), 0.5)
-	
-	await tween.finished
-	
-	var fallen_turn_index = turn_order.find(fallen_mushroom)
-	if fallen_turn_index != -1:
-		turn_order[fallen_turn_index] = reserve_mushroom
+	turn_manager.replace_mushroom(fallen_mushroom, reserve_mushroom)
 	
 	var fallen_ally_index = ally_mushrooms.find(fallen_mushroom)
 	if fallen_ally_index != -1:
 		ally_mushrooms[fallen_ally_index] = reserve_mushroom
 	
 	fallen_mushroom.queue_free()
-	
 	await get_tree().create_timer(0.5).timeout
 	
 	is_replacing_mushroom = false
 	return true
 
 func next_turn():
-	var attempts = 0
-	var max_attempts = turn_order.size()
 	await get_tree().create_timer(1.0).timeout
 	
-	while attempts < max_attempts:
-		current_turn_index = (current_turn_index + 1) % turn_order.size()
-		var current_mushroom = turn_order[current_turn_index]
+	var current_mushroom = turn_manager.next_turn()
+	
+	if current_mushroom:
+		if current_mushroom.is_ally:
+			current_state = CombatState.SELECTING_ATTACKER
+			update_message(current_mushroom.character_name + "'s turn. Select a target...")
+			highlight_current_attacker(current_mushroom)
+		else:
+			current_state = CombatState.ENEMY_TURN
+			highlight_current_attacker(current_mushroom)
+			execute_ai_turn(current_mushroom)
 		
-		if current_mushroom.is_alive() and current_mushroom.is_active:
-			turn_changed.emit(current_mushroom)
-			
-			if current_mushroom.is_ally:
-				current_state = CombatState.SELECTING_ATTACKER
-				update_message("Turno de " + current_mushroom.character_name + ". Selecciona un objetivo.")
-				highlight_current_attacker(current_mushroom)
-			else:
-				current_state = CombatState.ENEMY_TURN
-				highlight_current_attacker(current_mushroom)
-				execute_ai_turn(current_mushroom)
-			
-			check_combat_end()
-			return
-		
-		attempts += 1
+		check_combat_end()
+
+func _on_turn_changed(current_mushroom: Mushroom):
+	print("Turn changed to: ", current_mushroom.character_name)
+
+func _on_animation_completed():
+	pass
 
 func check_combat_end():
 	var allies_alive = ally_mushrooms.filter(func(m): return m.is_alive()).size()
 	var enemies_alive = enemy_mushrooms.filter(func(m): return m.is_alive()).size()
 	
 	if allies_alive == 0:
-		update_message("¡Has sido derrotado!")
-		var enemies_alive_list = enemy_mushrooms.filter(func(m): return m.is_alive())
-		for enemy in enemies_alive_list:
-			enemy.start_jump_animation()
-			enemy.sprite.scale = enemy.original_scale
-		await get_tree().create_timer(3)
-		get_tree().change_scene_to_file("res://scenes/defeat_screen.tscn")
-	
+		handle_defeat()
 	elif enemies_alive == 0:
-		var allies_alive_list = ally_mushrooms.filter(func(m): return m.is_alive())
-		update_message("¡Victoria! Has derrotado a todos los enemigos!")
-		for ally in allies_alive_list:
-			ally.start_jump_animation()
-			ally.sprite.scale = ally.original_scale
+		handle_victory()
+
+func handle_defeat():
+	update_message("You have been defeated!")
+	var enemies_alive_list = enemy_mushrooms.filter(func(m): return m.is_alive())
+	animator.animate_victory(enemies_alive_list)
+	await get_tree().create_timer(3)
+	get_tree().change_scene_to_file("res://scenes/defeat_screen.tscn")
+
+func handle_victory():
+	var allies_alive_list = ally_mushrooms.filter(func(m): return m.is_alive())
+	update_message("Victory! You have defeated all enemies!")
+	animator.animate_victory(allies_alive_list)
+	await get_tree().create_timer(4)
+	
+	if current_level_data.level_number == GameData.selected_level:
+		GameData.money += current_level_data.coins_reward
+		GameData.unlock_next_level()
+		if current_level_data.unlock_new_mushroom:
+			get_tree().change_scene_to_file("res://scenes/obtain_mushroom_scene.tscn")
+			return
+	
+	get_tree().change_scene_to_file("res://scenes/victory_screen.tscn")
 
 func highlight_current_attacker(current_attacker: Mushroom):
 	for mushroom in ally_mushrooms + enemy_mushrooms:
@@ -367,7 +286,7 @@ func highlight_current_attacker(current_attacker: Mushroom):
 	selected_attacker = current_attacker
 	
 	current_state = CombatState.SELECTING_TARGET
-	update_message("Turno de " + current_attacker.character_name + ". Selecciona un objetivo enemigo.")
+	update_message(current_attacker.character_name + "'s turn. Select a target...")
 	highlight_available_targets()
 
 func highlight_available_targets():
@@ -380,18 +299,33 @@ func highlight_available_targets():
 			mushroom.set_as_available_target(false)
 
 func execute_ai_turn(ai_mushroom: Mushroom):
-	update_message(ai_mushroom.character_name + " está eligiendo objetivo...")
+	update_message(ai_mushroom.character_name + " is choosing a target...")
 	
 	var available_allies = ally_mushrooms.filter(func(m): return m != null and m.is_alive() and m.is_active)
 	
-	if available_allies.size() > 0:
-		var target = available_allies[randi() % available_allies.size()]
-		if target.is_alive():
-			await get_tree().create_timer(1.5).timeout
-			execute_attack(ai_mushroom, target)
-		else:
-			await get_tree().create_timer(1.5).timeout
-			execute_ai_turn(ai_mushroom)
+	if available_allies.is_empty():
+		return
+
+	var strategy = get_ai_strategy_for_mushroom(ai_mushroom)
+	var target = strategy.select_target(ai_mushroom, available_allies)
+	
+	if target and target.is_alive():
+		await get_tree().create_timer(1.5).timeout
+		var action = CombatAction.AttackAction.new(ai_mushroom, target)
+		execute_action(action)
+	else:
+		await get_tree().create_timer(1.5).timeout
+		next_turn()
+
+func get_ai_strategy_for_mushroom(mushroom: Mushroom) -> EnemyAIStrategy:
+	var mushroom_id = mushroom.get_instance_id()
+	if ai_strategies.has(mushroom_id):
+		return ai_strategies[mushroom_id]
+	
+	if ai_strategies.has(mushroom.role):
+		return ai_strategies[mushroom.role]
+	
+	return ai_strategies["default"]
 
 func update_message(text: String):
 	if message_label:
