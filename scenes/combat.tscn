@@ -1,5 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://bl64xhmtfoxb1"]
 
+
 [ext_resource type="Script" uid="uid://bwxbdd6yrysu8" path="res://scripts/combat/combat_scene.gd" id="1_aic3r"]
 [ext_resource type="Script" uid="uid://bo0jyia5qvcqi" path="res://scripts/combat/combat_manager.gd" id="1_qajva"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="4_4l26h"]
@@ -128,6 +129,18 @@ scale = Vector2(0.8, 0.8)
 theme_override_constants/separation = 75
 metadata/_edit_use_anchors_ = true
 
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_p71o4")
+
 [node name="Back" type="Button" parent="."]
 clip_contents = true
 layout_mode = 1
@@ -150,5 +163,6 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_vcae8")
 theme_override_styles/normal = SubResource("StyleBoxTexture_p71o4")
 text = "Back
 "
+metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="Back" to="CombatScene" method="_on_back_pressed"]
