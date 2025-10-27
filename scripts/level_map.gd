@@ -55,8 +55,23 @@ func _on_level_selected(level_number: int):
 func unlock_next_level():
 	max_unlocked_level += 1
 	GameData.selected_level = max_unlocked_level
+	GameData.max_level = max_unlocked_level
 	update_levels()
 	SaveManager.save_game()
+
+func _input(event):
+	# Este script es para pruebas
+	if event.is_action_pressed("ui_accept"):  # Enter
+		unlock_next_level()
+		print("Nivel desbloqueado: ", max_unlocked_level)
+	
+	if event.is_action_pressed("ui_cancel"):  # Escape  
+		GameData.max_level = 1
+		max_unlocked_level = 1
+		update_levels()
+		SaveManager.save_game()
+		
+		print("Progreso reiniciado")
 
 func _on_back_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
