@@ -1,9 +1,9 @@
 [gd_scene load_steps=8 format=3 uid="uid://dnddvmx4ln8m8"]
 
-[ext_resource type="Script" uid="uid://twppfjo5oond" path="res://scripts/combat/mushroom.gd" id="1_0bdi0"]
-[ext_resource type="Texture2D" uid="uid://fdnyccitajr2" path="res://assets/combat/ally-mushroom.png" id="1_b0s10"]
-[ext_resource type="Texture2D" uid="uid://bvvt1nxfkrsct" path="res://assets/combat/mushroom-base.png" id="2_qxrkd"]
-[ext_resource type="Texture2D" uid="uid://c08ccx7648xkj" path="res://assets/Propagation_.png" id="4_6c3h1"]
+[ext_resource type="Script" uid="uid://c5s4lthggeeeo" path="res://scripts/combat/mushroom.gd" id="1_0bdi0"]
+[ext_resource type="Texture2D" uid="uid://6phic7oq7l21" path="res://assets/combat/ally-mushroom.png" id="1_b0s10"]
+[ext_resource type="Texture2D" uid="uid://bwrfiu53a20gv" path="res://assets/combat/mushroom-base.png" id="2_qxrkd"]
+[ext_resource type="Texture2D" uid="uid://bvlixcjmkpo2d" path="res://assets/Propagation_.png" id="4_6c3h1"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0bdi0"]
 radius = 66.0
