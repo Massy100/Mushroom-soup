@@ -11,6 +11,7 @@ enum CombatState {
 var current_state: CombatState = CombatState.SELECTING_ATTACKER
 var ally_mushrooms: Array
 var enemy_mushrooms: Array = []
+var enemy_reserve_mushrooms: Array = []
 var selected_attacker: Mushroom = null
 var current_level_data: LevelData
 var is_replacing_mushroom: bool = false
@@ -71,10 +72,21 @@ func clear_mushrooms():
 	enemy_mushrooms.clear()
 
 func create_enemies_from_config():
-	for enemy_config in current_level_data.enemy_configurations:
+	for i in range(current_level_data.enemy_configurations.size()):
+		var enemy_config = current_level_data.enemy_configurations[i]
 		var mushroom = create_mushroom_from_config(enemy_config, false)
-		if mushroom:
+		if not mushroom:
+			continue
+			
+		if i < 3:
+			enemy_container.add_child(mushroom)
+			mushroom.is_active = true
 			enemy_mushrooms.append(mushroom)
+		else:
+			mushroom.is_active = false
+			mushroom.visible = false
+			enemy_reserve_mushrooms.append(mushroom)
+
 
 func create_default_allies():
 	var default_ally_configs = [
@@ -102,24 +114,21 @@ func create_allies_from_config(ally_configs: Array):
 				reserve_container.add_child(mushroom)
 				mushroom.isReserve()
 
+
 func create_mushroom_from_config(config, is_ally: bool) -> Mushroom:
 	var mushroom_data = MushroomFactory.create_from_config(config, is_ally)
 	var mushroom_scene = preload("res://scenes/mushroom.tscn")
 	var mushroom = mushroom_scene.instantiate() as Mushroom
-	
+
 	mushroom.initialize_from_data(mushroom_data)
-	
-	if not is_ally:
-		enemy_container.add_child(mushroom)
-		
-		# OCP: Asignar estrategia de IA desde la configuración
-		if config.ai_strategy:
-			var strategy_type = config.ai_strategy
-			ai_strategies[mushroom.get_instance_id()] = EnemyAIStrategy.create_strategy(strategy_type)
-	
+
+	if not is_ally and config.ai_strategy:
+		var strategy_type = config.ai_strategy
+		ai_strategies[mushroom.get_instance_id()] = EnemyAIStrategy.create_strategy(strategy_type)
+
 	mushroom.mushroom_clicked.connect(_on_mushroom_clicked)
-	
 	return mushroom
+
 
 func start_combat():
 	turn_manager.initialize(ally_mushrooms, enemy_mushrooms)
@@ -189,6 +198,11 @@ func handle_attack_action(action: CombatAction.AttackAction):
 			if was_replaced:
 				update_message("The replacement mushroom is ready to fight!")
 				await get_tree().create_timer(1.0).timeout
+		else:
+			var replaced = await handle_enemy_replacement(action.target)
+			if replaced:
+				update_message("A new enemy appears!")
+				await get_tree().create_timer(1.0).timeout
 	else:
 		update_message("Attack completed! Damage dealt: " + str(damage_dealt))
 
@@ -221,6 +235,45 @@ func handle_mushroom_replacement(fallen_mushroom: Mushroom) -> bool:
 	fallen_mushroom.queue_free()
 	await get_tree().create_timer(0.5).timeout
 	
+	is_replacing_mushroom = false
+	return true
+
+func handle_enemy_replacement(fallen_enemy: Mushroom) -> bool:
+	if fallen_enemy.is_alive():
+		return false
+
+	if enemy_reserve_mushrooms.is_empty():
+		return false
+
+	is_replacing_mushroom = true
+	var reserve_enemy = enemy_reserve_mushrooms.pop_front()
+	if not reserve_enemy:
+		is_replacing_mushroom = false
+		return false
+
+	update_message(reserve_enemy.character_name + " joins the fight!")
+
+	var insert_index := enemy_container.get_children().find(fallen_enemy)
+	if insert_index == -1:
+		insert_index = enemy_mushrooms.find(fallen_enemy)
+
+	enemy_container.add_child(reserve_enemy)
+	if insert_index != -1:
+		enemy_container.move_child(reserve_enemy, insert_index)
+
+	reserve_enemy.visible = true
+	reserve_enemy.is_active = true
+
+	turn_manager.replace_mushroom(fallen_enemy, reserve_enemy)
+
+	var fallen_index = enemy_mushrooms.find(fallen_enemy)
+	if fallen_index != -1:
+		enemy_mushrooms[fallen_index] = reserve_enemy
+
+	if is_instance_valid(fallen_enemy):
+		fallen_enemy.queue_free()
+
+	await get_tree().create_timer(0.5).timeout
 	is_replacing_mushroom = false
 	return true
 
