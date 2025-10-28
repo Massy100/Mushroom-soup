@@ -41,3 +41,4 @@ func increment_clean() -> void:
 	initial_clean += 20
 	clean_stat.text = "Cleaning: " + str(initial_clean)
 	ControlStats.set_new_clean(initial_clean)
+	

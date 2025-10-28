@@ -12,7 +12,7 @@ var objects_amount: Dictionary = {
 	"sponges": 0
 }
 
-var money: int = 1000
+var money: int
 
 func save_data():
 	SaveManager.save_game()

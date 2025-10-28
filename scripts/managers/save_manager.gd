@@ -71,7 +71,7 @@ func delete_save() -> void:
 		MushroomRegistry.unlocked_mushrooms = [2, 26, 13, 18]
 		MushroomRegistry.custom_names = {}
 		MushroomRegistry.care_stats = {}
-		GameData.money = 0
+		GameData.money = 1000
 		GameData.objects_amount = {
 			"bags": 0,
 			"headphones": 0,

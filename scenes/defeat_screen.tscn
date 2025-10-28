@@ -1,10 +1,11 @@
-[gd_scene load_steps=14 format=3 uid="uid://dqbxodcljxpyu"]
+[gd_scene load_steps=17 format=3 uid="uid://dqbxodcljxpyu"]
 
 [ext_resource type="Script" uid="uid://cwgx042erhqee" path="res://scripts/defeat_screen.gd" id="1_lccwt"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="2_4jxtf"]
 [ext_resource type="Texture2D" uid="uid://b5xs72qxlbrpu" path="res://assets/text-box.png" id="3_4jxtf"]
 [ext_resource type="Texture2D" uid="uid://b0qsfqgvmaep2" path="res://assets/cauldron-texture.png" id="3_16xn5"]
-[ext_resource type="AudioStream" uid="uid://du1gdawqcr0b7" path="res://audio/Sad Fungi.wav" id="5_4jxtf"]
+[ext_resource type="Texture2D" uid="uid://dcbln018n6178" path="res://assets/tight-button.png" id="4_16xn5"]
+[ext_resource type="AudioStream" uid="uid://brshbhvnpxvou" path="res://audio/Sad Fungi.wav" id="5_4jxtf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lccwt"]
 atlas = ExtResource("3_16xn5")
@@ -53,6 +54,14 @@ animations = [{
 texture = ExtResource("3_4jxtf")
 region_rect = Rect2(22, 19, 1032, 279)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ichah"]
+texture = ExtResource("4_16xn5")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hrxrw"]
+texture = ExtResource("4_16xn5")
+region_rect = Rect2(160, 288, 704, 416)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7vu46"]
 texture = ExtResource("2_4jxtf")
 region_rect = Rect2(160, 288, 704, 416)
@@ -96,6 +105,8 @@ offset_top = 1050.0
 offset_right = 556.0
 offset_bottom = 1186.0
 theme_override_font_sizes/font_size = 60
+theme_override_styles/hover = SubResource("StyleBoxTexture_ichah")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_hrxrw")
 theme_override_styles/normal = SubResource("StyleBoxTexture_7vu46")
 text = "continue"
 

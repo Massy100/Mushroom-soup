@@ -1,9 +1,9 @@
 extends Node
 
-var actual_health: int = 0
-var actual_happiness: int = 0
-var actual_rest: int = 0
-var actual_clean: int = 0
+var actual_health: int
+var actual_happiness: int
+var actual_rest: int = 100
+var actual_clean: int
 
 func set_new_health(health: int):
 	actual_health = health
@@ -32,5 +32,5 @@ func save_stats() -> Dictionary:
 func reset_stats():
 	actual_health = 0
 	actual_happiness = 0
-	actual_rest = 0
+	actual_rest = 100
 	actual_clean = 0
