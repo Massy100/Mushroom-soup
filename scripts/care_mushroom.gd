@@ -56,9 +56,7 @@ func change_name():
 	change_visible()
 
 func _on_back_pressed() -> void:
-	print(MushroomRegistry.care_stats)
-	ControlStats.add_stats(str(mushroom_select.index))
-	print(MushroomRegistry.care_stats)
+	ControlStats.set_stats(str(mushroom_select.index), mushroom_select.added_stats)
 	SaveManager.save_game()
 	Input.set_custom_mouse_cursor(null)
 	get_tree().change_scene_to_file("res://scenes/gallery-mushroom.tscn")

@@ -40,4 +40,4 @@ func decrease_pots() -> void:
 func increment_rest() -> void:
 	initial_rest += 20
 	rest_stat.text = "Rest: " + str(initial_rest)
-	ControlStats.set_new_rest(initial_rest)
+	ControlStats.set_new_rest(20)

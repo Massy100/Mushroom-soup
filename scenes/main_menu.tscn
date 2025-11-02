@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cfl23l1n8yfg5" path="res://scripts/clouds.gd" id="1_bqqt6"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="1_l6cm7"]
 [ext_resource type="Script" uid="uid://3twjc2odjj3s" path="res://scripts/main_menu.gd" id="1_wu84c"]
-[ext_resource type="Texture2D" uid="uid://thryy1jas3xv" path="res://assets/cloud-texture.png" id="2_wu84c"]
+[ext_resource type="Texture2D" uid="uid://dmnavdputd3k6" path="res://assets/cloud-texture.png" id="2_wu84c"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l6cm7"]
 texture = ExtResource("1_l6cm7")

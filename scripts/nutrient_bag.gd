@@ -40,5 +40,5 @@ func decrease_bags() -> void:
 func increment_health() -> void:
 	initial_health += 20
 	health_stat.text = "Health: " + str(initial_health)
-	ControlStats.set_new_health(initial_health)
+	ControlStats.set_new_health(20)
 	

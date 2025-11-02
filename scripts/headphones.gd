@@ -40,4 +40,4 @@ func decrease_headphones() -> void:
 func increment_happiness() -> void:
 	initial_happiness += 20
 	happiness_stat.text = "Happiness: " + str(initial_happiness)
-	ControlStats.set_new_happiness(initial_happiness)
+	ControlStats.set_new_happiness(20)
