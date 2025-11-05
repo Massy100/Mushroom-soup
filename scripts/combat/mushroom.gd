@@ -47,6 +47,8 @@ func _ready():
 	
 	setup_sprite_mushroom()
 	setup_sprite_type()
+	if weapon_sprite and not role.is_empty():
+		setup_weapon(role)
 	
 func initialize_from_data(data: MushroomData) -> void:
 	character_name = data.mushroom_name
@@ -73,6 +75,7 @@ func initialize_from_data(data: MushroomData) -> void:
 		original_position = sprite.position
 	
 	setup_sprite_from_data(data)
+	setup_weapon(role)
 
 func setup_sprite_from_data(data: MushroomData):
 	if not sprite:
@@ -86,6 +89,17 @@ func setup_sprite_from_data(data: MushroomData):
 	
 	if not sprite_path.is_empty() and ResourceLoader.exists(sprite_path):
 		sprite.texture = load(sprite_path)
+
+
+func setup_weapon(role: String):
+	if not weapon_sprite or not is_instance_valid(weapon_sprite):
+		push_warning("weapon_sprite no está disponible")
+		return
+	var sprite_path = MushroomFactory.get_weapon_sprite_path(
+		MushroomFactory.string_to_role(role)
+	)
+	if not sprite_path.is_empty() and ResourceLoader.exists(sprite_path):
+		weapon_sprite.texture = load(sprite_path)
 
 func setup_sprite_mushroom():
 	if sprite:
@@ -103,6 +117,7 @@ func setup_sprite_type():
 		)
 		if not sprite_path.is_empty() and ResourceLoader.exists(sprite_path):
 			type_node.texture = load(sprite_path)
+
 
 func set_as_current_attacker(is_current: bool):
 	if sprite:
