@@ -312,15 +312,16 @@ func check_combat_end():
 func handle_defeat():
 	update_message("You have been defeated!")
 	var enemies_alive_list = enemy_mushrooms.filter(func(m): return m.is_alive())
-	animator.animate_victory(enemies_alive_list)
-	await get_tree().create_timer(3)
+	
+	await animator.animate_victory(enemies_alive_list)
+	
 	get_tree().change_scene_to_file("res://scenes/defeat_screen.tscn")
 
 func handle_victory():
 	var allies_alive_list = ally_mushrooms.filter(func(m): return m.is_alive())
 	update_message("Victory! You have defeated all enemies!")
-	animator.animate_victory(allies_alive_list)
-	await get_tree().create_timer(4)
+	
+	await animator.animate_victory(allies_alive_list)
 	
 	if current_level_data.level_number == GameData.max_level:
 		GameData.money += current_level_data.coins_reward
@@ -331,7 +332,8 @@ func handle_victory():
 			return
 	
 	get_tree().change_scene_to_file("res://scenes/victory_screen.tscn")
-
+	
+	
 func highlight_current_attacker(current_attacker: Mushroom):
 	for mushroom in ally_mushrooms + enemy_mushrooms:
 		mushroom.set_as_current_attacker(false)

@@ -21,6 +21,8 @@ class_name Mushroom
 @onready var name_label: Label = $NameLabel
 @onready var collision_area: Area2D = $CollisionArea2D
 @onready var base: TextureRect = $Base
+@onready var weapon_sprite: Sprite2D = $mushroom/WeaponSprite
+
 
 var original_scale: Vector2
 var original_position: Vector2
@@ -39,11 +41,13 @@ func _ready():
 	if sprite:
 		original_scale = sprite.scale
 		original_position = sprite.position
+		
+	if weapon_sprite:
+		weapon_sprite.visible = false
 	
 	setup_sprite_mushroom()
 	setup_sprite_type()
 	
-# NUEVO: Inicializar desde MushroomData
 func initialize_from_data(data: MushroomData) -> void:
 	character_name = data.mushroom_name
 	affiliation = data.get_affiliation_string()
@@ -145,6 +149,15 @@ func take_damage(damage_amount: int):
 	
 	if current_hp <= 0:
 		die()
+
+func show_weapon(show: bool):
+	if weapon_sprite:
+		weapon_sprite.visible = show
+
+func reset_weapon_position():
+	if weapon_sprite:
+		weapon_sprite.rotation = 0
+		weapon_sprite.position = Vector2.ZERO
 
 func heal(amount: int):
 	current_hp = min(max_hp, current_hp + amount)

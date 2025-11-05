@@ -6,25 +6,41 @@ signal animation_completed
 func animate_attack(attacker: Mushroom, target: Mushroom) -> void:
 	if attacker.jump_tween:
 		attacker.jump_tween.kill()
-	
+		
 	var attacker_sprite: Sprite2D = attacker.sprite
 	var target_sprite: Sprite2D = target.sprite
-	var tween = create_tween()
+	var weapon_sprite: Sprite2D = attacker.weapon_sprite
 	
+	attacker_sprite.z_index = 1
+	var tween = create_tween()
 	var original_pos = attacker_sprite.global_position
 	
 	var offset = Vector2(80, 0)
-	if attacker_sprite.global_position.x > target_sprite.global_position.x:
-		offset.x = -80
 	
 	var target_pos = target_sprite.global_position + offset
 	
-	tween.tween_property(attacker_sprite, "global_position", target_pos, 0.8)
+	if weapon_sprite:
+		attacker.show_weapon(true)
+	
+	tween.tween_property(attacker_sprite, "global_position", target_pos, 0.5)
+	
+	if weapon_sprite:
+		tween.tween_property(weapon_sprite, "rotation", deg_to_rad(-30), 0.3)
+	
 	tween.tween_callback(_flash_target.bind(target))
-	tween.tween_interval(1)
-	tween.tween_property(attacker_sprite, "global_position", original_pos, 0.8)
+	tween.tween_interval(0.7)
+	
+	if weapon_sprite:
+		tween.tween_property(weapon_sprite, "rotation", deg_to_rad(45), 0.2)
+	
+	tween.tween_property(attacker_sprite, "global_position", original_pos, 0.5)
+	
+	if weapon_sprite:
+		tween.tween_callback(func(): attacker.show_weapon(false))
 	
 	await tween.finished
+	attacker_sprite.z_index = 0
+	
 	animation_completed.emit()
 
 func animate_replacement(reserve_mushroom: Mushroom, fallen_mushroom: Mushroom, reserve_container: Control, ally_container: Control) -> void:
@@ -59,6 +75,9 @@ func animate_victory(winners: Array) -> void:
 		if mushroom.is_alive():
 			mushroom.start_jump_animation()
 			mushroom.sprite.scale = mushroom.original_scale
+	
+	await get_tree().create_timer(3.0).timeout
+	animation_completed.emit()
 
 func _flash_target(target: Mushroom):
 	var flash_tween = create_tween()
