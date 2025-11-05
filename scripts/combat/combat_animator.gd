@@ -19,13 +19,13 @@ func animate_attack(attacker: Mushroom, target: Mushroom) -> void:
 	
 	var target_pos = target_sprite.global_position + offset
 	
-	if weapon_sprite:
+	if weapon_sprite and attacker.role != "tank":
 		attacker.show_weapon(true)
 	
 	tween.tween_property(attacker_sprite, "global_position", target_pos, 0.5)
 	
 	if weapon_sprite:
-		tween.tween_property(weapon_sprite, "rotation", deg_to_rad(-30), 0.3)
+		tween.tween_property(weapon_sprite, "rotation", deg_to_rad(-30), 0.15)
 	
 	tween.tween_callback(_flash_target.bind(target))
 	tween.tween_interval(0.7)

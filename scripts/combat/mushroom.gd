@@ -80,15 +80,12 @@ func initialize_from_data(data: MushroomData) -> void:
 func setup_sprite_from_data(data: MushroomData):
 	if not sprite:
 		return
-	
-	var sprite_path = ""
-	if is_ally:
-		sprite_path = data.base_sprite_path
-	else:
-		sprite_path = "res://assets/combat/enemy-mushroom-1.png"
+	var sprite_path = data.base_sprite_path
 	
 	if not sprite_path.is_empty() and ResourceLoader.exists(sprite_path):
 		sprite.texture = load(sprite_path)
+		if not is_ally:
+			sprite.modulate = Color(0.8, 0.5, 1.0)  # Tinte morado
 
 
 func setup_weapon(role: String):
@@ -102,13 +99,13 @@ func setup_weapon(role: String):
 		weapon_sprite.texture = load(sprite_path)
 
 func setup_sprite_mushroom():
-	if sprite:
-		if is_ally:
-			var sprite_path = MushroomFactory.get_base_sprite_path_from_strings(role, affiliation)
-			if not sprite_path.is_empty() and ResourceLoader.exists(sprite_path):
-				sprite.texture = load(sprite_path)
-		else:
-			sprite.texture = load("res://assets/combat/enemy-mushroom-1.png")
+	if not sprite:
+		return
+	var sprite_path = MushroomFactory.get_base_sprite_path_from_strings(role, affiliation)
+	if not sprite_path.is_empty() and ResourceLoader.exists(sprite_path):
+		sprite.texture = load(sprite_path)
+		if not is_ally:
+			sprite.modulate = Color(0.8, 0.5, 1.0)
 
 func setup_sprite_type():
 	if type_node:
@@ -141,9 +138,6 @@ func start_jump_animation():
 func set_as_available_target(is_available: bool):
 	if not is_alive():
 		return
-	
-	if is_available:
-		modulate = Color(1.2, 1.2, 1.2)
 
 func get_art() -> Array:
 	return [affiliation, role, type]
