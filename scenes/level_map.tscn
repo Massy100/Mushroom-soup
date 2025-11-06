@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://tyouskvq2iro"]
 
 [ext_resource type="Script" uid="uid://1py4pkof7d83" path="res://scripts/level_map.gd" id="1_uex8f"]
-[ext_resource type="Texture2D" uid="uid://boie0p6lbld1k" path="res://images/level_path_large.jpg" id="2_26e65"]
+[ext_resource type="Texture2D" uid="uid://cykvvp04i57hk" path="res://images/level_path_large.jpg" id="2_26e65"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="3_26e65"]
 [ext_resource type="PackedScene" uid="uid://bdu47gyecmom6" path="res://scenes/level_button.tscn" id="3_e7mj4"]
 
@@ -31,6 +31,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 2
 script = ExtResource("1_uex8f")
 metadata/_edit_use_anchors_ = true
 
@@ -41,6 +42,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0.09876, 0.437368, 0.284811, 1)
 
 [node name="VScrollBar" type="ScrollContainer" parent="."]
@@ -52,6 +54,7 @@ offset_top = 269.0
 offset_bottom = -335.0
 grow_horizontal = 2
 follow_focus = true
+horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 metadata/_edit_use_anchors_ = true
 
@@ -61,6 +64,7 @@ custom_minimum_size = Vector2(0, 3500)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 10
+mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="VScrollBar/LevelContainer"]
 layout_mode = 1

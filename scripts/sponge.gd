@@ -8,6 +8,7 @@ var click_object = false
 var mushroom_select: Dictionary = GameData.mushrooms_selected[0]
 var initial_clean: int = mushroom_select.added_stats.added_def
 var initial_sponges: int = GameData.objects_amount.sponges
+var added: int = 0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -20,11 +21,9 @@ func _process(_delta: float) -> void:
 	else:
 		global_position = Vector2(120, 1010)
 
-func _on_spongearea_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
-	if Input.is_action_just_pressed("left_click"):
-		click_object = true
-	if Input.is_action_just_released("left_click"):
-		click_object = false
+func _on_spongearea_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event is InputEventScreenTouch:
+		click_object = event.pressed
 
 func _on_spongearea_area_entered(_area: Area2D) -> void:
 	click_object = false
@@ -38,7 +37,7 @@ func decrease_sponges() -> void:
 		increment_clean()
 
 func increment_clean() -> void:
-	initial_clean += 20
-	clean_stat.text = "Cleaning: " + str(initial_clean)
-	ControlStats.set_new_clean(20)
+	added += 20
+	clean_stat.text = "Cleaning: " + str(initial_clean + added)
+	ControlStats.set_new_clean(added)
 	

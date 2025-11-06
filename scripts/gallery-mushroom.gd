@@ -1,7 +1,9 @@
 extends Control
 
 @onready var background = $background
-@onready var choose_button = $choose
+@onready var choose_label = $choose
+
+var choose_message = "Choose your mushroom"
 
 var mushroom: Node
 var loading_scene: LoadingScreen
@@ -16,6 +18,7 @@ var mushroom_slots_select: Array = []
 
 var color_normal = Color(1.0, 0.85, 0.0)
 var color_selected = Color(0.0, 0.0, 1.0)
+var color_unactivate = Color(255, 0.0, 0.0) 
 
 func _ready():
 	create_grid()
@@ -190,15 +193,33 @@ func _on_mushroom_clicked(index: int, role: String, affiliation: String, type: S
 			"stats": stats,
 			"added_stats": added_stats
 		}
-		is_select(mushroom_data)
+		can_fight(mushroom_data, added_stats.energy)
+		
 	else:
-		print("Hongo bloqueado - Índice: ", index)
+		show_message("mushroom locked")
+
+func can_fight(mushroom_data, energy: int):
+	if energy == 0:
+		show_message("mushroom need rest")
+		set_unvalid(mushroom_data)
+	else:
+		is_select(mushroom_data)
+
+func set_unvalid(data: Dictionary):
+	set_border_color(data.index, color_unactivate)
+	await get_tree().create_timer(1.5).timeout
+	set_border_color(data.index, color_normal)
 
 func is_select(data: Dictionary):
 	var select = remove_mushroom(data)
 	if !select:
 		add_mushroom(data)
 
+func show_message(message: String):
+		choose_label.text = message
+		await get_tree().create_timer(1.5).timeout
+		choose_label.text = choose_message
+		
 func add_mushroom(data: Dictionary):
 	if mushroom_slots_select.size() < max_amount_mushrooms:
 		mushroom_slots_select.append(data)

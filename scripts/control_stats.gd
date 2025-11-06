@@ -18,9 +18,7 @@ func set_new_clean(clean: int):
 	actual_clean = clean
 
 func set_stats(index: String, mushroom_stats: Dictionary):
-	print(actual_rest)
 	set_new_stats(mushroom_stats)
-	print(actual_rest)
 	var stats = create_stats()
 	MushroomRegistry.set_care_stats(int(index), stats)
 	reset_actual_stats()

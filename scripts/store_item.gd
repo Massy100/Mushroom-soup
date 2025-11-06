@@ -22,8 +22,8 @@ func setup_sprite():
 	if ResourceLoader.exists(data.sprite_path):
 		item_sprite.texture = load(data.sprite_path)
 
-func _on_itemarea_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
-	if Input.is_action_just_pressed("left_click"):
+func _on_itemarea_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event is InputEventScreenTouch:
 		StoreManager.item_selected = create_item_data()
 		get_tree().change_scene_to_file("res://scenes/buy_panel.tscn")
 
