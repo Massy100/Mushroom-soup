@@ -25,6 +25,18 @@ func save_game() -> void:
 
 func load_game() -> void:
 	if not FileAccess.file_exists(SAVE_PATH):
+		MushroomRegistry.unlocked_mushrooms = [2]
+		MushroomRegistry.custom_names = {}
+		MushroomRegistry.care_stats = {}
+		GameData.money = 200
+		GameData.objects_amount = {
+			"bags": 0,
+			"headphones": 0,
+			"pots": 0,
+			"sponges": 0
+		}
+		GameData.selected_level = 1
+		GameData.max_level = 1
 		print("No se encontró archivo de guardado, usando valores por defecto")
 		return
 	
@@ -68,10 +80,10 @@ func delete_save() -> void:
 		print("Guardado eliminado")
 		
 		# Restaurar valores por defecto
-		MushroomRegistry.unlocked_mushrooms = [2, 26, 13, 18]
+		MushroomRegistry.unlocked_mushrooms = [2]
 		MushroomRegistry.custom_names = {}
 		MushroomRegistry.care_stats = {}
-		GameData.money = 0
+		GameData.money = 200
 		GameData.objects_amount = {
 			"bags": 0,
 			"headphones": 0,

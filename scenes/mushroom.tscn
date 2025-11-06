@@ -64,9 +64,9 @@ scale = Vector2(0.166098, 0.152597)
 texture = ExtResource("1_b0s10")
 
 [node name="WeaponSprite" type="Sprite2D" parent="mushroom"]
-position = Vector2(-246.842, 209.703)
+position = Vector2(-216.74, 216.256)
 rotation = 0.416568
-scale = Vector2(1.74226, 1.67775)
+scale = Vector2(1.76368, 1.65734)
 texture = ExtResource("5_f4pa7")
 offset = Vector2(-100, -100)
 

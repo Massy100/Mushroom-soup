@@ -47,6 +47,7 @@ func setup_ai_strategies():
 
 func initialize_combat(level_number: int, ally_configs: Array = []) -> bool:
 	current_level_data = LevelManager.get_level_config(level_number)
+	print(level_number)
 	
 	if not current_level_data:
 		print("Error: No se pudo cargar la configuración del nivel ", level_number)
@@ -75,6 +76,7 @@ func create_enemies_from_config():
 	for i in range(current_level_data.enemy_configurations.size()):
 		var enemy_config = current_level_data.enemy_configurations[i]
 		var mushroom = create_mushroom_from_config(enemy_config, false)
+		
 		if not mushroom:
 			continue
 			

@@ -200,7 +200,7 @@ func is_select(data: Dictionary):
 		add_mushroom(data)
 
 func add_mushroom(data: Dictionary):
-	if mushroom_slots_select.size() < max_amount_mushrooms:
+	if mushroom_slots_select.size() < GameData.max_amount_mushrooms:
 		mushroom_slots_select.append(data)
 		set_border_color(data.index, color_selected)
 

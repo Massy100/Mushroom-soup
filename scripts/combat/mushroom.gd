@@ -85,7 +85,7 @@ func setup_sprite_from_data(data: MushroomData):
 	if not sprite_path.is_empty() and ResourceLoader.exists(sprite_path):
 		sprite.texture = load(sprite_path)
 		if not is_ally:
-			sprite.modulate = Color(0.8, 0.5, 1.0)  # Tinte morado
+			sprite.modulate = Color(0.8, 0.5, 1.0)
 
 
 func setup_weapon(role: String):
@@ -97,7 +97,10 @@ func setup_weapon(role: String):
 	)
 	if not sprite_path.is_empty() and ResourceLoader.exists(sprite_path):
 		weapon_sprite.texture = load(sprite_path)
-
+		if role == 'tank':
+			weapon_sprite.scale *= Vector2(0.9, 0.9)
+			weapon_sprite.global_position += Vector2(-15, 20)
+		
 func setup_sprite_mushroom():
 	if not sprite:
 		return
@@ -114,7 +117,6 @@ func setup_sprite_type():
 		)
 		if not sprite_path.is_empty() and ResourceLoader.exists(sprite_path):
 			type_node.texture = load(sprite_path)
-
 
 func set_as_current_attacker(is_current: bool):
 	if sprite:
@@ -200,6 +202,8 @@ func isReserve():
 	is_active = false
 	if sprite:
 		sprite.scale = original_scale * 0.8
+	if base:
+		base.texture = load("res://assets/combat/reserve-base.png")
 
 func _on_collision_area_2d_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:

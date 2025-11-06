@@ -19,22 +19,29 @@ func animate_attack(attacker: Mushroom, target: Mushroom) -> void:
 	
 	var target_pos = target_sprite.global_position + offset
 	
-	if weapon_sprite and attacker.role != "tank":
+	# El arma se muestra
+	if weapon_sprite:
 		attacker.show_weapon(true)
 	
-	tween.tween_property(attacker_sprite, "global_position", target_pos, 0.5)
+	# El hongo atacante se dirige hacia el enemigo
+	tween.tween_property(attacker_sprite, "global_position", target_pos, 0.4) 
 	
+	# El arma se dirige hacia abajo
 	if weapon_sprite:
 		tween.tween_property(weapon_sprite, "rotation", deg_to_rad(-30), 0.15)
 	
+	# El hongo atacado tiene la animación de recibir daño (flash)
 	tween.tween_callback(_flash_target.bind(target))
 	tween.tween_interval(0.7)
 	
+	# El arma regresa a su posición
 	if weapon_sprite:
 		tween.tween_property(weapon_sprite, "rotation", deg_to_rad(45), 0.2)
 	
-	tween.tween_property(attacker_sprite, "global_position", original_pos, 0.5)
+	# El hongo atacante regresa a su posición original
+	tween.tween_property(attacker_sprite, "global_position", original_pos, 0.4)
 	
+	# Se oculta el arma del atacante
 	if weapon_sprite:
 		tween.tween_callback(func(): attacker.show_weapon(false))
 	

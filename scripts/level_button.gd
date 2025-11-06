@@ -9,12 +9,15 @@ var is_unlocked: bool = false
 @onready var level_label = $LevelLabel
 @onready var level_lock = $LockIcon
 @onready var level_check = $CheckIcon
+@onready var level_coins = $Spores
+@onready var spore_icon = $SporeIcon
 
 func _ready():
 	# Se muestra el número asignado en el botón
 	if level_label:
 		level_label.text = str(level_number)
-	
+	if level_coins:
+		level_coins.text = str(LevelManager.level_configurations[level_number].coins_reward)
 
 func set_unlocked(unlocked: bool):
 	is_unlocked = unlocked
@@ -35,6 +38,9 @@ func set_unlocked(unlocked: bool):
 
 func set_check():
 	level_check.visible = true
+	level_coins.visible = false
+	spore_icon.visible = false
+	
 	
 
 func _on_pressed():
