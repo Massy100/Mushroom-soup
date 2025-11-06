@@ -1,6 +1,6 @@
 extends Node
 
-var unlocked_mushrooms: Array = [2, 26, 13, 18]
+var unlocked_mushrooms: Array = [2]
 var custom_names: Dictionary = {}
 var care_stats: Dictionary = {}
 

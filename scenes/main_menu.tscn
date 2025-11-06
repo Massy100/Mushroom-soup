@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://fqmqiaij7la1"]
+[gd_scene load_steps=8 format=3 uid="uid://fqmqiaij7la1"]
 
 [ext_resource type="Script" uid="uid://cfl23l1n8yfg5" path="res://scripts/clouds.gd" id="1_bqqt6"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="1_l6cm7"]
 [ext_resource type="Script" uid="uid://3twjc2odjj3s" path="res://scripts/main_menu.gd" id="1_wu84c"]
-[ext_resource type="Texture2D" uid="uid://dmnavdputd3k6" path="res://assets/cloud-texture.png" id="2_wu84c"]
+[ext_resource type="Texture2D" uid="uid://thryy1jas3xv" path="res://assets/cloud-texture.png" id="2_wu84c"]
+[ext_resource type="Texture2D" uid="uid://87f0y81pgf4r" path="res://assets/SPORE.png" id="5_8ln24"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l6cm7"]
 texture = ExtResource("1_l6cm7")
@@ -142,6 +143,24 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_ekxnf")
 theme_override_styles/normal = SubResource("StyleBoxTexture_l6cm7")
 text = "Quit
 "
+
+[node name="Spore" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 10.0
+offset_right = 96.0
+offset_bottom = 91.0
+texture = ExtResource("5_8ln24")
+expand_mode = 1
+
+[node name="SporeAmount" type="Label" parent="."]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 21.0
+offset_right = 205.0
+offset_bottom = 84.0
+theme_override_font_sizes/font_size = 45
+text = "50"
 
 [connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="VBoxContainer/Care" to="." method="_on_care_pressed"]

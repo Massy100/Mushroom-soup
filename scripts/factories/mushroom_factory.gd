@@ -98,6 +98,13 @@ const TYPE_SPRITE_PATHS = {
 	MushroomData.Type.HALLUCINOGEN: "res://assets/Hallucinogen.png",
 }
 
+# Rutas de sprites de armas según rol
+const WEAPON_SPRITE_PATHS = {
+	MushroomData.Role.DPS: "res://assets/combat/dps-item.png",
+	MushroomData.Role.HEALER: "res://assets/combat/healer-item.png",
+	MushroomData.Role.TANK: "res://assets/combat/tank-item.png",
+}
+
 # Crear hongo desde configuración del combate
 static func create_from_config(config, is_ally: bool = true) -> MushroomData:
 	var role = string_to_role(config.role)
@@ -132,6 +139,7 @@ static func create_mushroom_data(
 	data.base_sprite_path = get_base_sprite_path(role, affiliation)
 	data.affiliation_sprite_path = get_affiliation_sprite_path(affiliation)
 	data.type_sprite_path = get_type_sprite_path(type)
+	data.weapon_sprite_path = get_weapon_sprite_path(role)
 	
 	calculate_stats(data)
 	
@@ -190,6 +198,9 @@ static func get_type_sprite_path(type: MushroomData.Type) -> String:
 	
 static func get_animation_name(rol: MushroomData.Role, affiliation: MushroomData.Affiliation):
 	return BASE_ANIMATION_NAMES.get([rol, affiliation], "")
+
+static func get_weapon_sprite_path(role: MushroomData.Role) -> String:
+	return WEAPON_SPRITE_PATHS.get(role, "")
 
 static func get_base_sprite_path_from_strings(role: String, affiliation: String) -> String:
 	var role_enum = string_to_role(role)

@@ -44,9 +44,8 @@ func _on_level_selected(level_number: int):
 		if LevelManager.level_exists(level_number):
 			GameData.selected_level = level_number
 			GameData.last_scene_name = "level_map"
-			gallery_scene = load("res://scenes/gallery-mushroom.tscn").instantiate()
-			gallery_scene.max_amount_mushrooms = 4
-			get_tree().root.add_child(gallery_scene)
+			GameData.max_amount_mushrooms = 4
+			get_tree().change_scene_to_file("res://scenes/gallery-mushroom.tscn")
 		else:
 			print("Error: Configuración del nivel ", level_number, " no encontrada")
 	else:
