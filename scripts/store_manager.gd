@@ -4,7 +4,7 @@ var items_types: Array = ["mushroom", "bags", "headphones", "pots", "sponges"]
 var item_selected: Dictionary
 
 var items_stock: Dictionary = {
-	"mushroom": 24,
+	"mushroom": 5,
 	"bags": 10,
 	"headphones": 10,
 	"pots": 10,
@@ -20,8 +20,8 @@ var items_sprites: Dictionary = {
 }
 
 var items_price: Dictionary = {
-	"mushroom": 100,
-	"bags": 200,
+	"mushroom": 500,
+	"bags": 125,
 	"headphones": 150,
 	"pots": 100,
 	"sponges": 250
