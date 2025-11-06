@@ -199,7 +199,7 @@ func _on_mushroom_clicked(index: int, role: String, affiliation: String, type: S
 		show_message("mushroom locked")
 
 func can_fight(mushroom_data, energy: int):
-	if energy == 0:
+	if energy == 0 && last_scene_name == "level_map":
 		show_message("mushroom need rest")
 		set_unvalid(mushroom_data)
 	else:
