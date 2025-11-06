@@ -2,7 +2,7 @@ extends Node
 
 var last_scene_name: String
 var selected_level: int = 1
-var max_level: int
+var max_level: int = 1
 var mushrooms_selected: Array = []
 var max_amount_mushrooms: int
 
@@ -13,7 +13,7 @@ var objects_amount: Dictionary = {
 	"sponges": 0
 }
 
-var money: int = 1000
+var money: int = 10000
 
 func save_data():
 	SaveManager.save_game()

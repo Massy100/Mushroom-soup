@@ -71,4 +71,3 @@ func update_stock(type: String, amount: int):
 
 func spent_money(price: int):
 	GameData.money -= price
-	SaveManager.save_game()

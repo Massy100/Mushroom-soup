@@ -8,6 +8,7 @@ var click_object = false
 var mushroom_select: Dictionary = GameData.mushrooms_selected[0]
 var initial_health: int = mushroom_select.added_stats.added_hp
 var initial_bags: int = GameData.objects_amount.bags
+var added: int = 0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -20,11 +21,9 @@ func _process(_delta: float) -> void:
 	else:
 		global_position = Vector2(120, 450)
 
-func _on_nutrientbagarea_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
-	if Input.is_action_just_pressed("left_click"):
-		click_object = true
-	if Input.is_action_just_released("left_click"):
-		click_object = false
+func _on_nutrientbagarea_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event is InputEventScreenTouch:
+		click_object = event.pressed
 
 func _on_nutrientbagarea_area_entered(_area: Area2D) -> void:
 	click_object = false
@@ -38,7 +37,7 @@ func decrease_bags() -> void:
 		increment_health()
 
 func increment_health() -> void:
-	initial_health += 20
-	health_stat.text = "Health: " + str(initial_health)
-	ControlStats.set_new_health(initial_health)
+	added += 20
+	health_stat.text = "Health: " + str(initial_health + added)
+	ControlStats.set_new_health(added)
 	

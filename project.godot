@@ -18,18 +18,19 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameData="*res://scripts/combat/game_data.gd"
+SaveManager="*res://scripts/managers/save_manager.gd"
+MushroomRegistry="*res://scripts/managers/mushroom_registry.gd"
 ControlStats="*res://scripts/control_stats.gd"
+CombatStats="*res://scripts/data/combat_stats.gd"
 LevelManager="*res://scripts/combat/level_config_manager.gd"
 StoreManager="*res://scripts/store_manager.gd"
-CombatStats="*res://scripts/data/combat_stats.gd"
-MushroomRegistry="*res://scripts/managers/mushroom_registry.gd"
-SaveManager="*res://scripts/managers/save_manager.gd"
 
 [display]
 
 window/size/viewport_width=720
 window/size/viewport_height=1280
-window/stretch/mode="canvas_items"
+window/stretch/mode="viewport"
+window/handheld/orientation=1
 
 [input]
 

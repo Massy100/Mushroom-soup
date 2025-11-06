@@ -13,20 +13,28 @@ func setup_sprite():
 	if ResourceLoader.exists(item_selected.item_texture):
 		buy_item.texture = load(item_selected.item_texture)
 
+func setup_warning(message: String):
+	if not warning.visible:
+		warning.text = message
+		warning.visible = true
+
 func _on_confirm_pressed() -> void:
 	if GameData.money < item_selected.price:
-		if not warning.visible:
-			warning.visible = true
-	else:
-		StoreManager.spent_money(item_selected.price)
-		StoreManager.decrement_stock(item_selected.type)
+		setup_warning("No spores...")
 		
-		if item_selected.type == "mushroom":
-			get_tree().change_scene_to_file("res://scenes/obtain_mushroom_scene.tscn")
-		elif item_selected.type in types:
-			GameData.increment_amount(item_selected.type)
-			SaveManager.save_game()
-			get_tree().change_scene_to_file("res://scenes/store.tscn")
+	else:
+		if StoreManager.items_stock[item_selected.type] > 0:
+			StoreManager.spent_money(item_selected.price)
+			StoreManager.decrement_stock(item_selected.type)
+			
+			if item_selected.type == "mushroom":
+				get_tree().change_scene_to_file("res://scenes/obtain_mushroom_scene.tscn")
+			elif item_selected.type in types:
+				GameData.increment_amount(item_selected.type)
+				SaveManager.save_game()
+				get_tree().change_scene_to_file("res://scenes/store.tscn")
+		else:
+			setup_warning("There is no amount")
 
 func _on_cancel_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/store.tscn")
