@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="2_4jxtf"]
 [ext_resource type="Texture2D" uid="uid://b5xs72qxlbrpu" path="res://assets/text-box.png" id="3_4jxtf"]
 [ext_resource type="Texture2D" uid="uid://b0qsfqgvmaep2" path="res://assets/cauldron-texture.png" id="3_16xn5"]
-[ext_resource type="AudioStream" uid="uid://du1gdawqcr0b7" path="res://audio/Sad Fungi.wav" id="5_4jxtf"]
+[ext_resource type="AudioStream" uid="uid://cmuihbo7gpasr" path="res://audio/Sad Fungi.wav" id="5_4jxtf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lccwt"]
 atlas = ExtResource("3_16xn5")
@@ -97,7 +97,7 @@ offset_right = 556.0
 offset_bottom = 1186.0
 theme_override_font_sizes/font_size = 60
 theme_override_styles/normal = SubResource("StyleBoxTexture_7vu46")
-text = "continue"
+text = "Continue"
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("5_4jxtf")

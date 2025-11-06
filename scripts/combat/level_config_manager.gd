@@ -1,5 +1,3 @@
-# level_config_manager_updated.gd
-# Actualizado con estrategias de IA específicas por enemigo
 extends Node
 
 static var instance: Node
@@ -20,7 +18,7 @@ func setup_level_configurations():
 			CombatStats.ROLE_BASE_STATS["healer"], "random")
 	]
 	var level_1 = LevelData.new(1, "First Combat", level_1_enemies)
-	level_1.coins_reward = 200
+	level_1.coins_reward = 125
 	level_1.unlock_new_mushroom = true
 	level_configurations[1] = level_1
 	
@@ -33,6 +31,8 @@ func setup_level_configurations():
 			CombatStats.ROLE_BASE_STATS["dps"], "weakest")  # Ataca al más débil
 	]
 	var level_2 = LevelData.new(2, "Dangerous Duo", level_2_enemies)
+	level_2.coins_reward = 150
+
 	level_2.unlock_new_mushroom = true
 	level_configurations[2] = level_2
 	
@@ -48,6 +48,7 @@ func setup_level_configurations():
 	]
 	var level_3 = LevelData.new(3, "Mystic Grove", level_3_enemies)
 	level_3.unlock_new_mushroom = true
+	level_3.coins_reward = 175
 	level_configurations[3] = level_3
 
 	
@@ -64,12 +65,15 @@ func setup_level_configurations():
 			CombatStats.ROLE_BASE_STATS["healer"], "random")
 	]
 	var level_4 = LevelData.new(4, "Chaotic Bloom", level_4_enemies)
+	level_4.coins_reward = 200
 	level_4.unlock_new_mushroom = true
 	level_configurations[4] = level_4
 # ---------------------------------- Level 5 ----------------------------------
 	var level_5_enemies = [
+		create_enemy_config("Rey Levadura", "yeast", "tank", "spread", 
+			CombatStats.ROLE_BASE_STATS["tank"], "tactical"),  # Boss con mejor IA
 		create_enemy_config("Venom Mold", "mold", "dps", "poison", 
-			CombatStats.ROLE_BASE_STATS["dps"], "random"),
+			CombatStats.ROLE_BASE_STATS["dps"], "healer"),
 		create_enemy_config("Hallucinogen Yeast", "yeast", "healer", "hallucinogen", 
 			CombatStats.ROLE_BASE_STATS["healer"], "random"),
 		create_enemy_config("Spread Cap", "fungus", "tank", "spread", 
@@ -79,29 +83,33 @@ func setup_level_configurations():
 	]
 	var level_5 = LevelData.new(5, "Quad Challenge", level_5_enemies)
 	level_5.unlock_new_mushroom = false
+	level_5.coins_reward = 200
+
 	level_configurations[5] = level_5
 
 # ---------------------------------- Level 6 ----------------------------------
 	var level_6_enemies = [
 		create_enemy_config("Venom Yeast", "yeast", "dps", "poison", 
-			CombatStats.ROLE_BASE_STATS["dps"], "random"),
+			CombatStats.ROLE_BASE_STATS["dps"], "healer_priority"),
 		create_enemy_config("Hallucinogen Cap", "fungus", "healer", "hallucinogen", 
-			CombatStats.ROLE_BASE_STATS["healer"], "random"),
+			CombatStats.ROLE_BASE_STATS["healer"], "healer_priority"),
 		create_enemy_config("Spread Mold", "mold", "tank", "spread", 
-			CombatStats.ROLE_BASE_STATS["tank"], "random"),
+			CombatStats.ROLE_BASE_STATS["tank"], "healer_priority"),
 		create_enemy_config("Venom Yeast Healer", "yeast", "healer", "poison", 
-			CombatStats.ROLE_BASE_STATS["healer"], "random")
+			CombatStats.ROLE_BASE_STATS["healer"], "healer_priority")
 	]
 	var level_6 = LevelData.new(6, "Crossed Paths", level_6_enemies)
 	level_6.unlock_new_mushroom = false
+	level_6.coins_reward = 200
+
 	level_configurations[6] = level_6
 
 # ---------------------------------- Level 7 ----------------------------------
 	var level_7_enemies = [
 		create_enemy_config("Mindbloom Shroom", "fungus", "dps", "hallucinogen", 
-			CombatStats.ROLE_BASE_STATS["dps"], "random"),
+			CombatStats.ROLE_BASE_STATS["dps"], "tactical"),
 		create_enemy_config("Sporeguard Yeast", "yeast", "tank", "spread", 
-			CombatStats.ROLE_BASE_STATS["tank"], "random"),
+			CombatStats.ROLE_BASE_STATS["tank"], "tactical"),
 		create_enemy_config("Moldreaver", "mold", "dps", "spread", 
 			CombatStats.ROLE_BASE_STATS["dps"], "random"),
 		create_enemy_config("Venomcap Cleric", "fungus", "healer", "poison", 
@@ -129,13 +137,13 @@ func setup_level_configurations():
 # ---------------------------------- Level 9 ----------------------------------
 	var level_9_enemies = [
 		create_enemy_config("Sporeshine Medic", "fungus", "healer", "spread", 
-			CombatStats.ROLE_BASE_STATS["healer"], "random"),
+			CombatStats.ROLE_BASE_STATS["healer"], "healer-priority"),
 		create_enemy_config("Venom Husk", "mold", "tank", "poison", 
-			CombatStats.ROLE_BASE_STATS["tank"], "random"),
+			CombatStats.ROLE_BASE_STATS["tank"], "tactical"),
 		create_enemy_config("Mindveil Stalker", "yeast", "dps", "hallucinogen", 
-			CombatStats.ROLE_BASE_STATS["dps"], "random"),
+			CombatStats.ROLE_BASE_STATS["dps"], "tactical"),
 		create_enemy_config("Toxcap Stinger", "fungus", "dps", "poison", 
-			CombatStats.ROLE_BASE_STATS["dps"], "random")
+			CombatStats.ROLE_BASE_STATS["dps"], "tactical")
 	]
 	var level_9 = LevelData.new(9, "Hallucination Grove", level_9_enemies)
 	level_9.unlock_new_mushroom = false
@@ -144,13 +152,13 @@ func setup_level_configurations():
 # ---------------------------------- Level 10 ----------------------------------
 	var level_10_enemies = [
 		create_enemy_config("Rotwarden", "mold", "tank", "hallucinogen", 
-			CombatStats.ROLE_BASE_STATS["tank"], "random"),
+			CombatStats.ROLE_BASE_STATS["tank"], "tactical"),
 		create_enemy_config("Venomveil Healer", "fungus", "healer", "poison", 
-			CombatStats.ROLE_BASE_STATS["healer"], "random"),
+			CombatStats.ROLE_BASE_STATS["healer"], "tactical"),
 		create_enemy_config("Sporebastion", "yeast", "tank", "spread", 
-			CombatStats.ROLE_BASE_STATS["tank"], "random"),
+			CombatStats.ROLE_BASE_STATS["tank"], "weakest"),
 		create_enemy_config("Toxin Reaper", "mold", "dps", "poison", 
-			CombatStats.ROLE_BASE_STATS["dps"], "random")
+			CombatStats.ROLE_BASE_STATS["dps"], "healer-priority")
 	]
 	var level_10 = LevelData.new(10, "Spore Cataclysm", level_10_enemies)
 	level_10.unlock_new_mushroom = true
@@ -234,13 +242,13 @@ func setup_level_configurations():
 # ---------------------------------- Level 16 ----------------------------------
 	var level_16_enemies = [
 		create_enemy_config("Mindspore Sage", "yeast", "healer", "hallucinogen", 
-			CombatStats.ROLE_BASE_STATS["healer"], "random"),
+			CombatStats.ROLE_BASE_STATS["healer"], "tactical"),
 		create_enemy_config("Venomlash", "fungus", "dps", "poison", 
-			CombatStats.ROLE_BASE_STATS["dps"], "random"),
+			CombatStats.ROLE_BASE_STATS["dps"], "tactical"),
 		create_enemy_config("Sporeweaver", "mold", "healer", "spread", 
-			CombatStats.ROLE_BASE_STATS["healer"], "random"),
+			CombatStats.ROLE_BASE_STATS["healer"], "tactical"),
 		create_enemy_config("Toxic Husk Prime", "yeast", "tank", "poison", 
-			CombatStats.ROLE_BASE_STATS["tank"], "random")
+			CombatStats.ROLE_BASE_STATS["tank"], "tactical")
 	]
 	var level_16 = LevelData.new(16, "The Final Mycelium", level_16_enemies)
 	level_16.unlock_new_mushroom = true

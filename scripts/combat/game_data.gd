@@ -4,6 +4,7 @@ var last_scene_name: String
 var selected_level: int = 1
 var max_level: int
 var mushrooms_selected: Array = []
+var max_amount_mushrooms: int
 
 var objects_amount: Dictionary = {
 	"bags": 0,

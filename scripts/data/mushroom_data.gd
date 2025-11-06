@@ -32,6 +32,8 @@ var base_sprite_path: String
 var affiliation_sprite_path: String
 var type_sprite_path: String
 
+var weapon_sprite_path: String
+
 # Métodos para obtener stats totales
 func get_total_hp() -> float:
 	return base_hp + added_hp
