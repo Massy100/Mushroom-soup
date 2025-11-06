@@ -24,13 +24,8 @@ func setup_sprite():
 
 func _on_itemarea_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventScreenTouch:
-		StoreManager.item_selected = create_item_data()
+		StoreManager.item_selected = get_data()
 		get_tree().change_scene_to_file("res://scenes/buy_panel.tscn")
 
-func create_item_data() -> Dictionary:
-	return {
-		"index": data.index,
-		"item_texture": data.sprite_path,
-		"type": data.type,
-		"price": data.price
-	}
+func get_data() -> Dictionary:
+	return data

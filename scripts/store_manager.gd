@@ -27,6 +27,14 @@ var items_price: Dictionary = {
 	"sponges": 250
 }
 
+var item_description: Dictionary = {
+	"mushroom": "This object unlock a new mushroom", 
+	"bags": "This object increases the health of the mushrooms",
+	"headphones": "This object increases the happiness of the mushrooms", 
+	"pots": "This object increases the rest of the mushrooms",
+	"sponges": "This object increases the cleanning of the mushrooms",
+}
+
 var item_scene = preload("res://scenes/store_item.tscn")
 
 func populate_container(container: HBoxContainer, slots: int, type_container: String) -> HBoxContainer:
@@ -58,7 +66,8 @@ func create_data(index: int, type: String) -> Dictionary:
 		"type": type,
 		"sprite_path": items_sprites[type],
 		"amount": items_stock[type],
-		"price": items_price[type]
+		"description": item_description[type],
+		"price": items_price[type],
 	}
 
 func decrement_stock(type: String):

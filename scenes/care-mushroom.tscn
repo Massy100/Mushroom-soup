@@ -48,17 +48,17 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_rcjp6")
 theme_override_styles/normal = SubResource("StyleBoxTexture_j17ja")
 text = "Back"
 
-[node name="stats" parent="." instance=ExtResource("4_p76pa")]
-offset_left = 7.0
-offset_top = -51.0
-offset_right = 7.0
-offset_bottom = -51.0
-
 [node name="mushroom-info" parent="." instance=ExtResource("5_p76pa")]
 offset_left = 142.0
 offset_top = -72.0
 offset_right = 142.0
 offset_bottom = -72.0
+
+[node name="stats" parent="." instance=ExtResource("4_p76pa")]
+offset_left = 7.0
+offset_top = -51.0
+offset_right = 7.0
+offset_bottom = -51.0
 
 [node name="rack-objects" parent="." instance=ExtResource("3_nh16v")]
 offset_left = -226.0
