@@ -11,6 +11,22 @@ func animate_attack(attacker: Mushroom, target: Mushroom) -> void:
 	var target_sprite: Sprite2D = target.sprite
 	var weapon_sprite: Sprite2D = attacker.weapon_sprite
 	
+	# AGREGAR EFECTO DE SONIDO SEGÚN EL ROL
+	var sound_effect: AudioStream
+	if attacker.role == "dps":
+		sound_effect = preload("res://audio/Sword Mush.wav")
+	elif attacker.role == "healer":
+		sound_effect = preload("res://audio/Crosier Mush.wav")
+	elif attacker.role == "tank":
+		sound_effect = preload("res://audio/Shield Mush.wav")
+	
+	if sound_effect:
+		var audio_player = AudioStreamPlayer.new()
+		add_child(audio_player)
+		audio_player.stream = sound_effect
+		audio_player.play()
+		audio_player.finished.connect(audio_player.queue_free)
+	
 	attacker_sprite.z_index = 1
 	var tween = create_tween()
 	var original_pos = attacker_sprite.global_position
