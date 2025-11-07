@@ -28,6 +28,9 @@ func _on_confirm_pressed() -> void:
 	if GameData.money < item_selected.price:
 		setup_warning("No spores...")
 		
+	elif  item_selected.type == "mushroom" && MushroomRegistry.unlocked_mushrooms.size() == 27:
+		setup_warning("All mushrooms are unloked")
+		
 	else:
 		if StoreManager.items_stock[item_selected.type] > 0:
 			StoreManager.spent_money(item_selected.price)
