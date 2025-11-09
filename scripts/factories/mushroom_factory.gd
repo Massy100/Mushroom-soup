@@ -4,13 +4,13 @@ extends Node
 # Stats base según el rol
 const ROLE_STATS = {
 	MushroomData.Role.DPS: {
-		"hp": 80.0,
-		"defense": 30.0,
-		"attack": 90.0
-	},
-	MushroomData.Role.HEALER: {
 		"hp": 100.0,
 		"defense": 40.0,
+		"attack": 70.0
+	},
+	MushroomData.Role.HEALER: {
+		"hp": 125.0,
+		"defense": 50.0,
 		"attack": 50.0
 	},
 	MushroomData.Role.TANK: {

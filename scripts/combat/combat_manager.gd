@@ -359,6 +359,8 @@ func handle_victory():
 			GameData.last_scene_name = "combat"
 			get_tree().change_scene_to_file("res://scenes/obtain_mushroom_scene.tscn")
 			return
+	else:
+		GameData.money += 30
 	
 	get_tree().change_scene_to_file("res://scenes/victory_screen.tscn")
 
