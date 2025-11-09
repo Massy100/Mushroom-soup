@@ -16,7 +16,8 @@ func _ready():
 	if sound_effect and sound_effect.stream != null:
 		sound_effect.play()
 	
-	if GameData.max_level <= 6:
+	if GameData.max_level <= 6 && last_scene == "combat":
+		print("Aqui estoy")
 		new_mushroom_data = get_specific_mushroom()
 	else:
 		new_mushroom_data = get_new_mushroom()

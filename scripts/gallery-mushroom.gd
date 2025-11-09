@@ -11,6 +11,7 @@ var grid_container: GridContainer
 
 var total_slots: int = MushroomRegistry.total_mushrooms
 var max_amount_mushrooms: int = 1
+var mushroom_numeration: int = 0
 var last_scene_name: String = GameData.last_scene_name
 
 var mushroom_slots: Array = []
@@ -88,6 +89,7 @@ func create_mushroom_slot(index: int, mushroom_data: Dictionary) -> Control:
 	
 	if mushroom_data.unlocked:
 		create_icons(slot_container, mushroom_data.affiliation, mushroom_data.type)
+		create_name(slot_container, mushroom_data.name)
 		
 	var click_button = Button.new()
 	click_button.size = Vector2(85, 85)
@@ -170,7 +172,7 @@ func create_icon_type(type: String) -> TextureRect:
 	var icon = TextureRect.new()
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.custom_minimum_size = Vector2(30, 30)
-	icon.size = Vector2(60, 60)
+	icon.size = Vector2(65, 55)
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	
 	var sprite_path = MushroomFactory.get_type_sprite_path(
@@ -183,6 +185,18 @@ func create_icon_type(type: String) -> TextureRect:
 	
 	return icon
 
+func create_name(slot: Control, name: String) -> void:
+	var name_label = Label.new()
+	name_label.text = name.capitalize()
+	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	name_label.add_theme_font_size_override("font_size", 18)
+	name_label.add_theme_color_override("font_color", Color.BLACK)
+	name_label.position = Vector2(35, 80)
+	
+	slot.add_child(name_label)
+	
+	
 func _on_mushroom_clicked(index: int, role: String, affiliation: String, type: String, name: String, stats: Dictionary, added_stats: Dictionary, unlocked: bool):
 	if unlocked:
 		var mushroom_data = {
@@ -206,6 +220,11 @@ func can_fight(mushroom_data, energy: int):
 	else:
 		is_select(mushroom_data)
 
+func show_message(message: String):
+		choose_label.text = message
+		await get_tree().create_timer(1.5).timeout
+		choose_label.text = choose_message
+
 func set_unvalid(data: Dictionary):
 	set_border_color(data.index, color_unactivate)
 	await get_tree().create_timer(1.5).timeout
@@ -215,16 +234,30 @@ func is_select(data: Dictionary):
 	var select = remove_mushroom(data)
 	if !select:
 		add_mushroom(data)
-
-func show_message(message: String):
-		choose_label.text = message
-		await get_tree().create_timer(1.5).timeout
-		choose_label.text = choose_message
 		
 func add_mushroom(data: Dictionary):
 	if mushroom_slots_select.size() < GameData.max_amount_mushrooms:
+		add_numeration(data.index)
 		mushroom_slots_select.append(data)
 		set_border_color(data.index, color_selected)
+
+func add_numeration(index: int) -> void:
+	if index < 0 or index >= mushroom_slots.size():
+		return
+	
+	mushroom_numeration += 1
+	var slot = mushroom_slots[index]
+	
+	var numeration_label = Label.new()
+	numeration_label.name = "numeration"
+	numeration_label.text = str(mushroom_numeration)
+	numeration_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	numeration_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	numeration_label.add_theme_font_size_override("font_size", 18)
+	numeration_label.add_theme_color_override("font_color", Color.BLACK)
+	numeration_label.position = Vector2(35, 0)
+	
+	slot.add_child(numeration_label)
 
 func remove_mushroom(data: Dictionary) -> bool:
 	if mushroom_slots_select.size() > 0:
@@ -233,9 +266,20 @@ func remove_mushroom(data: Dictionary) -> bool:
 			if mushroom.index == data.index:
 				mushroom_slots_select.remove_at(i)
 				reset_border_color(data.index)
+				remove_numeration(data.index)
 				return true
 	
 	return false
+
+func remove_numeration(index: int):
+	if index < 0 or index >= mushroom_slots.size():
+		return
+	
+	var slot = mushroom_slots[index]
+	var numeration = slot.get_node_or_null("numeration")
+	if numeration and numeration is Label:
+		mushroom_numeration -= 1
+		numeration.queue_free()
 
 func set_border_color(index: int, color: Color):
 	if index < 0 or index >= mushroom_slots.size():
@@ -260,6 +304,7 @@ func _on_back_pressed():
 
 func _on_continue_pressed():
 	GameData.mushrooms_selected = mushroom_slots_select
+	mushroom_numeration = 0
 	
 	if last_scene_name == "level_map" and mushroom_slots_select.size() <= 4 and mushroom_slots_select.size() >= 1:
 		_go_to_combat_scene()
