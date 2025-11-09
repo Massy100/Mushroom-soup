@@ -361,6 +361,7 @@ func handle_victory():
 			return
 	else:
 		GameData.money += 30
+		GameData.save_data()
 	
 	get_tree().change_scene_to_file("res://scenes/victory_screen.tscn")
 
