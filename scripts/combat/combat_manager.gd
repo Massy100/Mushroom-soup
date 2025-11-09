@@ -15,6 +15,7 @@ var enemy_reserve_mushrooms: Array = []
 var selected_attacker: Mushroom = null
 var current_level_data: LevelData
 var is_replacing_mushroom: bool = false
+var dead_ally_mushrooms: Array = []
 
 var turn_manager: TurnManager
 var animator: CombatAnimator
@@ -52,6 +53,8 @@ func initialize_combat(level_number: int, ally_configs: Array = []) -> bool:
 	if not current_level_data:
 		print("Error: No se pudo cargar la configuración del nivel ", level_number)
 		return false
+	
+	dead_ally_mushrooms.clear()
 	
 	clear_mushrooms()
 	create_enemies_from_config()
@@ -161,7 +164,6 @@ func _on_mushroom_clicked(clicked_mushroom: Mushroom):
 	else:
 		update_message(clicked_mushroom.get_full_description())
 
-# Ejecuta cualquier acción de combate
 func execute_action(action: CombatAction):
 	current_state = CombatState.EXECUTING_ATTACK
 	
@@ -169,14 +171,13 @@ func execute_action(action: CombatAction):
 	if action is CombatAction.AttackAction:
 		await animator.animate_attack(action.executor, action.target)
 	
-	# Ejecutar lógica
 	if action is CombatAction.AttackAction:
-		handle_attack_action(action)
+		await handle_attack_action(action)
 	elif action is CombatAction.HealAction:
-		handle_heal_action(action)
+		await handle_heal_action(action)
 	
 	attack_animation_completed.emit(action.executor, action.target)
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(0.7).timeout
 	next_turn()
 
 func handle_attack_action(action: CombatAction.AttackAction):
@@ -189,29 +190,51 @@ func handle_attack_action(action: CombatAction.AttackAction):
 	if effectiveness_msg != "":
 		await get_tree().create_timer(0.3).timeout
 		update_message(effectiveness_msg)
-		await get_tree().create_timer(1.5).timeout
+		await get_tree().create_timer(1).timeout
 	
 	if not action.target.is_alive():
 		update_message(action.target.character_name + " has been defeated!")
-		await get_tree().create_timer(1.0).timeout
+		await get_tree().create_timer(0.8).timeout
 		
 		if action.target.is_ally:
+			register_dead_ally(action.target)
+			
 			var was_replaced = await handle_mushroom_replacement(action.target)
 			if was_replaced:
 				update_message("The replacement mushroom is ready to fight!")
-				await get_tree().create_timer(1.0).timeout
+				await get_tree().create_timer(0.5).timeout
 		else:
 			var replaced = await handle_enemy_replacement(action.target)
 			if replaced:
 				update_message("A new enemy appears!")
-				await get_tree().create_timer(1.0).timeout
+				await get_tree().create_timer(0.5).timeout
 	else:
 		update_message("Attack completed! Damage dealt: " + str(damage_dealt))
 
 func handle_heal_action(action: CombatAction.HealAction):
 	action.execute()
 	update_message(action.get_action_name())
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(1).timeout
+
+func register_dead_ally(mushroom: Mushroom):
+	if mushroom and mushroom.is_ally:
+		var dead_mushroom_data = {
+			"index": get_mushroom_index_from_selected(mushroom),
+			"name": mushroom.character_name,
+			"role": mushroom.role,
+			"affiliation": mushroom.affiliation,
+			"type": mushroom.type
+		}
+		dead_ally_mushrooms.append(dead_mushroom_data)
+		print("Registered dead ally: ", mushroom.character_name)
+
+func get_mushroom_index_from_selected(mushroom: Mushroom) -> int:
+	for selected_mushroom in GameData.mushrooms_selected:
+		if (selected_mushroom.name == mushroom.character_name and 
+			selected_mushroom.role == mushroom.role and
+			selected_mushroom.affiliation == mushroom.affiliation):
+			return selected_mushroom.index
+	return -1
 
 func handle_mushroom_replacement(fallen_mushroom: Mushroom) -> bool:
 	if reserve_container.get_child_count() == 0:
@@ -280,7 +303,7 @@ func handle_enemy_replacement(fallen_enemy: Mushroom) -> bool:
 	return true
 
 func next_turn():
-	await get_tree().create_timer(1.0).timeout
+	await get_tree().create_timer(0.5).timeout
 	
 	var current_mushroom = turn_manager.next_turn()
 	
@@ -317,6 +340,8 @@ func handle_defeat():
 	
 	await animator.animate_victory(enemies_alive_list)
 	
+	apply_energy_penalty_to_dead_mushrooms()
+	
 	get_tree().change_scene_to_file("res://scenes/defeat_screen.tscn")
 
 func handle_victory():
@@ -324,6 +349,8 @@ func handle_victory():
 	update_message("Victory! You have defeated all enemies!")
 	
 	await animator.animate_victory(allies_alive_list)
+	
+	apply_energy_penalty_to_dead_mushrooms()
 	
 	if current_level_data.level_number == GameData.max_level:
 		GameData.money += current_level_data.coins_reward
@@ -334,7 +361,41 @@ func handle_victory():
 			return
 	
 	get_tree().change_scene_to_file("res://scenes/victory_screen.tscn")
+
+func apply_energy_penalty_to_dead_mushrooms():
+	if dead_ally_mushrooms.is_empty():
+		print("No dead mushrooms to penalize")
+		return
 	
+	for dead_mushroom in dead_ally_mushrooms:
+		var mushroom_index = dead_mushroom.index
+		
+		if mushroom_index == -1:
+			print("Could not find index for dead mushroom: ", dead_mushroom.name)
+			continue
+		
+		var current_stats = MushroomRegistry.get_care_stats(mushroom_index)
+		
+		if current_stats:
+			var new_energy = max(0, current_stats.energy - 10)
+			
+			var updated_stats = {
+				"added_hp": current_stats.added_hp,
+				"added_atk": current_stats.added_atk,
+				"added_def": current_stats.added_def,
+				"energy": new_energy
+			}
+			
+			MushroomRegistry.set_care_stats(mushroom_index, updated_stats)
+			
+			print("Applied energy penalty to ", dead_mushroom.name, 
+				  ". Energy: ", current_stats.energy, " -> ", new_energy)
+		else:
+			print("Could not get stats for mushroom index: ", mushroom_index)
+	
+	# Guardar los cambios
+	GameData.save_data()
+	print("Energy penalties applied and saved")
 	
 func highlight_current_attacker(current_attacker: Mushroom):
 	for mushroom in ally_mushrooms + enemy_mushrooms:
@@ -368,11 +429,11 @@ func execute_ai_turn(ai_mushroom: Mushroom):
 	var target = strategy.select_target(ai_mushroom, available_allies)
 	
 	if target and target.is_alive():
-		await get_tree().create_timer(1.5).timeout
+		await get_tree().create_timer(0.8).timeout
 		var action = CombatAction.AttackAction.new(ai_mushroom, target)
 		execute_action(action)
 	else:
-		await get_tree().create_timer(1.5).timeout
+		await get_tree().create_timer(0.8).timeout
 		next_turn()
 
 func get_ai_strategy_for_mushroom(mushroom: Mushroom) -> EnemyAIStrategy:
