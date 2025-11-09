@@ -16,7 +16,10 @@ func _ready():
 	if sound_effect and sound_effect.stream != null:
 		sound_effect.play()
 	
-	new_mushroom_data = get_new_mushroom()
+	if GameData.max_level <= 6:
+		new_mushroom_data = get_specific_mushroom()
+	else:
+		new_mushroom_data = get_new_mushroom()
 	
 	setup_name(new_mushroom_data.name)
 	setup_affiliation(new_mushroom_data.affiliation)
@@ -46,6 +49,19 @@ func get_new_mushroom() -> Dictionary:
 	SaveManager.save_game()
 	
 	return unlock_new_mushroom
+
+func get_specific_mushroom() -> Dictionary:
+	var mushrooms_list = MushroomRegistry.generate_all_combinations()
+	var mushroom_index = LevelManager.level_configurations[GameData.selected_level].mushroom_to_unlock
+	var unlock_new_mushroom = mushrooms_list[mushroom_index]
+	if unlock_new_mushroom.unlocked == true:
+		return {}
+	
+	MushroomRegistry.unlock_mushroom(unlock_new_mushroom.index)
+	SaveManager.save_game()
+	
+	return unlock_new_mushroom
+
 
 func setup_animation(role: String, affiliation: String):
 	var animation_name = MushroomFactory.get_animation_name(

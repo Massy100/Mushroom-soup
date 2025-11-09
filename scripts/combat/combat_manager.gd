@@ -157,7 +157,7 @@ func _on_mushroom_clicked(clicked_mushroom: Mushroom):
 		var action = CombatAction.HealAction.new(selected_attacker, clicked_mushroom)
 		execute_action(action)
 	elif clicked_mushroom.is_ally and selected_attacker.role != "healer":
-		update_message(clicked_mushroom.character_name + ", you are not a healer...")
+		update_message(selected_attacker.character_name + ", you are not a healer...")
 	else:
 		update_message(clicked_mushroom.get_full_description())
 
