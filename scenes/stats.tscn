@@ -71,6 +71,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Increment health" type="Label" parent="."]
+layout_mode = 0
 offset_left = 453.0
 offset_top = 190.0
 offset_right = 587.0
@@ -80,6 +81,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 text = "(Increment health)"
 
 [node name="Increment attack" type="Label" parent="."]
+layout_mode = 0
 offset_left = 453.0
 offset_top = 273.0
 offset_right = 587.0

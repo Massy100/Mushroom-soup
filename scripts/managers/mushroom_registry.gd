@@ -4,7 +4,11 @@ var unlocked_mushrooms: Array = [2]
 var custom_names: Dictionary = {}
 var care_stats: Dictionary = {}
 
-var total_mushrooms: int = 27  # 3 roles × 3 afiliaciones × 3 tipos
+var roles: Array = ["dps", "healer", "tank"]
+var affiliations: Array = ["fungus", "mold", "yeast"]
+var types: Array = ["poison", "spread", "hallucinogen"]
+
+var total_mushrooms: int = roles.size() * affiliations.size() *  types.size() # 3 roles × 3 afiliaciones × 3 tipos
 
 func is_unlocked(index: int) -> bool:
 	return index in unlocked_mushrooms
@@ -32,10 +36,6 @@ func set_care_stats(index: int, stats: Dictionary) -> void:
 func generate_all_combinations() -> Array:
 	var combinations = []
 	var index = 0
-	
-	var roles = ["dps", "healer", "tank"]
-	var affiliations = ["fungus", "mold", "yeast"]
-	var types = ["poison", "spread", "hallucinogen"]
 	
 	for role in roles:
 		for affiliation in affiliations:
