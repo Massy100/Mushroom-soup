@@ -1,7 +1,7 @@
 extends Control
 
 @onready var background = $background
-@onready var choose_label = $choose
+@onready var choose_label: Label = $choose
 
 var choose_message = "Choose your mushroom"
 
@@ -24,6 +24,7 @@ func _ready():
 	create_grid()
 	await get_tree().process_frame
 	populate_mushrooms()
+
 
 func create_grid():
 	grid_container = GridContainer.new()

@@ -10,6 +10,7 @@ class_name LevelData
 @export var experience_reward: int = 100
 @export var coins_reward: int = 300
 @export var unlock_new_mushroom: bool = false
+@export var mushroom_to_unlock: int = 0
 
 func _init(p_level_number: int = 1, p_level_name: String = "", p_enemy_configs: Array = []):
 	level_number = p_level_number

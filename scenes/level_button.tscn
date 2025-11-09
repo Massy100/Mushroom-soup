@@ -81,15 +81,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.502
 anchor_bottom = 0.5
-offset_left = 192.0
-offset_top = 90.0
-offset_right = 283.264
-offset_bottom = 174.0
+offset_left = 212.0
+offset_top = 94.0
+offset_right = 427.264
+offset_bottom = 178.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 50
 text = "50"
-horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SporeIcon" type="TextureRect" parent="."]
