@@ -17,51 +17,51 @@ scale = Vector2(0.390257, 0.390257)
 texture = ExtResource("1_3f7q0")
 
 [node name="health" type="Label" parent="StatsBackground"]
-offset_left = -345.926
-offset_top = -368.988
-offset_right = 136.074
-offset_bottom = -244.988
+offset_left = -330.551
+offset_top = -389.487
+offset_right = -68.5514
+offset_bottom = -293.487
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 90
+theme_override_font_sizes/font_size = 70
 text = "Health: "
 
 [node name="happiness" type="Label" parent="StatsBackground"]
-offset_left = -345.926
-offset_top = -135.808
-offset_right = 310.074
-offset_bottom = -11.808
+offset_left = -330.551
+offset_top = -176.807
+offset_right = 59.4486
+offset_bottom = -80.8066
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 90
+theme_override_font_sizes/font_size = 70
 text = "Happiness: "
 
 [node name="rest" type="Label" parent="StatsBackground"]
-offset_left = -345.926
-offset_top = 66.6227
-offset_right = 45.0741
-offset_bottom = 190.623
+offset_left = -330.551
+offset_top = 23.0617
+offset_right = -146.551
+offset_bottom = 119.062
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 90
+theme_override_font_sizes/font_size = 70
 text = "Rest: "
 
 [node name="clean" type="Label" parent="StatsBackground"]
-offset_left = -345.926
-offset_top = 266.491
-offset_right = 296.074
-offset_bottom = 403.491
+offset_left = -330.551
+offset_top = 233.18
+offset_right = -1.55139
+offset_bottom = 329.18
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 90
+theme_override_font_sizes/font_size = 70
 text = "Cleaning: "
 
 [node name="title" type="Label" parent="."]
 layout_mode = 0
-offset_left = 368.0
-offset_top = 76.9999
-offset_right = 672.0
-offset_bottom = 146.0
+offset_left = 367.0
+offset_top = 90.0
+offset_right = 671.0
+offset_bottom = 159.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 50
@@ -69,3 +69,41 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_s45by")
 text = "Stats"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Increment health" type="Label" parent="."]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 190.0
+offset_right = 587.0
+offset_bottom = 213.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "(Increment health)"
+
+[node name="Increment attack" type="Label" parent="."]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 273.0
+offset_right = 587.0
+offset_bottom = 296.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "(Increment attack)"
+
+[node name="Increment energy" type="Label" parent="."]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 351.0
+offset_right = 591.0
+offset_bottom = 374.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "(Increment energy)"
+
+[node name="Increment defense" type="Label" parent="."]
+layout_mode = 0
+offset_left = 453.0
+offset_top = 433.0
+offset_right = 599.0
+offset_bottom = 456.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "(Increment defense)"

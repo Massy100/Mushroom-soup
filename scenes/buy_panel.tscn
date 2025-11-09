@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://cjyirfbc66b45"]
+[gd_scene load_steps=14 format=3 uid="uid://cjyirfbc66b45"]
 
 [ext_resource type="Texture2D" uid="uid://d4jo02s032dku" path="res://assets/Buy_mushroom.png" id="1_lqr4q"]
 [ext_resource type="Script" uid="uid://cal55i7ejysg3" path="res://scripts/buy_panel.gd" id="1_wgexy"]
@@ -33,6 +33,10 @@ region_rect = Rect2(160, 288, 704, 416)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k5g82"]
 texture = ExtResource("3_uyl20")
 region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uq6y5"]
+texture = ExtResource("2_uyl20")
+region_rect = Rect2(22, 19, 1032, 279)
 
 [node name="BuyPanel" type="Node2D"]
 script = ExtResource("1_wgexy")
@@ -97,18 +101,30 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = 189.0
-offset_top = 772.0
+offset_top = 335.0
 offset_right = 562.0
-offset_bottom = 836.0
+offset_bottom = 447.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxTexture_wgexy")
-text = "No spores..."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="object-info" type="Label" parent="."]
+offset_left = 90.0
+offset_top = 772.0
+offset_right = 643.0
+offset_bottom = 931.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_uq6y5")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
 [connection signal="pressed" from="confirm" to="." method="_on_confirm_pressed"]
 [connection signal="pressed" from="cancel" to="." method="_on_cancel_pressed"]

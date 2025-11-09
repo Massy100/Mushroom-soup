@@ -4,7 +4,7 @@ var items_types: Array = ["mushroom", "bags", "headphones", "pots", "sponges"]
 var item_selected: Dictionary
 
 var items_stock: Dictionary = {
-	"mushroom": 5,
+	"mushroom": 6,
 	"bags": 10,
 	"headphones": 10,
 	"pots": 10,
@@ -25,6 +25,14 @@ var items_price: Dictionary = {
 	"headphones": 150,
 	"pots": 100,
 	"sponges": 250
+}
+
+var item_description: Dictionary = {
+	"mushroom": "This object unlock a new mushroom", 
+	"bags": "This object increases the health of the mushrooms",
+	"headphones": "This object increases the happiness of the mushrooms", 
+	"pots": "This object increases the rest of the mushrooms",
+	"sponges": "This object increases the cleanning of the mushrooms",
 }
 
 var item_scene = preload("res://scenes/store_item.tscn")
@@ -58,7 +66,8 @@ func create_data(index: int, type: String) -> Dictionary:
 		"type": type,
 		"sprite_path": items_sprites[type],
 		"amount": items_stock[type],
-		"price": items_price[type]
+		"description": item_description[type],
+		"price": items_price[type],
 	}
 
 func decrement_stock(type: String):
