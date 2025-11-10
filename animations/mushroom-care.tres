@@ -1,0 +1,248 @@
+[gd_resource type="SpriteFrames" load_steps=37 format=3 uid="uid://7bio35ei2eur"]
+
+[ext_resource type="Texture2D" uid="uid://kxnwpv06j38y" path="res://assets/dps-fungus.png" id="1_3vyvm"]
+[ext_resource type="Texture2D" uid="uid://dm7qn7blhv8u2" path="res://assets/dps-mold.png" id="2_vfra8"]
+[ext_resource type="Texture2D" uid="uid://dtu3ukobcih7n" path="res://assets/dps-yeast.png" id="3_xwoj6"]
+[ext_resource type="Texture2D" uid="uid://brtr0xbny4rsi" path="res://assets/healer-fungus.png" id="4_ryu6l"]
+[ext_resource type="Texture2D" uid="uid://t6btetj3hh47" path="res://assets/healer-mold.png" id="5_gsmth"]
+[ext_resource type="Texture2D" uid="uid://byt08f8o71ga3" path="res://assets/healer-yeast.png" id="6_41wnf"]
+[ext_resource type="Texture2D" uid="uid://cjvyfv21j2od1" path="res://assets/tank-fungus.png" id="7_je7as"]
+[ext_resource type="Texture2D" uid="uid://begv6d8vrnubt" path="res://assets/tank-mold.png" id="8_6jea1"]
+[ext_resource type="Texture2D" uid="uid://d4vysar0g0bl" path="res://assets/tank-yeast.png" id="9_0vhts"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6mfg"]
+atlas = ExtResource("1_3vyvm")
+region = Rect2(0, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lwd2b"]
+atlas = ExtResource("1_3vyvm")
+region = Rect2(0, 80, 1080, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8oh3h"]
+atlas = ExtResource("1_3vyvm")
+region = Rect2(0, 120, 1080, 960)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t2kbo"]
+atlas = ExtResource("2_vfra8")
+region = Rect2(0, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cylhc"]
+atlas = ExtResource("2_vfra8")
+region = Rect2(0, 80, 1080, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47jrr"]
+atlas = ExtResource("2_vfra8")
+region = Rect2(0, 110, 1080, 970)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxxx3"]
+atlas = ExtResource("3_xwoj6")
+region = Rect2(0, 0, 1080, 955)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47vd3"]
+atlas = ExtResource("3_xwoj6")
+region = Rect2(0, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0not2"]
+atlas = ExtResource("3_xwoj6")
+region = Rect2(0, 0, 1080, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24rag"]
+atlas = ExtResource("4_ryu6l")
+region = Rect2(0, 0, 1080, 940)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgkg1"]
+atlas = ExtResource("4_ryu6l")
+region = Rect2(0, 0, 1080, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jh2sg"]
+atlas = ExtResource("4_ryu6l")
+region = Rect2(0, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewr2e"]
+atlas = ExtResource("5_gsmth")
+region = Rect2(0, 0, 1080, 925)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qwvoy"]
+atlas = ExtResource("5_gsmth")
+region = Rect2(0, 0, 1080, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kywaw"]
+atlas = ExtResource("5_gsmth")
+region = Rect2(0, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_umeya"]
+atlas = ExtResource("6_41wnf")
+region = Rect2(0, 0, 1080, 930)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvuyl"]
+atlas = ExtResource("6_41wnf")
+region = Rect2(0, 0, 1080, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yd4xm"]
+atlas = ExtResource("6_41wnf")
+region = Rect2(0, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6ywr"]
+atlas = ExtResource("7_je7as")
+region = Rect2(0, 0, 1080, 980)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s40v6"]
+atlas = ExtResource("7_je7as")
+region = Rect2(0, 0, 1080, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijrcs"]
+atlas = ExtResource("7_je7as")
+region = Rect2(0, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nov8g"]
+atlas = ExtResource("8_6jea1")
+region = Rect2(0, 0, 1080, 980)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wanoe"]
+atlas = ExtResource("8_6jea1")
+region = Rect2(0, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w7e72"]
+atlas = ExtResource("8_6jea1")
+region = Rect2(0, 0, 1080, 1000)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rm23l"]
+atlas = ExtResource("9_0vhts")
+region = Rect2(0, 0, 1080, 980)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_382t1"]
+atlas = ExtResource("9_0vhts")
+region = Rect2(0, 0, 1080, 1080)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3gu2"]
+atlas = ExtResource("9_0vhts")
+region = Rect2(0, 0, 1080, 1000)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6mfg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lwd2b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8oh3h")
+}],
+"loop": true,
+"name": &"dps-fungus-animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t2kbo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cylhc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47jrr")
+}],
+"loop": true,
+"name": &"dps-mold-animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxxx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47vd3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0not2")
+}],
+"loop": true,
+"name": &"dps-yeast-animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_24rag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fgkg1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jh2sg")
+}],
+"loop": true,
+"name": &"healer-fungus-animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewr2e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qwvoy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kywaw")
+}],
+"loop": true,
+"name": &"healer-mold-animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_umeya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qvuyl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yd4xm")
+}],
+"loop": true,
+"name": &"healer-yeast-animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6ywr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s40v6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijrcs")
+}],
+"loop": true,
+"name": &"tank-fungus-animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nov8g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wanoe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w7e72")
+}],
+"loop": true,
+"name": &"tank-mold-animation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rm23l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_382t1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3gu2")
+}],
+"loop": true,
+"name": &"tank-yeast-animation",
+"speed": 5.0
+}]

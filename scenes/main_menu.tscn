@@ -1,0 +1,169 @@
+[gd_scene load_steps=8 format=3 uid="uid://fqmqiaij7la1"]
+
+[ext_resource type="Script" uid="uid://cfl23l1n8yfg5" path="res://scripts/clouds.gd" id="1_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="1_l6cm7"]
+[ext_resource type="Script" uid="uid://3twjc2odjj3s" path="res://scripts/main_menu.gd" id="1_wu84c"]
+[ext_resource type="Texture2D" uid="uid://d4clppej5yvgw" path="res://assets/cloud-texture.png" id="2_wu84c"]
+[ext_resource type="Texture2D" uid="uid://wmq23bil22wf" path="res://assets/SPORE.png" id="5_8ln24"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l6cm7"]
+texture = ExtResource("1_l6cm7")
+expand_margin_left = 60.0
+expand_margin_top = 80.0
+expand_margin_right = 60.0
+expand_margin_bottom = 87.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ekxnf"]
+resource_local_to_scene = true
+texture = ExtResource("1_l6cm7")
+expand_margin_left = 60.0
+expand_margin_top = 80.0
+expand_margin_right = 60.0
+expand_margin_bottom = 87.0
+modulate_color = Color(1, 1, 1, 0.701961)
+
+[node name="main-menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("1_wu84c")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.278431, 0.227451, 0.470588, 1)
+
+[node name="Clouds" type="Node2D" parent="."]
+script = ExtResource("1_bqqt6")
+
+[node name="Cloud1" type="Sprite2D" parent="Clouds"]
+position = Vector2(167, 124)
+scale = Vector2(0.267578, 0.233398)
+texture = ExtResource("2_wu84c")
+
+[node name="Cloud2" type="Sprite2D" parent="Clouds"]
+position = Vector2(562, 637)
+scale = Vector2(0.267578, 0.233398)
+texture = ExtResource("2_wu84c")
+
+[node name="Cloud3" type="Sprite2D" parent="Clouds"]
+position = Vector2(190, 1086)
+scale = Vector2(0.267578, 0.233398)
+texture = ExtResource("2_wu84c")
+
+[node name="Cloud4" type="Sprite2D" parent="Clouds"]
+position = Vector2(147, 404)
+scale = Vector2(0.267578, 0.233398)
+texture = ExtResource("2_wu84c")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -139.5
+offset_top = -1005.0
+offset_right = 140.5
+offset_bottom = -46.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 75
+
+[node name="Play" type="Button" parent="VBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(280, 120)
+layout_mode = 2
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxTexture_l6cm7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ekxnf")
+theme_override_styles/normal = SubResource("StyleBoxTexture_l6cm7")
+text = "Play
+"
+
+[node name="Care" type="Button" parent="VBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(280, 120)
+layout_mode = 2
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxTexture_l6cm7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ekxnf")
+theme_override_styles/normal = SubResource("StyleBoxTexture_l6cm7")
+text = "Care"
+
+[node name="Store" type="Button" parent="VBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(280, 120)
+layout_mode = 2
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxTexture_l6cm7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ekxnf")
+theme_override_styles/normal = SubResource("StyleBoxTexture_l6cm7")
+text = "Store
+"
+
+[node name="Settings" type="Button" parent="VBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(280, 120)
+layout_mode = 2
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxTexture_l6cm7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ekxnf")
+theme_override_styles/normal = SubResource("StyleBoxTexture_l6cm7")
+text = "Settings
+"
+
+[node name="Quit" type="Button" parent="VBoxContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(280, 120)
+layout_mode = 2
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 50
+theme_override_styles/hover = SubResource("StyleBoxTexture_l6cm7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ekxnf")
+theme_override_styles/normal = SubResource("StyleBoxTexture_l6cm7")
+text = "Quit
+"
+
+[node name="Spore" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 10.0
+offset_right = 96.0
+offset_bottom = 91.0
+texture = ExtResource("5_8ln24")
+expand_mode = 1
+
+[node name="SporeAmount" type="Label" parent="."]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 21.0
+offset_right = 205.0
+offset_bottom = 84.0
+theme_override_font_sizes/font_size = 45
+text = "50"
+
+[connection signal="pressed" from="VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="VBoxContainer/Care" to="." method="_on_care_pressed"]
+[connection signal="pressed" from="VBoxContainer/Store" to="." method="_on_store_pressed"]
+[connection signal="pressed" from="VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

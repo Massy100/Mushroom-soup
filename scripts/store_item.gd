@@ -1,0 +1,31 @@
+extends Control
+class_name StoreItem
+
+@export var data: Dictionary
+
+@onready var item_sprite: Sprite2D = $item
+@onready var price_label: Label = $item/price
+@onready var amount_label: Label = $item/amount
+
+func _ready() -> void:
+	setup_price()
+	setup_amount()
+	setup_sprite()
+
+func setup_price():
+	price_label.text = str(data.price)
+
+func setup_amount():
+	amount_label.text = str(data.amount)
+
+func setup_sprite():
+	if ResourceLoader.exists(data.sprite_path):
+		item_sprite.texture = load(data.sprite_path)
+
+func _on_itemarea_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	if event is InputEventScreenTouch:
+		StoreManager.item_selected = get_data()
+		get_tree().change_scene_to_file("res://scenes/buy_panel.tscn")
+
+func get_data() -> Dictionary:
+	return data

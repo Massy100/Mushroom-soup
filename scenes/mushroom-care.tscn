@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://dgof60v6jjut4"]
+
+[ext_resource type="Script" uid="uid://bjg30wlq6blmk" path="res://scripts/mushroom.gd" id="2_0bdi0"]
+[ext_resource type="SpriteFrames" uid="uid://7bio35ei2eur" path="res://animations/mushroom-care.tres" id="2_ul34y"]
+[ext_resource type="Texture2D" uid="uid://bvlixcjmkpo2d" path="res://assets/Propagation_.png" id="4_44n6s"]
+[ext_resource type="Texture2D" uid="uid://5lctx000ugjh" path="res://assets/mold.png" id="6_7dk0d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0bdi0"]
+size = Vector2(485.501, 581.172)
+
+[node name="mushroom" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_0bdi0")
+
+[node name="mushroom" type="AnimatedSprite2D" parent="."]
+position = Vector2(360, 1097)
+scale = Vector2(0.31314, 0.319112)
+sprite_frames = ExtResource("2_ul34y")
+animation = &"tank-yeast-animation"
+
+[node name="mushroom-area" type="Area2D" parent="mushroom"]
+
+[node name="mushroom-collision" type="CollisionShape2D" parent="mushroom/mushroom-area"]
+position = Vector2(-5.54224, 170.808)
+shape = SubResource("RectangleShape2D_0bdi0")
+
+[node name="affiliation" type="Sprite2D" parent="."]
+position = Vector2(502, 982)
+scale = Vector2(0.101024, 0.101024)
+texture = ExtResource("6_7dk0d")
+
+[node name="type" type="Sprite2D" parent="."]
+position = Vector2(496, 1192)
+scale = Vector2(0.244141, 0.244141)
+texture = ExtResource("4_44n6s")

@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://dpyfkvghqm6c1"]
+
+[ext_resource type="Texture2D" uid="uid://bc4hski3875d" path="res://assets/basic-mushroom.png" id="1_26i34"]
+[ext_resource type="Script" uid="uid://juwsj5lagk1k" path="res://scripts/mushroom-select.gd" id="1_52xhm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_52xhm"]
+radius = 115.109
+
+[node name="mushroom-select" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_52xhm")
+
+[node name="mushroom" type="Sprite2D" parent="."]
+position = Vector2(-7.62939e-06, 1.52588e-05)
+scale = Vector2(0.131115, 0.131115)
+texture = ExtResource("1_26i34")
+
+[node name="mushroom-area" type="Area2D" parent="mushroom"]
+position = Vector2(0, 371.755)
+collision_layer = 128
+collision_mask = 128
+
+[node name="mushroom-collision" type="CollisionShape2D" parent="mushroom/mushroom-area"]
+position = Vector2(0, -371.756)
+scale = Vector2(4.47898, 4.47898)
+shape = SubResource("CircleShape2D_52xhm")
+
+[connection signal="input_event" from="mushroom/mushroom-area" to="." method="_on_mushroomarea_input_event"]

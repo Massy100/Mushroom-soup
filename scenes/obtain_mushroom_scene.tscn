@@ -1,0 +1,128 @@
+[gd_scene load_steps=19 format=3 uid="uid://bms78mycg6iln"]
+
+[ext_resource type="Texture2D" uid="uid://7xdpb6lhshwr" path="res://assets/final_label.png" id="1_8m85x"]
+[ext_resource type="Texture2D" uid="uid://dii8qd6pxmyyu" path="res://assets/diamond-state2.png" id="1_75dnn"]
+[ext_resource type="Script" uid="uid://jo31y7hq7aan" path="res://scripts/obtain_mushroom_scene.gd" id="1_wpsb0"]
+[ext_resource type="Texture2D" uid="uid://dlokihurtx6fh" path="res://assets/diamond-state1.png" id="2_wpsb0"]
+[ext_resource type="SpriteFrames" uid="uid://7bio35ei2eur" path="res://animations/mushroom-care.tres" id="4_flm7f"]
+[ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="5_cqg6r"]
+[ext_resource type="Texture2D" uid="uid://dytbdfichupx0" path="res://assets/fungus.png" id="6_c6eka"]
+[ext_resource type="Texture2D" uid="uid://b5xs72qxlbrpu" path="res://assets/text-box.png" id="6_mv40p"]
+[ext_resource type="Texture2D" uid="uid://jq356425m6ec" path="res://assets/Poison.png" id="6_ws8j7"]
+[ext_resource type="Texture2D" uid="uid://dcbln018n6178" path="res://assets/tight-button.png" id="8_flm7f"]
+[ext_resource type="AudioStream" uid="uid://b4ilkncdltstu" path="res://audio/Happy Fungi.wav" id="9_mv40p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flm7f"]
+atlas = ExtResource("2_wpsb0")
+region = Rect2(38, 52, 730, 636)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_75dnn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_flm7f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_75dnn")
+}],
+"loop": true,
+"name": &"diamond-animation",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_c6eka"]
+texture = ExtResource("6_mv40p")
+region_rect = Rect2(22, 19, 1032, 279)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ws8j7"]
+texture = ExtResource("1_8m85x")
+region_rect = Rect2(32, 39, 544, 208)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_stp1u"]
+texture = ExtResource("8_flm7f")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vbo5e"]
+texture = ExtResource("8_flm7f")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_it617"]
+texture = ExtResource("5_cqg6r")
+region_rect = Rect2(160, 288, 704, 416)
+
+[node name="obtain_mushroom" type="Node2D"]
+script = ExtResource("1_wpsb0")
+
+[node name="background" type="ColorRect" parent="."]
+clip_contents = true
+offset_right = 723.0
+offset_bottom = 1276.0
+color = Color(9.96788e-05, 0.215349, 0.67188, 1)
+
+[node name="diamond" type="AnimatedSprite2D" parent="."]
+position = Vector2(360, 534)
+scale = Vector2(0.818733, 0.717734)
+sprite_frames = SubResource("SpriteFrames_75dnn")
+animation = &"diamond-animation"
+frame_progress = 0.312682
+
+[node name="new-mushroom" type="AnimatedSprite2D" parent="."]
+position = Vector2(358, 532)
+scale = Vector2(0.431167, 0.418323)
+sprite_frames = ExtResource("4_flm7f")
+animation = &"dps-fungus-animation"
+
+[node name="affiliation" type="Sprite2D" parent="."]
+position = Vector2(51, 808)
+scale = Vector2(0.0945065, 0.0945065)
+texture = ExtResource("6_c6eka")
+
+[node name="type" type="Sprite2D" parent="."]
+position = Vector2(139, 808)
+scale = Vector2(0.222718, 0.222718)
+texture = ExtResource("6_ws8j7")
+
+[node name="obtain" type="Label" parent="."]
+offset_left = 14.0
+offset_top = 20.0
+offset_right = 707.0
+offset_bottom = 209.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_c6eka")
+text = "You have achieved!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="mushroom-name" type="Label" parent="."]
+offset_top = 878.0
+offset_right = 482.0
+offset_bottom = 934.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_ws8j7")
+text = "Hongo Basico"
+vertical_alignment = 1
+
+[node name="button-background" type="ColorRect" parent="."]
+clip_contents = true
+offset_top = 981.0
+offset_right = 723.0
+offset_bottom = 1276.0
+color = Color(1.90116e-05, 0.0801199, 0.308293, 1)
+
+[node name="continue" type="Button" parent="."]
+offset_left = 250.0
+offset_top = 1090.0
+offset_right = 479.0
+offset_bottom = 1200.0
+theme_override_font_sizes/font_size = 40
+theme_override_styles/hover = SubResource("StyleBoxTexture_stp1u")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vbo5e")
+theme_override_styles/normal = SubResource("StyleBoxTexture_it617")
+text = "Continue"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_mv40p")
+
+[connection signal="pressed" from="continue" to="." method="_on_button_pressed"]

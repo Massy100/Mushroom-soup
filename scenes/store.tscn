@@ -1,0 +1,140 @@
+[gd_scene load_steps=13 format=3 uid="uid://nrpkra8hcaq5"]
+
+[ext_resource type="Script" uid="uid://wykfuc37cjc0" path="res://scripts/store.gd" id="1_phafb"]
+[ext_resource type="Texture2D" uid="uid://dd7x3y8lyikn3" path="res://images/store-background.png" id="2_atuvt"]
+[ext_resource type="Texture2D" uid="uid://b5xs72qxlbrpu" path="res://assets/text-box.png" id="3_dq3y1"]
+[ext_resource type="Texture2D" uid="uid://dcbln018n6178" path="res://assets/tight-button.png" id="5_5bups"]
+[ext_resource type="Texture2D" uid="uid://dyyxcdh0v3dau" path="res://assets/SPORE.png" id="6_5bups"]
+[ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="6_vb4ln"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gf6f2"]
+texture = ExtResource("3_dq3y1")
+region_rect = Rect2(22, 19, 1032, 279)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dq3y1"]
+texture = ExtResource("3_dq3y1")
+region_rect = Rect2(22, 19, 1032, 279)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tmp5q"]
+texture = ExtResource("3_dq3y1")
+region_rect = Rect2(22, 19, 1032, 279)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_phafb"]
+texture = ExtResource("5_5bups")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q788m"]
+texture = ExtResource("5_5bups")
+region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ipyd8"]
+texture = ExtResource("6_vb4ln")
+region_rect = Rect2(160, 288, 704, 416)
+
+[node name="Store" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_phafb")
+
+[node name="background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_atuvt")
+
+[node name="welcome" type="Label" parent="."]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 87.0
+offset_right = 670.0
+offset_bottom = 170.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "Welcome to the store"
+
+[node name="money" type="Label" parent="."]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 281.0
+offset_right = 403.0
+offset_bottom = 370.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_gf6f2")
+text = "spore: "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="mushrooms-title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 217.0
+offset_top = 472.0
+offset_right = 509.0
+offset_bottom = 527.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_dq3y1")
+text = "Mushrooms"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="objects-title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 824.0
+offset_right = 467.0
+offset_bottom = 879.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_tmp5q")
+text = "Objects"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="container-mushrooms" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 623.0
+offset_right = 586.0
+offset_bottom = 663.0
+mouse_filter = 2
+theme_override_constants/separation = 150
+alignment = 1
+
+[node name="container-objects" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 136.0
+offset_top = 975.0
+offset_right = 586.0
+offset_bottom = 1015.0
+mouse_filter = 2
+theme_override_constants/separation = 150
+alignment = 1
+
+[node name="back" type="Button" parent="."]
+layout_mode = 0
+offset_left = 263.0
+offset_top = 1148.0
+offset_right = 476.0
+offset_bottom = 1231.0
+theme_override_font_sizes/font_size = 60
+theme_override_styles/hover = SubResource("StyleBoxTexture_phafb")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_q788m")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ipyd8")
+text = "Back"
+
+[node name="Spore" type="Sprite2D" parent="."]
+position = Vector2(472, 323)
+scale = Vector2(0.196777, 0.196777)
+texture = ExtResource("6_5bups")
+
+[connection signal="pressed" from="back" to="." method="_on_back_pressed"]

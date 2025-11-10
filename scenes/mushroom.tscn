@@ -1,0 +1,114 @@
+[gd_scene load_steps=9 format=3 uid="uid://dnddvmx4ln8m8"]
+
+[ext_resource type="Script" uid="uid://twppfjo5oond" path="res://scripts/combat/mushroom.gd" id="1_0bdi0"]
+[ext_resource type="Texture2D" uid="uid://fdnyccitajr2" path="res://assets/combat/ally-mushroom.png" id="1_b0s10"]
+[ext_resource type="Texture2D" uid="uid://bvvt1nxfkrsct" path="res://assets/combat/mushroom-base.png" id="2_qxrkd"]
+[ext_resource type="Texture2D" uid="uid://c08ccx7648xkj" path="res://assets/Propagation_.png" id="4_6c3h1"]
+[ext_resource type="Texture2D" uid="uid://cvc7gdo0b2upp" path="res://assets/combat/dps-item.png" id="5_f4pa7"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_0bdi0"]
+radius = 66.0
+height = 172.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0bdi0"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxrkd"]
+bg_color = Color(0.185152, 0.720839, 5.77569e-07, 1)
+
+[node name="Mushroom" type="Control"]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("1_0bdi0")
+
+[node name="CollisionArea2D" type="Area2D" parent="."]
+position = Vector2(112, 98)
+collision_layer = 32
+collision_mask = 32
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionArea2D"]
+position = Vector2(-5, -3)
+shape = SubResource("CapsuleShape2D_0bdi0")
+
+[node name="Base" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 114.0
+offset_right = 196.0
+offset_bottom = 269.0
+texture = ExtResource("2_qxrkd")
+expand_mode = 1
+
+[node name="mushroom" type="Sprite2D" parent="."]
+position = Vector2(107, 100)
+scale = Vector2(0.166098, 0.152597)
+texture = ExtResource("1_b0s10")
+
+[node name="WeaponSprite" type="Sprite2D" parent="mushroom"]
+position = Vector2(-216.74, 216.256)
+rotation = 0.416568
+scale = Vector2(1.76368, 1.65734)
+texture = ExtResource("5_f4pa7")
+offset = Vector2(-100, -100)
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -58.0
+offset_top = 117.0
+offset_right = 70.0
+offset_bottom = 126.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/background = SubResource("StyleBoxFlat_0bdi0")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qxrkd")
+value = 50.0
+show_percentage = false
+
+[node name="NameLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.444
+anchor_top = 0.376
+anchor_right = 0.444
+anchor_bottom = 0.376
+offset_left = -18.8
+offset_top = 116.8
+offset_right = 55.2
+offset_bottom = 139.8
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Example"
+horizontal_alignment = 1
+
+[node name="type" type="Sprite2D" parent="."]
+position = Vector2(151, 134)
+scale = Vector2(0.150391, 0.150391)
+texture = ExtResource("4_6c3h1")
+
+[connection signal="input_event" from="CollisionArea2D" to="." method="_on_collision_area_2d_input_event"]

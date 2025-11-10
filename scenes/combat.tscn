@@ -1,0 +1,164 @@
+[gd_scene load_steps=9 format=3 uid="uid://bl64xhmtfoxb1"]
+
+[ext_resource type="Script" uid="uid://b5wxkifgqr78h" path="res://scripts/combat/combat_scene.gd" id="1_aic3r"]
+[ext_resource type="Script" uid="uid://cxfa0k4xj6u7s" path="res://scripts/combat/combat_manager.gd" id="1_qajva"]
+[ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="4_4l26h"]
+[ext_resource type="Texture2D" uid="uid://bgsuu73kvhn2w" path="res://images/combat-bg.png" id="4_p71o4"]
+[ext_resource type="Texture2D" uid="uid://cd4efia72ihse" path="res://assets/combat/text-box.png" id="4_vcae8"]
+[ext_resource type="Script" uid="uid://dk6c0ha84ljos" path="res://scenes/combat_music_manager.gd" id="6_vcae8"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p71o4"]
+texture = ExtResource("4_4l26h")
+expand_margin_left = 60.0
+expand_margin_top = 80.0
+expand_margin_right = 60.0
+expand_margin_bottom = 87.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vcae8"]
+resource_local_to_scene = true
+texture = ExtResource("4_4l26h")
+expand_margin_left = 60.0
+expand_margin_top = 80.0
+expand_margin_right = 60.0
+expand_margin_bottom = 87.0
+modulate_color = Color(1, 1, 1, 0.701961)
+
+[node name="Control" type="Control"]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("4_p71o4")
+
+[node name="CombatScene" type="Node2D" parent="."]
+position = Vector2(1, 0)
+script = ExtResource("1_aic3r")
+
+[node name="CombatManager" type="Node" parent="CombatScene"]
+script = ExtResource("1_qajva")
+
+[node name="CombatUI" type="Control" parent="CombatScene/CombatManager"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="CombatScene/CombatManager/CombatUI"]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 9.0
+offset_right = 715.0
+offset_bottom = 247.0
+texture = ExtResource("4_vcae8")
+expand_mode = 1
+
+[node name="MessageLabel" type="Label" parent="CombatScene/CombatManager/CombatUI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -321.0
+offset_top = 40.0
+offset_right = 316.0
+offset_bottom = 173.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "Combat"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="EnemyContainer" type="HBoxContainer" parent="CombatScene/CombatManager/CombatUI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.158
+anchor_right = 1.0
+anchor_bottom = 0.553
+offset_left = 14.0
+offset_top = -36.24
+offset_right = -14.0
+offset_bottom = -174.84
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 45
+alignment = 1
+
+[node name="AllyContainer" type="HBoxContainer" parent="CombatScene/CombatManager/CombatUI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0180556
+anchor_top = 0.599625
+anchor_right = 0.983333
+anchor_bottom = 0.85625
+offset_left = -3.14713e-05
+offset_top = 3.47998
+offset_right = 0.000244141
+offset_bottom = -61.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 45
+alignment = 1
+
+[node name="ReserveContainer" type="HBoxContainer" parent="CombatScene/CombatManager/CombatUI"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7625
+anchor_top = 0.7715
+anchor_right = 1.03611
+anchor_bottom = 1.03125
+offset_top = -0.520081
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(0.8, 0.8)
+theme_override_constants/separation = 75
+metadata/_edit_use_anchors_ = true
+
+[node name="Back" type="Button" parent="."]
+visible = false
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -318.0
+offset_top = 511.0
+offset_right = -149.0
+offset_bottom = 601.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 33
+theme_override_styles/hover = SubResource("StyleBoxTexture_p71o4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vcae8")
+theme_override_styles/normal = SubResource("StyleBoxTexture_p71o4")
+text = "Back
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="CombatMusicManager" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("6_vcae8")
+
+[connection signal="pressed" from="Back" to="CombatScene" method="_on_back_pressed"]

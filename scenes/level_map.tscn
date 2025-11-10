@@ -1,0 +1,248 @@
+[gd_scene load_steps=7 format=3 uid="uid://tyouskvq2iro"]
+
+[ext_resource type="Script" uid="uid://1py4pkof7d83" path="res://scripts/level_map.gd" id="1_uex8f"]
+[ext_resource type="Texture2D" uid="uid://dgbq26a17yu4e" path="res://images/level_path_large.jpg" id="2_26e65"]
+[ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="3_26e65"]
+[ext_resource type="PackedScene" uid="uid://bdu47gyecmom6" path="res://scenes/level_button.tscn" id="3_e7mj4"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12kai"]
+texture = ExtResource("3_26e65")
+expand_margin_left = 60.0
+expand_margin_top = 80.0
+expand_margin_right = 60.0
+expand_margin_bottom = 87.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_28enl"]
+resource_local_to_scene = true
+texture = ExtResource("3_26e65")
+expand_margin_left = 60.0
+expand_margin_top = 80.0
+expand_margin_right = 60.0
+expand_margin_bottom = 87.0
+modulate_color = Color(1, 1, 1, 0.701961)
+
+[node name="LevelMap" type="Control"]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("1_uex8f")
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09876, 0.437368, 0.284811, 1)
+
+[node name="VScrollBar" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.15
+offset_top = 269.0
+offset_bottom = -335.0
+grow_horizontal = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="LevelContainer" type="Control" parent="VScrollBar"]
+clip_contents = true
+custom_minimum_size = Vector2(0, 4100)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 10
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="VScrollBar/LevelContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -48.0
+offset_right = -48.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_26e65")
+expand_mode = 1
+stretch_mode = 2
+
+[node name="LevelButton" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = -291.0
+offset_top = -1975.0
+offset_right = 77.0
+offset_bottom = -1607.0
+scale = Vector2(0.4, 0.4)
+
+[node name="LevelButton2" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = 143.0
+offset_top = -1726.0
+offset_right = 511.0
+offset_bottom = -1358.0
+scale = Vector2(0.4, 0.4)
+level_number = 2
+
+[node name="LevelButton3" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = -285.0
+offset_top = -1485.0
+offset_right = 83.0
+offset_bottom = -1117.0
+scale = Vector2(0.4, 0.4)
+level_number = 3
+
+[node name="LevelButton4" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = 146.0
+offset_top = -1227.0
+offset_right = 514.0
+offset_bottom = -859.0
+scale = Vector2(0.4, 0.4)
+level_number = 4
+
+[node name="LevelButton5" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = -289.0
+offset_top = -968.0
+offset_right = 79.0
+offset_bottom = -600.0
+scale = Vector2(0.4, 0.4)
+level_number = 5
+
+[node name="LevelButton6" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = 144.0
+offset_top = -719.0
+offset_right = 512.0
+offset_bottom = -351.0
+scale = Vector2(0.4, 0.4)
+level_number = 6
+
+[node name="LevelButton7" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = -289.0
+offset_top = -473.0
+offset_right = 79.0
+offset_bottom = -105.0
+scale = Vector2(0.4, 0.4)
+level_number = 7
+
+[node name="LevelButton8" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = 147.0
+offset_top = -221.0
+offset_right = 515.0
+offset_bottom = 147.0
+scale = Vector2(0.4, 0.4)
+level_number = 8
+
+[node name="LevelButton9" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = -285.0
+offset_top = 34.0
+offset_right = 83.0
+offset_bottom = 402.0
+scale = Vector2(0.4, 0.4)
+level_number = 9
+
+[node name="LevelButton10" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = 142.0
+offset_top = 287.0
+offset_right = 510.0
+offset_bottom = 655.0
+scale = Vector2(0.4, 0.4)
+level_number = 10
+
+[node name="LevelButton11" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = -288.0
+offset_top = 535.0
+offset_right = 80.0
+offset_bottom = 903.0
+scale = Vector2(0.4, 0.4)
+level_number = 11
+
+[node name="LevelButton12" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = 141.0
+offset_top = 788.0
+offset_right = 509.0
+offset_bottom = 1156.0
+scale = Vector2(0.4, 0.4)
+level_number = 12
+
+[node name="LevelButton13" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = -286.0
+offset_top = 1040.0
+offset_right = 82.0
+offset_bottom = 1408.0
+scale = Vector2(0.4, 0.4)
+level_number = 13
+
+[node name="LevelButton14" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = 145.0
+offset_top = 1286.0
+offset_right = 513.0
+offset_bottom = 1654.0
+scale = Vector2(0.4, 0.4)
+level_number = 14
+
+[node name="LevelButton15" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = -283.0
+offset_top = 1538.0
+offset_right = 85.0
+offset_bottom = 1906.0
+scale = Vector2(0.4, 0.4)
+level_number = 15
+
+[node name="LevelButton16" parent="VScrollBar/LevelContainer" instance=ExtResource("3_e7mj4")]
+layout_mode = 1
+offset_left = 148.0
+offset_top = 1784.0
+offset_right = 516.0
+offset_bottom = 2152.0
+scale = Vector2(0.4, 0.4)
+level_number = 16
+
+[node name="Back" type="Button" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.0111111
+anchor_top = -0.009375
+anchor_right = -0.0111111
+anchor_bottom = -0.009375
+offset_left = 37.0
+offset_top = 58.0
+offset_right = 337.0
+offset_bottom = 201.0
+size_flags_vertical = 6
+size_flags_stretch_ratio = 0.0
+theme_override_font_sizes/font_size = 33
+theme_override_styles/hover = SubResource("StyleBoxTexture_12kai")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_28enl")
+theme_override_styles/normal = SubResource("StyleBoxTexture_12kai")
+text = "Back
+"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
