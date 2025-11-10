@@ -39,7 +39,19 @@ func _ready():
 	
 	turn_manager.turn_changed.connect(_on_turn_changed)
 	animator.animation_completed.connect(_on_animation_completed)
+	
+	start_combat_music()
 
+func start_combat_music():
+	var combat_music_manager = get_node_or_null("CombatMusicManager")
+	if combat_music_manager:
+		combat_music_manager.play()
+
+func stop_combat_music():
+	var combat_music_manager = get_node_or_null("CombatMusicManager")
+	if combat_music_manager:
+		combat_music_manager.stop_combat_music()
+		
 func setup_ai_strategies():
 	ai_strategies["default"] = EnemyAIStrategy.create_strategy("random")
 	ai_strategies["tank"] = EnemyAIStrategy.create_strategy("random")
@@ -340,6 +352,8 @@ func handle_defeat():
 	
 	await animator.animate_victory(enemies_alive_list)
 	
+	stop_combat_music()
+	
 	apply_energy_penalty_to_dead_mushrooms()
 	
 	get_tree().change_scene_to_file("res://scenes/defeat_screen.tscn")
@@ -349,6 +363,8 @@ func handle_victory():
 	update_message("Victory! You have defeated all enemies!")
 	
 	await animator.animate_victory(allies_alive_list)
+	
+	stop_combat_music()
 	
 	apply_energy_penalty_to_dead_mushrooms()
 	

@@ -9,6 +9,9 @@ extends Node2D
 @onready var sound_effect = $AudioStreamPlayer2D
 
 func _ready():
+	print("=== VICTORY SCREEN CARGADA ===")
+	
+	# Reproducir animaciones
 	sprite1.play()
 	sprite2.play()
 	sprite3.play()
@@ -16,31 +19,31 @@ func _ready():
 	sprite5.play()
 	sprite6.play()
 	
-	# Pausar la música de fondo
+	# Pausar la música de fondo - EXACTAMENTE IGUAL que defeat
 	pause_background_music()
 	
 	# Reproducir efecto de sonido
 	if sound_effect and sound_effect.stream != null:
 		sound_effect.play()
-		
+
 func pause_background_music():
-	var music_manager = get_node_or_null("/root/MusicManager")
-	if music_manager and music_manager.has_method("pause_background_music"):
-		music_manager.pause_background_music()
-	else:
-		print("MusicManager no encontrado o no tiene el método necesario")
+	# MÉTODO EXACTO igual que defeat
+	var music_manager = get_node("/root/MusicManager")
+	if music_manager and music_manager is AudioStreamPlayer2D:
+		print("Victory: Pausando música de fondo")
+		music_manager.stream_paused = true
 
 func resume_background_music():
-	var music_manager = get_node_or_null("/root/MusicManager")
-	if music_manager and music_manager.has_method("resume_background_music"):
-		music_manager.resume_background_music()
-	else:
-		print("MusicManager no encontrado o no tiene el método necesario")
+	# MÉTODO EXACTO igual que defeat
+	var music_manager = get_node("/root/MusicManager")
+	if music_manager and music_manager is AudioStreamPlayer2D:
+		print("Victory: Reanudando música de fondo")
+		music_manager.stream_paused = false
 
 # Cuando la escena termina (cuando se cierra o cambia)
 func _exit_tree():
+	print("Victory: Saliendo de la escena, reanudando música")
 	resume_background_music()
-
 
 func _on_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/level_map.tscn")
