@@ -81,8 +81,6 @@ func setup_level_configurations():
 		create_enemy_config("Hallucinogen Yeast", "yeast", "healer", "hallucinogen", 
 			CombatStats.ROLE_BASE_STATS["healer"], "random"),
 		create_enemy_config("Spread Cap", "fungus", "tank", "spread", 
-			CombatStats.ROLE_BASE_STATS["tank"], "random"),
-		create_enemy_config("Dream Mold Guard", "mold", "tank", "hallucinogen", 
 			CombatStats.ROLE_BASE_STATS["tank"], "random")
 	]
 	var level_5 = LevelData.new(5, "Quad Challenge", level_5_enemies)
