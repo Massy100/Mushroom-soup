@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://b0hmu5e8n52ek"]
+[gd_scene load_steps=15 format=3 uid="uid://b0hmu5e8n52ek"]
 
 [ext_resource type="Script" uid="uid://dx8xo3d13r5lx" path="res://scripts/care_mushroom.gd" id="1_a8v2t"]
 [ext_resource type="Texture2D" uid="uid://d3dn2sdbjxawv" path="res://images/background-01.png" id="2_sqbg5"]
@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="7_y8twk"]
 [ext_resource type="PackedScene" uid="uid://cntiy02kpvr31" path="res://scenes/change-name.tscn" id="9_j17ja"]
 [ext_resource type="Texture2D" uid="uid://cuhnnkwhqvenr" path="res://assets/floot.png" id="9_rcjp6"]
+[ext_resource type="Texture2D" uid="uid://bu2a71pdm7rah" path="res://assets/text.png" id="10_j17ja"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sqbg5"]
 texture = ExtResource("7_y8twk")
@@ -21,6 +22,10 @@ region_rect = Rect2(160, 288, 704, 416)
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_j17ja"]
 texture = ExtResource("7_y8twk")
 region_rect = Rect2(160, 288, 704, 416)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pa4uv"]
+texture = ExtResource("10_j17ja")
+region_rect = Rect2(22, 19, 1032, 279)
 
 [node name="care-mushroom" type="Node2D"]
 script = ExtResource("1_a8v2t")
@@ -72,5 +77,18 @@ offset_left = -2.0
 offset_top = 506.0
 offset_right = 723.0
 offset_bottom = 736.0
+
+[node name="warning" type="Label" parent="."]
+visible = false
+offset_left = 118.0
+offset_top = 443.0
+offset_right = 586.0
+offset_bottom = 526.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_pa4uv")
+text = "Invalid name"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="back" to="." method="_on_back_pressed"]

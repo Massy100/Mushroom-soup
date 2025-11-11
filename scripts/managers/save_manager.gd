@@ -12,7 +12,8 @@ func save_game() -> void:
 		"care_stats": MushroomRegistry.care_stats,
 		"money": GameData.money,
 		"objects": GameData.objects_amount,
-		"max_level": GameData.max_level
+		"max_level": GameData.max_level,
+		"stocks_mushrooms": StoreManager.stocks_mushrooms
 	}
 	
 	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
@@ -37,6 +38,7 @@ func load_game() -> void:
 		}
 		GameData.selected_level = 1
 		GameData.max_level = 1
+		StoreManager.stocks_mushrooms = [6, 6, 6, 6]
 		print("No se encontró archivo de guardado, usando valores por defecto")
 		return
 	
@@ -66,6 +68,7 @@ func load_game() -> void:
 			})
 			GameData.selected_level = data.get("max_level", 1)
 			GameData.max_level = GameData.selected_level
+			StoreManager.stocks_mushrooms = data.get("stocks_mushrooms")
 			
 			print("Juego cargado exitosamente")
 			print("Hongos desbloqueados: ", MushroomRegistry.unlocked_mushrooms)
@@ -92,3 +95,4 @@ func delete_save() -> void:
 		}
 		GameData.selected_level = 1
 		GameData.max_level = 1
+		StoreManager.stocks_mushrooms = [6, 6, 6, 6]
