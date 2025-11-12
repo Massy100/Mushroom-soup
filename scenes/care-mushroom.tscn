@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://b0hmu5e8n52ek"]
+[gd_scene load_steps=17 format=3 uid="uid://b0hmu5e8n52ek"]
 
 [ext_resource type="Script" uid="uid://dx8xo3d13r5lx" path="res://scripts/care_mushroom.gd" id="1_a8v2t"]
 [ext_resource type="Texture2D" uid="uid://d3dn2sdbjxawv" path="res://images/background-01.png" id="2_sqbg5"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://cntiy02kpvr31" path="res://scenes/change-name.tscn" id="9_j17ja"]
 [ext_resource type="Texture2D" uid="uid://cuhnnkwhqvenr" path="res://assets/floot.png" id="9_rcjp6"]
 [ext_resource type="Texture2D" uid="uid://bu2a71pdm7rah" path="res://assets/text.png" id="10_j17ja"]
+[ext_resource type="Texture2D" uid="uid://b5xs72qxlbrpu" path="res://assets/text-box.png" id="11_pa4uv"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sqbg5"]
 texture = ExtResource("7_y8twk")
@@ -25,6 +26,10 @@ region_rect = Rect2(160, 288, 704, 416)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pa4uv"]
 texture = ExtResource("10_j17ja")
+region_rect = Rect2(22, 19, 1032, 279)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d1wbh"]
+texture = ExtResource("11_pa4uv")
 region_rect = Rect2(22, 19, 1032, 279)
 
 [node name="care-mushroom" type="Node2D"]
@@ -45,7 +50,7 @@ texture = ExtResource("9_rcjp6")
 [node name="back" type="Button" parent="."]
 offset_left = 30.0
 offset_top = 39.0
-offset_right = 253.0
+offset_right = 205.0
 offset_bottom = 111.0
 theme_override_font_sizes/font_size = 40
 theme_override_styles/hover = SubResource("StyleBoxTexture_sqbg5")
@@ -90,5 +95,18 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_pa4uv")
 text = "Invalid name"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="description" type="Label" parent="."]
+offset_left = 30.0
+offset_top = 123.0
+offset_right = 333.0
+offset_bottom = 263.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_d1wbh")
+text = "Move objects to the mushroom to increase its stats"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
 [connection signal="pressed" from="back" to="." method="_on_back_pressed"]

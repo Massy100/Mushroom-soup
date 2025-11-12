@@ -4,6 +4,7 @@ var click_object = false
 
 @onready var amount = $headphones/amount
 @onready var happiness_stat = get_node("../../../stats/StatsBackground/happiness")
+@onready var desciption = get_node("../../../description")
 
 var mushroom_select: Dictionary = GameData.mushrooms_selected[0]
 var initial_happiness: int = mushroom_select.added_stats.added_atk
@@ -24,6 +25,13 @@ func _process(_delta: float) -> void:
 func _on_headphonesarea_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventScreenTouch:
 		click_object = event.pressed
+		set_description()
+		
+func set_description():
+	if click_object:
+		desciption.text = ControlStats.objects_descriptions["headphones"] 
+	else:
+		desciption.text = "Move objects to the mushroom to increase its stats"
 
 func _on_headphonesarea_area_entered(_area: Area2D) -> void:
 	click_object = false
