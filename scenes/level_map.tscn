@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://tyouskvq2iro"]
+[gd_scene load_steps=10 format=3 uid="uid://tyouskvq2iro"]
 
 [ext_resource type="Script" uid="uid://1py4pkof7d83" path="res://scripts/level_map.gd" id="1_uex8f"]
 [ext_resource type="Texture2D" uid="uid://dgbq26a17yu4e" path="res://images/level_path_large.jpg" id="2_26e65"]
@@ -8,6 +8,10 @@
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4mfww"]
 texture = ExtResource("4_12kai")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ublle"]
+texture = ExtResource("4_12kai")
+modulate_color = Color(1, 1, 1, 0.701961)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_12kai"]
 texture = ExtResource("3_26e65")
@@ -234,7 +238,7 @@ offset_top = 64.0
 offset_right = 686.0
 offset_bottom = 147.0
 theme_override_styles/hover = SubResource("StyleBoxTexture_4mfww")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_4mfww")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ublle")
 theme_override_styles/normal = SubResource("StyleBoxTexture_4mfww")
 
 [node name="Back" type="Button" parent="."]
