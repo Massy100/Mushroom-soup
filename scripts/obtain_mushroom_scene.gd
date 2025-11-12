@@ -12,6 +12,7 @@ var last_scene: String = GameData.last_scene_name
 
 func _ready():
 	pause_background_music()
+	print(last_scene)
 	
 	if sound_effect and sound_effect.stream != null:
 		sound_effect.play()

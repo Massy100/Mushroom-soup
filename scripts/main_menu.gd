@@ -23,6 +23,7 @@ func _on_settings_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/settings.tscn")
 
 func _on_store_pressed() -> void:
+	GameData.last_scene_name = "main_menu"
 	get_tree().change_scene_to_file("res://scenes/store.tscn")
 
 func _on_care_pressed() -> void:
