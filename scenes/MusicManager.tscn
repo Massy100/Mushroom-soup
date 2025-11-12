@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://702m56h7131p"]
 
-[ext_resource type="AudioStream" uid="uid://dwh8k6y5uvchc" path="res://audio/Danza Fungica.wav" id="1_k17rw"]
-[ext_resource type="Script" uid="uid://dfbnlx57sjoof" path="res://scripts/music_manager.gd" id="2_ppk7c"]
+[ext_resource type="AudioStream" uid="uid://bmlbcadpn4g2h" path="res://audio/Danza Fungica.wav" id="1_k17rw"]
+[ext_resource type="Script" uid="uid://b7gnkhshqmm3l" path="res://scripts/music_manager.gd" id="2_ppk7c"]
 
 [node name="MusicManager" type="AudioStreamPlayer2D"]
 stream = ExtResource("1_k17rw")

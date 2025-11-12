@@ -13,7 +13,10 @@ config_version=5
 config/name="mushroom-soup"
 run/main_scene="uid://fqmqiaij7la1"
 config/features=PackedStringArray("4.4", "Mobile")
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/image="uid://bn33h2q0kvk32"
 config/icon="res://icon.svg"
+boot_splash/minimum_display_time=2600
 
 [autoload]
 
@@ -31,6 +34,8 @@ window/size/viewport_width=720
 window/size/viewport_height=1280
 window/stretch/mode="canvas_items"
 window/handheld/orientation=1
+window/fullsize=false
+window/bg_color=Color(0, 0, 0, 1)
 
 [input]
 

@@ -1,11 +1,11 @@
 [gd_scene load_steps=9 format=3 uid="uid://bl64xhmtfoxb1"]
 
-[ext_resource type="Script" uid="uid://2whcinuqo5xj" path="res://scripts/combat/combat_scene.gd" id="1_aic3r"]
-[ext_resource type="Script" uid="uid://50oy8gkgwyhf" path="res://scripts/combat/combat.gd" id="1_qajva"]
+[ext_resource type="Script" uid="uid://b5wxkifgqr78h" path="res://scripts/combat/combat_scene.gd" id="1_aic3r"]
+[ext_resource type="Script" uid="uid://dj1xlw8qm8ic1" path="res://scripts/combat/combat.gd" id="1_qajva"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="4_4l26h"]
-[ext_resource type="Texture2D" uid="uid://bvpx6jn003xyh" path="res://images/combat-bg.png" id="4_p71o4"]
-[ext_resource type="Texture2D" uid="uid://dhn8yuogyir5i" path="res://assets/combat/text-box.png" id="4_vcae8"]
-[ext_resource type="Script" uid="uid://ce1cobia8mayf" path="res://scenes/combat_music_manager.gd" id="6_vcae8"]
+[ext_resource type="Texture2D" uid="uid://bgsuu73kvhn2w" path="res://images/combat-bg.png" id="4_p71o4"]
+[ext_resource type="Texture2D" uid="uid://cd4efia72ihse" path="res://assets/combat/text-box.png" id="4_vcae8"]
+[ext_resource type="Script" uid="uid://dk6c0ha84ljos" path="res://scenes/combat_music_manager.gd" id="6_vcae8"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p71o4"]
 texture = ExtResource("4_4l26h")

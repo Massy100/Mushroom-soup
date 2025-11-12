@@ -1,15 +1,15 @@
 [gd_scene load_steps=13 format=3 uid="uid://r7njcwv8ctuy"]
 
-[ext_resource type="Script" uid="uid://ropi3ni0mh8b" path="res://scripts/settings.gd" id="1_4ppmf"]
+[ext_resource type="Script" uid="uid://fxx66lgylby5" path="res://scripts/settings.gd" id="1_4ppmf"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="1_f4mfi"]
 [ext_resource type="Script" uid="uid://cfl23l1n8yfg5" path="res://scripts/clouds.gd" id="1_r6d6q"]
-[ext_resource type="Texture2D" uid="uid://d4clppej5yvgw" path="res://assets/cloud-texture.png" id="2_6wm04"]
-[ext_resource type="Texture2D" uid="uid://dmlfigraoy1mf" path="res://assets/text.png" id="3_6wm04"]
-[ext_resource type="Texture2D" uid="uid://cbqm157wwrj4v" path="res://assets/barrita.png" id="5_4ppmf"]
-[ext_resource type="Texture2D" uid="uid://cxwqhuc6op3yw" path="res://assets/menos_amarillo.png" id="7_am25x"]
-[ext_resource type="Texture2D" uid="uid://de8nbcqro1u8b" path="res://assets/menos_azul.png" id="7_uhhto"]
-[ext_resource type="Texture2D" uid="uid://dtydux522cisj" path="res://assets/mas_azul.png" id="9_1g033"]
-[ext_resource type="Texture2D" uid="uid://l06ql3ysaxo7" path="res://assets/mas_amarillo.png" id="9_4ppmf"]
+[ext_resource type="Texture2D" uid="uid://thryy1jas3xv" path="res://assets/cloud-texture.png" id="2_6wm04"]
+[ext_resource type="Texture2D" uid="uid://c62byaxi06xsk" path="res://assets/text.png" id="3_6wm04"]
+[ext_resource type="Texture2D" uid="uid://sfyxso3bk06c" path="res://assets/barrita.png" id="5_4ppmf"]
+[ext_resource type="Texture2D" uid="uid://cm7eise1xfphm" path="res://assets/menos_amarillo.png" id="7_am25x"]
+[ext_resource type="Texture2D" uid="uid://drldr6if651ar" path="res://assets/menos_azul.png" id="7_uhhto"]
+[ext_resource type="Texture2D" uid="uid://8l21xl84uwnp" path="res://assets/mas_azul.png" id="9_1g033"]
+[ext_resource type="Texture2D" uid="uid://c3o4hx6fo8pbk" path="res://assets/mas_amarillo.png" id="9_4ppmf"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_es4n0"]
 texture = ExtResource("1_f4mfi")
