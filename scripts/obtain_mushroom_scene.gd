@@ -43,7 +43,7 @@ func get_new_mushroom() -> Dictionary:
 	var mushroom_index = randi_range(0, MushroomRegistry.total_mushrooms - 1)
 	var unlock_new_mushroom = mushrooms_list[mushroom_index]
 	
-	if unlock_new_mushroom.unlocked == true:
+	if unlock_new_mushroom.unlocked == true or mushroom_index == 18:
 		return get_new_mushroom()
 	
 	MushroomRegistry.unlock_mushroom(unlock_new_mushroom.index)
