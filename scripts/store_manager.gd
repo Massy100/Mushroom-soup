@@ -1,10 +1,10 @@
 extends Node
 
+var stocks_mushrooms: Array
 var items_types: Array = ["mushroom", "bags", "headphones", "pots", "sponges"]
 var item_selected: Dictionary
 
 var items_stock: Dictionary = {
-	"mushroom": 6,
 	"bags": 10,
 	"headphones": 10,
 	"pots": 10,
@@ -61,16 +61,26 @@ func create_item(index: int, type: String) -> Control:
 	return new_item
 
 func create_data(index: int, type: String) -> Dictionary:
+	var amount: int = 0
+	if type == "mushroom":
+		amount = stocks_mushrooms[index]
+	else:
+		amount = items_stock[type]
+	
 	return {
 		"index": index,
 		"type": type,
 		"sprite_path": items_sprites[type],
-		"amount": items_stock[type],
+		"amount": amount,
 		"description": item_description[type],
 		"price": items_price[type],
 	}
 
-func decrement_stock(type: String):
+func decrement_stock_mushroom(index: int):
+	if index < 4:
+		stocks_mushrooms[index] -= 1
+
+func decrement_stock_object(type: String):
 	if items_stock.has(type):
 		items_stock[type] -= 1
 

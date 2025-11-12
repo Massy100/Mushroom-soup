@@ -1,10 +1,15 @@
-[gd_scene load_steps=6 format=3 uid="uid://btfothw6jowdu"]
+[gd_scene load_steps=8 format=3 uid="uid://btfothw6jowdu"]
 
 [ext_resource type="Texture2D" uid="uid://bntmc1fujbkxl" path="res://assets/rack.png" id="1_w4qot"]
 [ext_resource type="PackedScene" uid="uid://3obed3etk1is" path="res://scenes/headphones.tscn" id="2_3crat"]
 [ext_resource type="PackedScene" uid="uid://clbvfvtuuv1jc" path="res://scenes/nutrient-bag.tscn" id="3_u2hvy"]
 [ext_resource type="PackedScene" uid="uid://db8750slu7xt6" path="res://scenes/resting-pot.tscn" id="4_lbsaf"]
 [ext_resource type="PackedScene" uid="uid://c8gj2sjuoowo" path="res://scenes/sponge.tscn" id="5_l25n5"]
+[ext_resource type="Texture2D" uid="uid://bu2a71pdm7rah" path="res://assets/text.png" id="6_6bdet"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tn183"]
+texture = ExtResource("6_6bdet")
+region_rect = Rect2(22, 19, 1032, 279)
 
 [node name="rack-objects" type="Control"]
 layout_mode = 3
@@ -40,3 +45,15 @@ offset_left = -10.3188
 offset_top = 381.893
 offset_right = -10.3188
 offset_bottom = 381.893
+
+[node name="objects" type="Label" parent="."]
+offset_left = 272.0
+offset_top = 374.0
+offset_right = 419.0
+offset_bottom = 436.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxTexture_tn183")
+text = "Objects"
+horizontal_alignment = 1
+vertical_alignment = 1

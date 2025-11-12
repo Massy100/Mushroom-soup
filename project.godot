@@ -32,7 +32,7 @@ StoreManager="*res://scripts/store_manager.gd"
 
 window/size/viewport_width=720
 window/size/viewport_height=1280
-window/stretch/mode="viewport"
+window/stretch/mode="canvas_items"
 window/handheld/orientation=1
 window/fullsize=false
 window/bg_color=Color(0, 0, 0, 1)
