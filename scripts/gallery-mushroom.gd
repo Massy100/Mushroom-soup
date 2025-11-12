@@ -284,7 +284,18 @@ func remove_numeration(index: int):
 	var numeration = slot.get_node_or_null("numeration")
 	if numeration and numeration is Label:
 		mushroom_numeration -= 1
+		if str(mushroom_numeration + 1) != numeration.text:
+			set_new_numeration()
+	
 		numeration.queue_free()
+
+func set_new_numeration():
+	for position in range(mushroom_numeration):
+		var mushroom_selected = mushroom_slots_select[position]
+		var mushroom_slot = mushroom_slots[mushroom_selected.index]
+		var numeration_slot = mushroom_slot.get_node_or_null("numeration")
+		if numeration_slot and numeration_slot is Label:
+			numeration_slot.text = str(position + 1)
 
 func set_border_color(index: int, color: Color):
 	if index < 0 or index >= mushroom_slots.size():
