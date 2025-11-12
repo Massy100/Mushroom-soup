@@ -27,7 +27,7 @@ func _ready():
 	else:
 		choose_message = "Choose your mushroom"
 	
-	choose_label.text = choose_message  # Ahora sí se mantiene bien
+	choose_label.text = choose_message
 	create_grid()
 	await get_tree().process_frame
 	populate_mushrooms()
