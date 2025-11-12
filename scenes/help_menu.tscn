@@ -103,13 +103,67 @@ texture = ExtResource("7_grpot")
 
 [node name="Reminder" type="Label" parent="."]
 layout_mode = 0
-offset_left = 432.0
-offset_top = 872.0
-offset_right = 646.0
-offset_bottom = 934.0
+offset_left = 478.0
+offset_top = 878.0
+offset_right = 623.0
+offset_bottom = 962.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 18
 text = "Remember that the healer can heal allies..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Reminder2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 243.0
+offset_top = -349.0
+offset_right = -246.0
+offset_bottom = -305.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 31
+text = "Afiliation"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Reminder3" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 284.0
+offset_top = 67.0
+offset_right = -270.0
+offset_bottom = 111.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 31
+text = "Role"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Reminder4" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 280.0
+offset_top = 458.0
+offset_right = -274.0
+offset_bottom = 502.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 31
+text = "Hability"
 horizontal_alignment = 1
 autowrap_mode = 3
 

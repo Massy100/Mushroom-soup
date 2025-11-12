@@ -38,7 +38,7 @@ func set_unlocked(unlocked: bool):
 
 func set_check():
 	level_check.visible = true
-	level_coins.text = "30"
+	level_coins.text = "75"
 	level_coins.modulate = Color.GRAY
 	spore_icon.modulate = Color.GRAY
 	
