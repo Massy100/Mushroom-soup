@@ -22,6 +22,12 @@ var color_selected = Color(0.0, 0.0, 1.0)
 var color_unactivate = Color(255, 0.0, 0.0) 
 
 func _ready():
+	if last_scene_name == "level_map":
+		choose_message = "Choose your mushroom (max 4)"
+	else:
+		choose_message = "Choose your mushroom"
+	
+	choose_label.text = choose_message  # Ahora sí se mantiene bien
 	create_grid()
 	await get_tree().process_frame
 	populate_mushrooms()
