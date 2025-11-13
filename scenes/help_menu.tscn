@@ -1,12 +1,12 @@
 [gd_scene load_steps=10 format=3 uid="uid://p0auimnd38mg"]
 
-[ext_resource type="Script" uid="uid://c7xrmugmwdaw4" path="res://scripts/help_menu.gd" id="1_2xk8j"]
+[ext_resource type="Script" uid="uid://bh3xe4iul433f" path="res://scripts/help_menu.gd" id="1_2xk8j"]
 [ext_resource type="Script" uid="uid://cfl23l1n8yfg5" path="res://scripts/clouds.gd" id="1_nx501"]
-[ext_resource type="Texture2D" uid="uid://thryy1jas3xv" path="res://assets/cloud-texture.png" id="2_2xk8j"]
+[ext_resource type="Texture2D" uid="uid://dmnavdputd3k6" path="res://assets/cloud-texture.png" id="2_2xk8j"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="3_akeme"]
-[ext_resource type="Texture2D" uid="uid://bcs3w0w6gkipp" path="res://assets/Rol-advantages.png" id="5_8f3ry"]
-[ext_resource type="Texture2D" uid="uid://dmuejvr2docwe" path="res://assets/afiliation-advantages.png" id="6_k65vi"]
-[ext_resource type="Texture2D" uid="uid://bpffac3rr8ueq" path="res://assets/hability-advantages.png" id="7_grpot"]
+[ext_resource type="Texture2D" uid="uid://d05jkbteq8epr" path="res://assets/Rol-advantages.png" id="5_8f3ry"]
+[ext_resource type="Texture2D" uid="uid://cbqk41ekax202" path="res://assets/afiliation-advantages.png" id="6_k65vi"]
+[ext_resource type="Texture2D" uid="uid://deop8xrbldqu4" path="res://assets/hability-advantages.png" id="7_grpot"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1e2ud"]
 texture = ExtResource("3_akeme")
@@ -163,7 +163,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 31
-text = "Hability"
+text = "Skill"
 horizontal_alignment = 1
 autowrap_mode = 3
 
