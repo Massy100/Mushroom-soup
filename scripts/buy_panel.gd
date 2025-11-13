@@ -30,20 +30,25 @@ func _on_confirm_pressed() -> void:
 		
 	elif  item_selected.type == "mushroom" && MushroomRegistry.unlocked_mushrooms.size() == 27:
 		setup_warning("All mushrooms are unloked")
-		
+	
 	else:
-		if StoreManager.items_stock[item_selected.type] > 0:
+		if item_selected.amount > 0:
 			StoreManager.spent_money(item_selected.price)
-			StoreManager.decrement_stock(item_selected.type)
 			
 			if item_selected.type == "mushroom":
+				StoreManager.decrement_stock_mushroom(item_selected.index)
 				get_tree().change_scene_to_file("res://scenes/obtain_mushroom_scene.tscn")
+				
 			elif item_selected.type in types:
 				GameData.increment_amount(item_selected.type)
+				StoreManager.decrement_stock_object(item_selected.type)
 				SaveManager.save_game()
 				get_tree().change_scene_to_file("res://scenes/store.tscn")
+			
 		else:
 			setup_warning("There is no amount")
-
+		
+		SaveManager.save_game()
+		
 func _on_cancel_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/store.tscn")

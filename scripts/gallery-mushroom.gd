@@ -22,6 +22,12 @@ var color_selected = Color(0.0, 0.0, 1.0)
 var color_unactivate = Color(255, 0.0, 0.0) 
 
 func _ready():
+	if last_scene_name == "level_map":
+		choose_message = "Choose your mushroom (max 4)"
+	else:
+		choose_message = "Choose your mushroom"
+	
+	choose_label.text = choose_message
 	create_grid()
 	await get_tree().process_frame
 	populate_mushrooms()
@@ -184,18 +190,22 @@ func create_icon_type(type: String) -> TextureRect:
 		icon.texture = texture
 	
 	return icon
-
+	
 func create_name(slot: Control, name: String) -> void:
 	var name_label = Label.new()
 	name_label.text = name.capitalize()
+
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	name_label.custom_minimum_size = Vector2(100, 40)
+	name_label.size_flags_horizontal = Control.SIZE_FILL
+	name_label.size_flags_vertical = Control.SIZE_FILL
 	name_label.add_theme_font_size_override("font_size", 18)
 	name_label.add_theme_color_override("font_color", Color.BLACK)
-	name_label.position = Vector2(35, 80)
-	
+	name_label.position = Vector2(30, 75)
+
 	slot.add_child(name_label)
-	
+
 	
 func _on_mushroom_clicked(index: int, role: String, affiliation: String, type: String, name: String, stats: Dictionary, added_stats: Dictionary, unlocked: bool):
 	if unlocked:
@@ -280,7 +290,18 @@ func remove_numeration(index: int):
 	var numeration = slot.get_node_or_null("numeration")
 	if numeration and numeration is Label:
 		mushroom_numeration -= 1
+		if str(mushroom_numeration + 1) != numeration.text:
+			set_new_numeration()
+	
 		numeration.queue_free()
+
+func set_new_numeration():
+	for position in range(mushroom_numeration):
+		var mushroom_selected = mushroom_slots_select[position]
+		var mushroom_slot = mushroom_slots[mushroom_selected.index]
+		var numeration_slot = mushroom_slot.get_node_or_null("numeration")
+		if numeration_slot and numeration_slot is Label:
+			numeration_slot.text = str(position + 1)
 
 func set_border_color(index: int, color: Color):
 	if index < 0 or index >= mushroom_slots.size():

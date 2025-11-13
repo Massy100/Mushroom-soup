@@ -5,45 +5,54 @@ func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	stream = preload("res://audio/Combat Fungi.wav")
 	
-	# Pausar música global (no detener)
-	var global_music = get_global_music_manager()
-	if global_music:
-		print("Pausando música global para combate...")
-		if global_music.has_method("start_combat_music"):
-			global_music.start_combat_music()
-		else:
-			global_music.stream_paused = true
-		print("Estado después de pausar: ", global_music.get_music_status())
-	else:
-		print("ERROR: Global Music Manager NO encontrado")
+	# Solo pausar la música de fondo, NO detenerla
+	pause_all_background_music()
 	
 	if not finished.is_connected(_on_finished):
 		finished.connect(_on_finished)
 	
 	play()
-	print("Música de combate iniciada")
+	print("🎵 Música de combate iniciada - Música de fondo PAUSADA")
 
 func _on_finished():
-	print("Música de combate terminada, reproduciendo de nuevo")
+	print("🔄 Música de combate en loop")
 	play()
 
 func stop_combat_music():
 	print("=== COMBAT MUSIC MANAGER stop_combat_music() ===")
-	var global_music = get_global_music_manager()
-	if global_music:
-		print("Notificando fin de combate al manager global...")
-		if global_music.has_method("end_combat_music"):
-			global_music.end_combat_music()
-		# NO reanudamos la música global aquí, lo harán las pantallas
-	else:
-		print("ERROR: Global Music Manager NO encontrado al detener")
+	# Reanudar música de fondo (NO reiniciar)
+	resume_all_background_music()
+	
 	stop()
 	queue_free()
 
-func get_global_music_manager():
-	var manager = get_node_or_null("/root/MusicManager")
-	if manager:
-		print("Global Music Manager encontrado en path: /root/MusicManager")
-	else:
-		print("ERROR: Global Music Manager NO encontrado en /root/MusicManager")
-	return manager
+func pause_all_background_music():
+	print("⏸️ PAUSANDO toda la música de fondo...")
+	var root = get_tree().root
+	var audio_players = find_all_audio_players(root)
+	
+	for player in audio_players:
+		if player != self and player is AudioStreamPlayer2D:
+			print("   - Pausando: ", player.name, " (", player.get_path(), ")")
+			player.stream_paused = true  # PAUSAR en lugar de DETENER
+
+func resume_all_background_music():
+	print("▶️ REANUDANDO música de fondo...")
+	var root = get_tree().root
+	var audio_players = find_all_audio_players(root)
+	
+	for player in audio_players:
+		if player != self and player is AudioStreamPlayer2D:
+			print("   - Reanudando: ", player.name)
+			player.stream_paused = false  # REANUDAR
+
+func find_all_audio_players(node: Node) -> Array:
+	var players = []
+	
+	if node is AudioStreamPlayer2D:
+		players.append(node)
+	
+	for child in node.get_children():
+		players.append_array(find_all_audio_players(child))
+	
+	return players

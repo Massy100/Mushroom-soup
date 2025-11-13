@@ -3,6 +3,7 @@ extends Control
 var click_object = false
 
 @onready var clean_stat = get_node("../../../stats/StatsBackground/clean")
+@onready var desciption = get_node("../../../description")
 @onready var amount = $sponge/amount
 
 var mushroom_select: Dictionary = GameData.mushrooms_selected[0]
@@ -24,6 +25,13 @@ func _process(_delta: float) -> void:
 func _on_spongearea_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventScreenTouch:
 		click_object = event.pressed
+		set_description()
+
+func set_description():
+	if click_object:
+		desciption.text = ControlStats.objects_descriptions["sponges"] 
+	else:
+		desciption.text = "Move objects to the mushroom to increase its stats"
 
 func _on_spongearea_area_entered(_area: Area2D) -> void:
 	click_object = false

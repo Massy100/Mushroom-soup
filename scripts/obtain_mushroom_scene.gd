@@ -12,12 +12,12 @@ var last_scene: String = GameData.last_scene_name
 
 func _ready():
 	pause_background_music()
+	print(last_scene)
 	
 	if sound_effect and sound_effect.stream != null:
 		sound_effect.play()
 	
 	if GameData.max_level <= 6 && last_scene == "combat":
-		print("Aqui estoy")
 		new_mushroom_data = get_specific_mushroom()
 	else:
 		new_mushroom_data = get_new_mushroom()
@@ -43,7 +43,7 @@ func get_new_mushroom() -> Dictionary:
 	var mushroom_index = randi_range(0, MushroomRegistry.total_mushrooms - 1)
 	var unlock_new_mushroom = mushrooms_list[mushroom_index]
 	
-	if unlock_new_mushroom.unlocked == true:
+	if unlock_new_mushroom.unlocked == true or mushroom_index == 18:
 		return get_new_mushroom()
 	
 	MushroomRegistry.unlock_mushroom(unlock_new_mushroom.index)
@@ -53,7 +53,7 @@ func get_new_mushroom() -> Dictionary:
 
 func get_specific_mushroom() -> Dictionary:
 	var mushrooms_list = MushroomRegistry.generate_all_combinations()
-	var mushroom_index = LevelManager.level_configurations[GameData.selected_level].mushroom_to_unlock
+	var mushroom_index = LevelManager.level_configurations[GameData.selected_level - 1].mushroom_to_unlock
 	var unlock_new_mushroom = mushrooms_list[mushroom_index]
 	if unlock_new_mushroom.unlocked == true:
 		return {}

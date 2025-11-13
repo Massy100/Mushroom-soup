@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://bl64xhmtfoxb1"]
 
 [ext_resource type="Script" uid="uid://b5wxkifgqr78h" path="res://scripts/combat/combat_scene.gd" id="1_aic3r"]
-[ext_resource type="Script" uid="uid://cxfa0k4xj6u7s" path="res://scripts/combat/combat_manager.gd" id="1_qajva"]
+[ext_resource type="Script" uid="uid://dj1xlw8qm8ic1" path="res://scripts/combat/combat.gd" id="1_qajva"]
 [ext_resource type="Texture2D" uid="uid://cbxxllca6ejdu" path="res://assets/button-texture.png" id="4_4l26h"]
 [ext_resource type="Texture2D" uid="uid://bgsuu73kvhn2w" path="res://images/combat-bg.png" id="4_p71o4"]
 [ext_resource type="Texture2D" uid="uid://cd4efia72ihse" path="res://assets/combat/text-box.png" id="4_vcae8"]

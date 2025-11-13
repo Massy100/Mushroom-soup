@@ -4,6 +4,12 @@ var actual_health: int
 var actual_happiness: int 
 var actual_rest: int 
 var actual_clean: int 
+var objects_descriptions: Dictionary = { 
+	"bags": "This object increases the health of the mushroom",
+	"headphones": "This object increases the happiness of the mushroom", 
+	"pots": "This object increases the rest of the mushroom",
+	"sponges": "This object increases the cleanning of the mushroom",
+}
 
 func set_new_health(health: int):
 	actual_health = health
