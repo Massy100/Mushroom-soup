@@ -47,16 +47,16 @@ offset_bottom = 121.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxTexture_da8j8")
-placeholder_text = "put the name"
+placeholder_text = "Enter the new name"
 alignment = 1
 max_length = 10
 
 [node name="confirm" type="Button" parent="."]
 layout_mode = 0
-offset_left = 165.0
-offset_top = 140.0
-offset_right = 340.0
-offset_bottom = 197.0
+offset_left = 379.0
+offset_top = 141.0
+offset_right = 530.0
+offset_bottom = 198.0
 theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -74,14 +74,14 @@ theme_override_font_sizes/font_size = 30
 theme_override_styles/hover = SubResource("StyleBoxTexture_wxfjg")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_qti3u")
 theme_override_styles/normal = SubResource("StyleBoxTexture_0hupm")
-text = "accept"
+text = "Accept"
 
 [node name="cancel" type="Button" parent="."]
 layout_mode = 0
-offset_left = 399.0
-offset_top = 140.0
-offset_right = 550.0
-offset_bottom = 197.0
+offset_left = 165.0
+offset_top = 141.0
+offset_right = 316.0
+offset_bottom = 198.0
 theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -99,6 +99,6 @@ theme_override_font_sizes/font_size = 30
 theme_override_styles/hover = SubResource("StyleBoxTexture_d4bpn")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_pfaw3")
 theme_override_styles/normal = SubResource("StyleBoxTexture_xbyjm")
-text = "cancel"
+text = "Cancel"
 
 [connection signal="pressed" from="cancel" to="." method="_on_cancel_pressed"]

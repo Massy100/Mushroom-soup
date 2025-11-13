@@ -47,6 +47,7 @@ offset_right = -10.3188
 offset_bottom = 381.893
 
 [node name="objects" type="Label" parent="."]
+layout_mode = 0
 offset_left = 272.0
 offset_top = 374.0
 offset_right = 419.0
