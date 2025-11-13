@@ -68,10 +68,10 @@ func setup_level_configurations():
 	var level_3_enemies = [
 		create_enemy_config("Spore Healer", "mold", "healer", "hallucinogen", 
 			CombatStats.ROLE_BASE_STATS["healer"], "tactical", 3),
-		create_enemy_config("Venomstrike Fungus", "fungus", "dps", "poison", 
-			CombatStats.ROLE_BASE_STATS["dps"], "tactical", 3),
-		create_enemy_config("Yeast Wall", "yeast", "tank", "spread", 
-			CombatStats.ROLE_BASE_STATS["tank"], "weakest", 3)
+		create_enemy_config("Venomstrike Fungus", "yeast", "healer", "hallucinogen", 
+			CombatStats.ROLE_BASE_STATS["healer"], "random", 3),
+		create_enemy_config("Yeast Wall", "mold", "dps", "hallucinogen", 
+			CombatStats.ROLE_BASE_STATS["healer"], "weakest", 3)
 	]
 	var level_3 = LevelData.new(3, "Mystic Grove", level_3_enemies)
 	level_3.unlock_new_mushroom = true
@@ -82,12 +82,12 @@ func setup_level_configurations():
 	# ---------------------------------- Level 4 ----------------------------------
 	var level_4_enemies = [
 		create_enemy_config("Spore Healer", "mold", "healer", "hallucinogen", 
-			CombatStats.ROLE_BASE_STATS["healer"], "tactical", 4),
-		create_enemy_config("Venomstrike Fungus", "fungus", "dps", "poison", 
-			CombatStats.ROLE_BASE_STATS["dps"], "weakest", 4),
-		create_enemy_config("Yeast Wall", "yeast", "tank", "spread", 
-			CombatStats.ROLE_BASE_STATS["tank"], "random", 4),
-		create_enemy_config("Yeast Care", "yeast", "healer", "spread", 
+			CombatStats.ROLE_BASE_STATS["healer"], "weakest", 4),
+		create_enemy_config("Venomstrike Fungus", "yeast", "healer", "poison", 
+			CombatStats.ROLE_BASE_STATS["healer"], "weakest", 4),
+		create_enemy_config("Yeast Wall", "yeast", "healer", "poison", 
+			CombatStats.ROLE_BASE_STATS["healer"], "weakest", 4),
+		create_enemy_config("Yeast Care", "mold", "dps", "hallucinogen", 
 			CombatStats.ROLE_BASE_STATS["healer"], "random", 4)
 	]
 	var level_4 = LevelData.new(4, "Chaotic Bloom", level_4_enemies)

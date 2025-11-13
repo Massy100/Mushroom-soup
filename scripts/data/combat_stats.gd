@@ -2,7 +2,7 @@ extends Node
 
 const ROLE_BASE_STATS = {
 	"dps": {"hp": 50, "def": 20, "atk": 25},
-	"healer": {"hp": 50, "def": 20, "atk": 5},
+	"healer": {"hp": 55, "def": 20, "atk": 5},
 	"tank": {"hp": 50, "def": 40, "atk": 15}
 }
 
